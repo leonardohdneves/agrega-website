@@ -28,7 +28,7 @@ export default function ProdutosPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.icone} alt="" aria-hidden="true" className="h-16 w-16 rounded-2xl" />
                 {p.novo && (
-                  <span className="rounded-full bg-agrega-blue px-3 py-1 text-xs font-semibold text-white">Novo</span>
+                  <span className="rounded-full bg-agrega-hub-dark px-3 py-1 text-xs font-semibold text-white">Novo</span>
                 )}
               </div>
               <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight">{p.nome}</h2>

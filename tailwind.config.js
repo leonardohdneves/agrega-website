@@ -23,6 +23,11 @@ module.exports = {
           line: '#EEF0F3',
           'line-strong': '#E3E7EC',
           surface: '#F7F8FA',
+          // Agrega Hub
+          hub: '#2FA36B',
+          'hub-dark': '#15803D',
+          'hub-soft': '#E7F6EE',
+          'hub-light': '#5FD39A',
         },
       },
       fontFamily: {

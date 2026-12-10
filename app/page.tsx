@@ -41,9 +41,9 @@ export default function Home() {
       <section className="brilho px-6 pt-20 text-center md:pt-24">
         <Link
           href="/produtos#hub"
-          className="inline-flex items-center gap-2.5 rounded-full border border-agrega-line-strong bg-white py-1.5 pl-1.5 pr-4 text-sm font-medium text-gray-700 hover:border-agrega-blue"
+          className="inline-flex items-center gap-2.5 rounded-full border border-agrega-line-strong bg-white py-1.5 pl-1.5 pr-4 text-sm font-medium text-gray-700 hover:border-agrega-hub"
         >
-          <span className="rounded-full bg-agrega-blue-soft px-2.5 py-0.5 text-xs font-semibold text-agrega-blue">Novo</span>
+          <span className="rounded-full bg-agrega-hub-soft px-2.5 py-0.5 text-xs font-semibold text-agrega-hub-dark">Novo</span>
           Agrega Hub para coordenação de projetos →
         </Link>
         <h1 className="mx-auto mt-7 max-w-[920px] font-display text-[44px] font-extrabold leading-[1.04] tracking-[-0.035em] sm:text-6xl md:text-[68px]">
