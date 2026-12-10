@@ -1,0 +1,64 @@
+export type Produto = {
+  id: string;
+  nome: string;
+  icone: string;
+  resumo: string;
+  descricao: string;
+  recursos: string[];
+  novo?: boolean;
+};
+
+export const produtos: Produto[] = [
+  {
+    id: "construtoras",
+    nome: "Agrega Construtoras",
+    icone: "/logos/agrega-construtoras-icone.svg",
+    resumo: "Orçamento, cronograma, compras, medições e financeiro da obra num só sistema.",
+    descricao:
+      "ERP para planejamento, orçamento e controle de obras. Integre a equipe, acompanhe o avanço e decida com base em dados.",
+    recursos: [
+      "Planejamento e cronograma",
+      "Orçamento integrado (orçado x realizado)",
+      "Compras e medições",
+      "Controle financeiro e fluxo de caixa por obra",
+      "Painel executivo e relatórios gerenciais",
+    ],
+  },
+  {
+    id: "concreteiras",
+    nome: "Agrega Concreteiras",
+    icone: "/logos/agrega-concreteiras-icone.svg",
+    resumo: "Frota de betoneiras e bombas, operação e financeiro com custo por veículo.",
+    descricao:
+      "Gestão de frota e financeiro. Controle betoneiras e bombas, acompanhe custos operacionais e a lucratividade.",
+    recursos: [
+      "Controle de frota (betoneiras e bombas)",
+      "Manutenção e abastecimento",
+      "Custo por veículo",
+      "Controle financeiro integrado",
+      "DRE e indicadores de lucratividade",
+    ],
+  },
+  {
+    id: "hub",
+    nome: "Agrega Hub",
+    icone: "/logos/agrega-hub-icone.svg",
+    novo: true,
+    resumo: "Ambiente comum de dados para coordenar projetos de arquitetura e engenharia.",
+    descricao:
+      "CDE para coordenação de projetos. Pastas por disciplina, revisões, entregas e ciclos de compatibilização num só lugar.",
+    recursos: [
+      "Pastas por disciplina e controle de revisões",
+      "Entregas em IFC, DWG e PDF",
+      "Ciclos de compatibilização e pendências",
+      "Reuniões, atas e relatório semanal",
+      "Acesso por papel: coordenação, projetistas e cliente",
+    ],
+  },
+];
+
+export const apps = [
+  { href: "https://app.agregaerp.com.br", label: "Agrega Construtoras", icone: "/logos/agrega-construtoras-icone.svg" },
+  { href: "https://agrega-app-teste.up.railway.app", label: "Agrega Concreteiras", icone: "/logos/agrega-concreteiras-icone.svg" },
+  { href: "https://hub.agregaerp.com.br", label: "Agrega Hub", icone: "/logos/agrega-hub-icone.svg" },
+];

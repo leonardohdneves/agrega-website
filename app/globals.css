@@ -10,3 +10,31 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+@layer components {
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition;
+  }
+  .btn-primario {
+    @apply btn bg-agrega-blue text-white shadow-azul hover:bg-agrega-blue-dark;
+  }
+  .btn-escuro {
+    @apply btn bg-agrega-ink text-white hover:bg-black;
+  }
+  .btn-contorno {
+    @apply btn border border-agrega-line-strong bg-white text-agrega-ink hover:bg-agrega-surface;
+  }
+  .rotulo {
+    @apply text-sm font-semibold text-agrega-blue;
+  }
+  .titulo-secao {
+    @apply font-display text-4xl font-extrabold leading-tight tracking-tight text-agrega-ink md:text-[44px];
+  }
+  .brilho {
+    background: radial-gradient(60% 50% at 50% 0%, rgba(31, 95, 173, 0.14), rgba(31, 95, 173, 0) 70%);
+  }
+  .pontos {
+    background-image: radial-gradient(#d7dce3 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
