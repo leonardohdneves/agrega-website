@@ -1,0 +1,92 @@
+import fs from "node:fs";
+import path from "node:path";
+
+export type Post = {
+  slug: string;
+  titulo: string;
+  resumo: string;
+  categoria: string;
+  produto: "construtoras" | "concreteiras" | "hub";
+  data: string; // AAAA-MM-DD
+  autor: string;
+};
+
+// Texto de cada post em content/blog/<slug>.md
+export const posts: Post[] = [
+  {
+    slug: "orcado-x-realizado-desvio-por-etapa",
+    titulo: "Orçado x realizado: como ler o desvio por etapa antes que vire prejuízo",
+    resumo: "Por que o total da obra engana, quais números acompanhar em cada etapa e o que fazer quando o desvio aparece.",
+    categoria: "Orçamento",
+    produto: "construtoras",
+    data: "2026-12-10",
+    autor: "Equipe Agrega",
+  },
+  {
+    slug: "curva-s-avanco-fisico",
+    titulo: "Curva S na prática: medir o avanço físico sem planilha paralela",
+    resumo: "De onde vem o avanço físico, como ler previsto x realizado e por que a curva precisa sair do mesmo lugar que o orçamento.",
+    categoria: "Planejamento",
+    produto: "construtoras",
+    data: "2026-12-10",
+    autor: "Equipe Agrega",
+  },
+  {
+    slug: "custo-por-betoneira",
+    titulo: "Custo por betoneira: o que entra na conta e onde a margem escapa",
+    resumo: "Custos fixos e variáveis de cada caminhão, os vazamentos mais comuns e como comparar a frota veículo a veículo.",
+    categoria: "Frota",
+    produto: "concreteiras",
+    data: "2026-12-10",
+    autor: "Equipe Agrega",
+  },
+  {
+    slug: "manutencao-preventiva-frota",
+    titulo: "Manutenção preventiva da frota: horímetro, km e alertas que evitam caminhão parado",
+    resumo: "Como montar um plano preventivo que funciona, com gatilhos por quilometragem, horas e calendário.",
+    categoria: "Manutenção",
+    produto: "concreteiras",
+    data: "2026-12-10",
+    autor: "Equipe Agrega",
+  },
+  {
+    slug: "o-que-e-cde",
+    titulo: "O que é um CDE e por que a coordenação de projetos precisa de um",
+    resumo: "Ambiente comum de dados, estados da informação, revisões e status: o que muda quando o projeto sai do e-mail.",
+    categoria: "Coordenação de projetos",
+    produto: "hub",
+    data: "2026-12-10",
+    autor: "Equipe Agrega",
+  },
+  {
+    slug: "ciclos-de-compatibilizacao",
+    titulo: "Ciclos de compatibilização por etapa: prazos, portões e pendências",
+    resumo: "Como dar ritmo à compatibilização com etapas, ciclos, matriz de pares e pendências classificadas.",
+    categoria: "Coordenação de projetos",
+    produto: "hub",
+    data: "2026-12-10",
+    autor: "Equipe Agrega",
+  },
+];
+
+export function buscarPost(slug: string) {
+  return posts.find((p) => p.slug === slug);
+}
+
+export function textoDoPost(slug: string) {
+  return fs.readFileSync(path.join(process.cwd(), "content", "blog", `${slug}.md`), "utf8");
+}
+
+export function dataPorExtenso(data: string) {
+  const [a, m, d] = data.split("-").map(Number);
+  return new Date(a, m - 1, d).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+}
+
+export function minutosDeLeitura(texto: string) {
+  return Math.max(1, Math.round(texto.split(/\s+/).length / 200));
+}
+
+/** Cor do selo de categoria: o Hub usa verde, os demais o azul da marca. */
+export function classeCategoria(produto: Post["produto"]) {
+  return produto === "hub" ? "bg-agrega-hub-soft text-agrega-hub-dark" : "bg-agrega-blue-soft text-agrega-blue";
+}
