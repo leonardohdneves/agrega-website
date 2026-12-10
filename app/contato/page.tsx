@@ -44,7 +44,7 @@ export default function ContatoPage() {
         </p>
 
         <div className="mt-10 space-y-4">
-          <p className="flex items-center gap-3"><Mail size={20} className="text-agrega-graphite" /> contato@agrega.com.br</p>
+          <p className="flex items-center gap-3"><Mail size={20} className="text-agrega-graphite" /> contato@agregaerp.com.br</p>
           <p className="flex items-center gap-3"><Phone size={20} className="text-agrega-graphite" /> WhatsApp: (00) 00000-0000</p>
         </div>
       </div>

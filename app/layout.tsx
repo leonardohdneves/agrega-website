@@ -4,13 +4,14 @@ import Footer from "@/components/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://agregaerp.com.br"),
   title: "Agrega - ERP para Construção Civil",
   description:
     "Gerencie suas obras e frotas com inteligência. Soluções especializadas para construtoras e concreteiras.",
   openGraph: {
     title: "Agrega - ERP para Construção Civil",
     description: "Transforme a gestão de obras e frotas na construção civil",
-    url: "https://agrega.com.br",
+    url: "https://agregaerp.com.br",
   },
 };
 

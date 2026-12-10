@@ -13,7 +13,7 @@ const links = [
 ];
 
 const apps = [
-  { href: "https://agrega-construtoras-app-production.up.railway.app", label: "Agrega Construtoras" },
+  { href: "https://app.agregaerp.com.br", label: "Agrega Construtoras" },
   { href: "https://agrega-app-teste.up.railway.app", label: "Agrega Concreteiras" },
 ];
 

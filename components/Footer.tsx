@@ -21,7 +21,7 @@ export default function Footer() {
 
         <div>
           <p className="font-semibold text-white">Contato</p>
-          <p className="mt-2 text-sm">contato@agrega.com.br</p>
+          <p className="mt-2 text-sm">contato@agregaerp.com.br</p>
         </div>
       </div>
       <div className="border-t border-stone-800 py-4 text-center text-xs">
