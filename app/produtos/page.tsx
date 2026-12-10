@@ -1,35 +1,7 @@
-import { Building2, Truck, Check } from "lucide-react";
-
-const produtos = [
-  {
-    id: "construtoras",
-    icone: Building2,
-    nome: "Agrega Construtoras",
-    descricao:
-      "ERP completo para planejamento, orçamento e controle de obras. Integre sua equipe, acompanhe o progresso em tempo real e tome decisões baseadas em dados.",
-    features: [
-      "Planejamento e cronograma",
-      "Orçamento integrado (orçado vs realizado)",
-      "Controle financeiro e fluxo de caixa",
-      "Dashboard executivo",
-      "Relatórios gerenciais",
-    ],
-  },
-  {
-    id: "concreteiras",
-    icone: Truck,
-    nome: "Agrega Concreteiras",
-    descricao:
-      "Gestão completa de frota e financeiro. Controle betoneiras e bombas, acompanhe custos operacionais e maximize a lucratividade.",
-    features: [
-      "Controle de frota (betoneiras e bombas)",
-      "Gestão de operações e rotas",
-      "Controle financeiro integrado",
-      "Indicadores de lucratividade",
-      "Relatórios de desempenho",
-    ],
-  },
-];
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import CabecalhoPagina from "@/components/CabecalhoPagina";
+import { produtos } from "@/lib/produtos";
 
 export const metadata = {
   title: "Produtos | Agrega",
@@ -37,27 +9,40 @@ export const metadata = {
 
 export default function ProdutosPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-20">
-      <h1 className="text-center text-4xl font-bold">Nossos produtos</h1>
-      <p className="mx-auto mt-4 max-w-2xl text-center text-stone-600">
-        Soluções especializadas para cada segmento da construção civil.
-      </p>
+    <>
+      <CabecalhoPagina
+        rotulo="Produtos"
+        titulo="Um produto para cada frente da construção."
+        texto="Soluções especializadas para construtoras, concreteiras e coordenação de projetos, com a mesma base de dados."
+      />
 
-      <div className="mt-16 space-y-20">
+      <div className="mx-auto max-w-6xl space-y-6 px-6 pb-24">
         {produtos.map((p) => (
-          <section key={p.id} id={p.id} className="grid scroll-mt-24 gap-10 md:grid-cols-2">
+          <section
+            key={p.id}
+            id={p.id}
+            className="grid scroll-mt-24 gap-10 rounded-3xl border border-agrega-line bg-agrega-surface p-8 md:grid-cols-2 md:p-12"
+          >
             <div>
-              <p.icone size={48} className="text-agrega-graphite" />
-              <h2 className="mt-4 text-3xl font-bold">{p.nome}</h2>
-              <p className="mt-4 text-stone-600">{p.descricao}</p>
-              <button className="mt-8 rounded-lg bg-agrega-graphite px-6 py-3 font-semibold text-white hover:bg-agrega-graphite-dark">
-                Conhecer {p.nome}
-              </button>
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.icone} alt="" aria-hidden="true" className="h-16 w-16 rounded-2xl" />
+                {p.novo && (
+                  <span className="rounded-full bg-agrega-blue px-3 py-1 text-xs font-semibold text-white">Novo</span>
+                )}
+              </div>
+              <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight">{p.nome}</h2>
+              <p className="mt-4 text-lg leading-relaxed text-agrega-muted">{p.descricao}</p>
+              <Link href="/contato" className="btn-primario mt-8">
+                Agendar demonstração <ArrowRight size={18} />
+              </Link>
             </div>
-            <ul className="space-y-3 rounded-2xl bg-stone-50 p-8">
-              {p.features.map((f) => (
-                <li key={f} className="flex items-start gap-3">
-                  <Check size={20} className="mt-0.5 shrink-0 text-agrega-graphite" />
+            <ul className="space-y-1 self-start rounded-2xl border border-agrega-line bg-white p-6">
+              {p.recursos.map((f) => (
+                <li key={f} className="flex items-start gap-3 rounded-lg px-2 py-2.5">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-agrega-blue-soft text-agrega-blue">
+                    <Check size={13} strokeWidth={3} />
+                  </span>
                   <span>{f}</span>
                 </li>
               ))}
@@ -65,6 +50,6 @@ export default function ProdutosPage() {
           </section>
         ))}
       </div>
-    </div>
+    </>
   );
 }

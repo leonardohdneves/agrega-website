@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CabecalhoPagina from "@/components/CabecalhoPagina";
 
 export const metadata = {
   title: "Blog | Agrega",
@@ -7,25 +8,25 @@ export const metadata = {
 const posts = [
   {
     slug: "5-estrategias-controle-financeiro",
-    titulo: "5 Estratégias para Melhorar o Controle Financeiro de Suas Obras",
+    titulo: "5 estratégias para melhorar o controle financeiro das suas obras",
     excerpt: "Práticas simples para melhorar a gestão do dinheiro em seus projetos.",
-    categoria: "Gestão Financeira",
+    categoria: "Gestão financeira",
   },
   {
     slug: "cronograma-construcao-precisao",
-    titulo: "Cronograma na Construção: Como Planejar e Executar com Precisão",
+    titulo: "Cronograma na construção: como planejar e executar com precisão",
     excerpt: "Como criar cronogramas realistas e acompanhá-los do início ao fim da obra.",
     categoria: "Planejamento",
   },
   {
     slug: "otimizacao-frota-concreteiras",
-    titulo: "Otimização de Frota: Reduzindo Custos Operacionais em Concreteiras",
+    titulo: "Otimização de frota: reduzindo custos operacionais em concreteiras",
     excerpt: "Estratégias para aproveitar melhor seus equipamentos e reduzir despesas.",
     categoria: "Operações",
   },
   {
     slug: "orcamento-vs-realizado",
-    titulo: "Orçamento vs Realizado: Como Acompanhar Variações na Obra",
+    titulo: "Orçado x realizado: como acompanhar variações na obra",
     excerpt: "Entenda por que a obra saiu do orçamento e como usar dados para corrigir o rumo.",
     categoria: "Orçamento",
   },
@@ -33,22 +34,30 @@ const posts = [
 
 export default function BlogPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-20">
-      <h1 className="text-4xl font-bold">Blog</h1>
-      <p className="mt-4 text-stone-600">Conteúdo sobre gestão de obras, frotas e finanças na construção civil.</p>
+    <>
+      <CabecalhoPagina
+        rotulo="Blog"
+        titulo="Gestão de obras, frotas e projetos."
+        texto="Conteúdo prático sobre planejamento, orçamento, operação e finanças na construção civil."
+      />
 
-      <div className="mt-12 grid gap-8 md:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl gap-5 px-6 pb-24 md:grid-cols-2">
         {posts.map((p) => (
-          <article key={p.slug} className="rounded-2xl border border-stone-200 p-8 hover:shadow-lg">
-            <span className="text-sm font-medium text-agrega-graphite">{p.categoria}</span>
-            <h2 className="mt-2 text-xl font-semibold">{p.titulo}</h2>
-            <p className="mt-3 text-stone-600">{p.excerpt}</p>
-            <Link href="#" className="mt-6 inline-block font-semibold text-agrega-graphite">
-              Ler mais →
+          <article
+            key={p.slug}
+            className="group flex flex-col rounded-3xl border border-agrega-line bg-agrega-surface p-8 transition hover:-translate-y-1 hover:bg-white hover:shadow-xl"
+          >
+            <span className="self-start rounded-full bg-agrega-blue-soft px-3 py-1 text-xs font-semibold text-agrega-blue">
+              {p.categoria}
+            </span>
+            <h2 className="mt-5 font-display text-xl font-bold leading-snug">{p.titulo}</h2>
+            <p className="mt-3 leading-relaxed text-agrega-muted">{p.excerpt}</p>
+            <Link href="#" className="mt-auto pt-6 font-semibold text-agrega-blue">
+              Ler mais <span className="inline-block transition group-hover:translate-x-1">→</span>
             </Link>
           </article>
         ))}
       </div>
-    </div>
+    </>
   );
 }

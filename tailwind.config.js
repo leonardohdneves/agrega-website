@@ -3,16 +3,36 @@ module.exports = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './lib/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
       colors: {
         agrega: {
+          // Cores da marca
+          blue: '#1F5FAD',
+          'blue-dark': '#174A87',
+          'blue-soft': '#E8EFF8',
+          'blue-light': '#6FA3E6',
           graphite: '#1F2328',
-          'graphite-dark': '#0F1113',
-          blue: '#1E4E9A',
-          orange: '#F26B1D',
+          orange: '#C2410C',
+          // Base da interface
+          ink: '#111418',
+          muted: '#4B5563',
+          subtle: '#6B7280',
+          line: '#EEF0F3',
+          'line-strong': '#E3E7EC',
+          surface: '#F7F8FA',
         },
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-montserrat)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-plex-mono)', 'ui-monospace', 'monospace'],
+      },
+      boxShadow: {
+        janela: '0 -2px 60px rgba(17, 20, 24, 0.10)',
+        azul: '0 8px 24px rgba(31, 95, 173, 0.28)',
       },
     },
   },

@@ -1,41 +1,54 @@
-import { Target, Lightbulb, Heart } from "lucide-react";
+import { Heart, Lightbulb, Target } from "lucide-react";
+import CabecalhoPagina from "@/components/CabecalhoPagina";
 
 export const metadata = {
   title: "Sobre | Agrega",
 };
 
 const valores = [
-  { icone: Target, titulo: "Missão", texto: "Transformar a gestão de obras e frotas na construção civil através de tecnologia acessível e integrada." },
-  { icone: Lightbulb, titulo: "Visão", texto: "Ser a plataforma de referência para construtoras e concreteiras que buscam eficiência, controle financeiro e decisões baseadas em dados." },
+  {
+    icone: Target,
+    titulo: "Missão",
+    texto: "Transformar a gestão de obras, frotas e projetos na construção civil com tecnologia acessível e integrada.",
+  },
+  {
+    icone: Lightbulb,
+    titulo: "Visão",
+    texto:
+      "Ser a plataforma de referência para quem constrói e projeta e busca eficiência, controle financeiro e decisões baseadas em dados.",
+  },
   { icone: Heart, titulo: "Valores", texto: "Simplicidade, transparência e compromisso com o resultado do cliente." },
 ];
 
 export default function SobrePage() {
   return (
-    <div className="mx-auto max-w-4xl px-6 py-20">
-      <h1 className="text-4xl font-bold">Sobre a Agrega</h1>
-      <p className="mt-6 text-lg text-stone-600">
-        A Agrega nasceu da experiência de profissionais da engenharia civil que conhecem, na prática,
-        as limitações dos softwares genéricos. Decidimos criar soluções que realmente entendem os
-        desafios de construtoras e concreteiras.
-      </p>
+    <>
+      <CabecalhoPagina
+        rotulo="Sobre"
+        titulo="Feito por quem conhece a obra."
+        texto="A Agrega nasceu da experiência de profissionais da engenharia e da arquitetura que conhecem, na prática, as limitações dos softwares genéricos."
+      />
 
-      <div className="mt-16 grid gap-8 md:grid-cols-3">
-        {valores.map((v) => (
-          <div key={v.titulo} className="rounded-2xl border border-stone-200 p-6">
-            <v.icone size={32} className="text-agrega-graphite" />
-            <h2 className="mt-4 text-xl font-semibold">{v.titulo}</h2>
-            <p className="mt-2 text-stone-600">{v.texto}</p>
-          </div>
-        ))}
-      </div>
+      <div className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="grid gap-5 md:grid-cols-3">
+          {valores.map((v) => (
+            <div key={v.titulo} className="rounded-3xl border border-agrega-line bg-agrega-surface p-8">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-agrega-blue text-white">
+                <v.icone size={24} />
+              </span>
+              <h2 className="mt-6 font-display text-[22px] font-bold">{v.titulo}</h2>
+              <p className="mt-2.5 leading-relaxed text-agrega-muted">{v.texto}</p>
+            </div>
+          ))}
+        </div>
 
-      <div className="mt-16">
-        <h2 className="text-2xl font-bold">Equipe</h2>
-        <p className="mt-4 text-stone-600">
-          Fundada por profissionais de engenharia civil. Conforme a empresa cresce, novos membros serão apresentados aqui.
-        </p>
+        <div className="mt-6 rounded-3xl border border-agrega-line p-8 md:p-12">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight">Equipe</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-agrega-muted">
+            Fundada por profissionais da construção civil. Conforme a empresa cresce, novos membros serão apresentados aqui.
+          </p>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

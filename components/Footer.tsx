@@ -1,30 +1,45 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
+import { apps, produtos } from "@/lib/produtos";
 
 export default function Footer() {
   return (
-    <footer className="bg-stone-900 text-stone-300">
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-3">
+    <footer className="border-t border-agrega-line text-sm text-agrega-muted">
+      <div className="mx-auto grid max-w-6xl gap-8 px-6 pb-8 pt-14 sm:grid-cols-2 md:grid-cols-4">
         <div>
-          <p className="text-xl font-bold text-white">Agrega</p>
-          <p className="mt-2 text-sm">Gestão de obras e frotas para a construção civil.</p>
+          <Logo tamanho={26} />
+          <p className="mt-3.5 leading-relaxed">Software de gestão para a construção civil.</p>
+          <a href="mailto:contato@agregaerp.com.br" className="mt-1.5 inline-block hover:text-agrega-ink">
+            contato@agregaerp.com.br
+          </a>
         </div>
 
-        <div>
-          <p className="font-semibold text-white">Links</p>
-          <ul className="mt-2 space-y-1 text-sm">
-            <li><Link href="/produtos" className="hover:text-white">Produtos</Link></li>
-            <li><Link href="/sobre" className="hover:text-white">Sobre</Link></li>
-            <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
-            <li><Link href="/contato" className="hover:text-white">Contato</Link></li>
-          </ul>
+        <div className="flex flex-col gap-2">
+          <p className="mb-1 font-semibold text-agrega-ink">Produtos</p>
+          {produtos.map((p) => (
+            <Link key={p.id} href={`/produtos#${p.id}`} className="hover:text-agrega-ink">
+              {p.nome.replace("Agrega ", "")}
+            </Link>
+          ))}
         </div>
 
-        <div>
-          <p className="font-semibold text-white">Contato</p>
-          <p className="mt-2 text-sm">contato@agregaerp.com.br</p>
+        <div className="flex flex-col gap-2">
+          <p className="mb-1 font-semibold text-agrega-ink">Empresa</p>
+          <Link href="/sobre" className="hover:text-agrega-ink">Sobre</Link>
+          <Link href="/blog" className="hover:text-agrega-ink">Blog</Link>
+          <Link href="/contato" className="hover:text-agrega-ink">Contato</Link>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <p className="mb-1 font-semibold text-agrega-ink">Entrar</p>
+          {apps.map((a) => (
+            <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="hover:text-agrega-ink">
+              {a.label}
+            </a>
+          ))}
         </div>
       </div>
-      <div className="border-t border-stone-800 py-4 text-center text-xs">
+      <div className="mx-auto max-w-6xl border-t border-agrega-line px-6 py-6 text-[13px] text-agrega-subtle">
         © {new Date().getFullYear()} Agrega. Todos os direitos reservados.
       </div>
     </footer>
