@@ -74,7 +74,7 @@ export const produtos: Produto[] = [
 
 export const apps = [
   { href: "https://app.agregaerp.com.br", label: "Agrega Construtoras", icone: "/logos/agrega-construtoras-icone.svg" },
-  { href: "https://viabiliza-production.up.railway.app", label: "Agrega Incorporadoras", icone: "/logos/agrega-incorporadoras-icone.svg" },
+  { href: "https://incorporadoras.agregaerp.com.br/entrar", label: "Agrega Incorporadoras", icone: "/logos/agrega-incorporadoras-icone.svg" },
   { href: "https://agrega-app-teste.up.railway.app", label: "Agrega Concreteiras", icone: "/logos/agrega-concreteiras-icone.svg" },
   { href: "https://hub.agregaerp.com.br", label: "Agrega Hub", icone: "/logos/agrega-hub-icone.svg" },
 ];
