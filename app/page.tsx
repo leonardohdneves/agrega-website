@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Notebook from "@/components/Notebook";
+import SimboloProdutos from "@/components/SimboloProdutos";
+import TelasProdutos from "@/components/TelasProdutos";
 import SeloGiratorio from "@/components/SeloGiratorio";
 import { produtos } from "@/lib/produtos";
 import { dataPorExtenso, posts } from "@/lib/posts";
@@ -31,28 +32,30 @@ export default function Home() {
 
   return (
     <>
-      {/* Topo */}
-      <section className="hero-diagonal -mt-[84px] overflow-hidden border-b border-agrega-line px-6 pb-24 pt-[160px] md:pt-[192px]">
-        <div className="mx-auto max-w-6xl">
-          <p className="rotulo">Software para a construção civil</p>
-          <h1 className="titulo-hero mt-5 max-w-[860px] font-display text-[40px] font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink sm:text-[52px] md:text-[60px]">
-            Gestão de <b>obras</b>, <b>terrenos</b>, <b>frotas</b> e <b>projetos</b> conectada num <b>só lugar</b>.
-          </h1>
-          <p className="mt-6 max-w-[600px] text-lg leading-relaxed text-agrega-muted">
-            Quatro produtos com a mesma base de dados, feitos para quem constrói, incorpora, entrega concreto e coordena
-            projetos.
-          </p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <Link href="/contato" className="btn-primario h-[54px] px-9">
-              Agendar demonstração <ArrowRight size={18} />
-            </Link>
-            <Link href="/produtos" className="btn-contorno h-[54px] px-9">
-              Ver os produtos
-            </Link>
+      {/* Topo: tela cheia, sem notebook */}
+      <section className="hero-diagonal -mt-[84px] flex min-h-[100svh] items-center overflow-hidden border-b border-agrega-line px-6 pb-20 pt-[150px]">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
+          <div>
+            <p className="rotulo">Software para a construção civil</p>
+            <h1 className="titulo-hero mt-5 font-display text-[40px] font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink sm:text-[52px] md:text-[62px]">
+              Gestão de <b>obras</b>, <b>terrenos</b>, <b>frotas</b> e <b>projetos</b> conectada num <b>só lugar</b>.
+            </h1>
+            <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-agrega-muted">
+              Quatro produtos com a mesma base de dados, feitos para quem constrói, incorpora, entrega concreto e
+              coordena projetos.
+            </p>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <Link href="/contato" className="btn-primario h-[54px] px-9">
+                Agendar demonstração <ArrowRight size={18} />
+              </Link>
+              <Link href="/produtos" className="btn-contorno h-[54px] px-9">
+                Ver os produtos
+              </Link>
+            </div>
           </div>
-        </div>
-        <div className="mt-20 md:mt-24">
-          <Notebook />
+          <div className="hidden justify-center lg:flex">
+            <SimboloProdutos />
+          </div>
         </div>
       </section>
 
@@ -71,18 +74,18 @@ export default function Home() {
                 <Link
                   key={p.id}
                   href={`/produtos#${p.id}`}
-                  className="group relative flex flex-col border-b border-r border-agrega-line-strong px-7 pb-9 pt-10 transition hover:bg-agrega-surface"
+                  className="group relative flex flex-col items-center border-b border-r border-agrega-line-strong px-7 pb-9 pt-10 text-center transition hover:bg-agrega-surface"
                 >
                   <span
                     className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition group-hover:scale-x-100"
                     style={{ background: p.cor }}
                     aria-hidden="true"
                   />
-                  <div className="flex items-center justify-between">
+                  <div className="relative flex w-full items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={p.icone} alt="" aria-hidden="true" className="h-14 w-14 rounded-2xl shadow-md shadow-black/10" />
                     {p.novo && (
-                      <span className="rounded-full bg-agrega-hub-dark px-3 py-1 text-xs font-semibold text-white">Novo</span>
+                      <span className="absolute right-0 top-0 rounded-full bg-agrega-hub-dark px-3 py-1 text-xs font-semibold text-white">Novo</span>
                     )}
                   </div>
                   <h3 className="mt-7 font-display text-[22px] font-bold text-agrega-ink">{p.nome.replace("Agrega ", "")}</h3>
@@ -105,6 +108,21 @@ export default function Home() {
             <Link href="/produtos" className="btn-contorno px-9">
               Todos os detalhes
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Por dentro */}
+      <section className="bg-agrega-surface px-6 py-24 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center">
+            <p className="rotulo">Por dentro</p>
+            <h2 className="titulo-secao mt-4">
+              <b>Cada app</b> na tela
+            </h2>
+          </div>
+          <div className="mt-14">
+            <TelasProdutos />
           </div>
         </div>
       </section>
