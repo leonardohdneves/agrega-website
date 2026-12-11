@@ -28,6 +28,9 @@ module.exports = {
           'hub-dark': '#15803D',
           'hub-soft': '#E7F6EE',
           'hub-light': '#5FD39A',
+          // Agrega Incorporadoras
+          roxo: '#7C5CFF',
+          'roxo-dark': '#5B3FD6',
         },
       },
       fontFamily: {

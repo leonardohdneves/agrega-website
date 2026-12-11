@@ -6,11 +6,14 @@ export type Produto = {
   descricao: string;
   recursos: string[];
   novo?: boolean;
+  /** Cor do produto para usar no site. */
+  cor: string;
 };
 
 export const produtos: Produto[] = [
   {
     id: "construtoras",
+    cor: "#1F5FAD",
     nome: "Agrega Construtoras",
     icone: "/logos/agrega-construtoras-icone.svg",
     resumo: "Orçamento, cronograma, compras, medições e financeiro da obra num só sistema.",
@@ -25,7 +28,24 @@ export const produtos: Produto[] = [
     ],
   },
   {
+    id: "incorporadoras",
+    cor: "#7C5CFF",
+    nome: "Agrega Incorporadoras",
+    icone: "/logos/agrega-incorporadoras-icone.svg",
+    resumo: "Viabilidade de empreendimentos: saiba se o terreno para de pé antes de comprar.",
+    descricao:
+      "Estudo de viabilidade técnica e econômica de incorporação. Do potencial construtivo do terreno ao fluxo de caixa mês a mês, com os indicadores para decidir a compra.",
+    recursos: [
+      "Potencial construtivo e quadro de áreas (NBR 12721)",
+      "Custo de obra pelo CUB, com base por estado e mês",
+      "Vendas, permuta, financiamento e fluxo de caixa mensal",
+      "TIR, VPL, exposição máxima e payback",
+      "Cenários, sensibilidade e versões do estudo",
+    ],
+  },
+  {
     id: "concreteiras",
+    cor: "#C2410C",
     nome: "Agrega Concreteiras",
     icone: "/logos/agrega-concreteiras-icone.svg",
     resumo: "Frota de betoneiras e bombas, operação e financeiro com custo por veículo.",
@@ -41,6 +61,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "hub",
+    cor: "#2FA36B",
     nome: "Agrega Hub",
     icone: "/logos/agrega-hub-icone.svg",
     novo: true,
@@ -59,6 +80,7 @@ export const produtos: Produto[] = [
 
 export const apps = [
   { href: "https://app.agregaerp.com.br", label: "Agrega Construtoras", icone: "/logos/agrega-construtoras-icone.svg" },
+  { href: "https://incorporadoras.agregaerp.com.br/entrar", label: "Agrega Incorporadoras", icone: "/logos/agrega-incorporadoras-icone.svg" },
   { href: "https://agrega-app-teste.up.railway.app", label: "Agrega Concreteiras", icone: "/logos/agrega-concreteiras-icone.svg" },
   { href: "https://hub.agregaerp.com.br", label: "Agrega Hub", icone: "/logos/agrega-hub-icone.svg" },
 ];

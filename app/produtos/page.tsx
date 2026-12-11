@@ -13,7 +13,7 @@ export default function ProdutosPage() {
       <CabecalhoPagina
         rotulo="Produtos"
         titulo="Um produto para cada frente da construção."
-        texto="Soluções especializadas para construtoras, concreteiras e coordenação de projetos, com a mesma base de dados."
+        texto="Soluções especializadas para construtoras, incorporadoras, concreteiras e coordenação de projetos, com a mesma base de dados."
       />
 
       <div className="mx-auto max-w-6xl space-y-6 px-6 pb-24">
