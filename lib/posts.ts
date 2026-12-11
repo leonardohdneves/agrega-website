@@ -9,6 +9,9 @@ export type Post = {
   produto: "construtoras" | "incorporadoras" | "concreteiras" | "hub";
   data: string; // AAAA-MM-DD
   autor: string;
+  /** Foto de capa (Unsplash, licença Unsplash: uso comercial livre) e crédito do fotógrafo */
+  imagem?: string;
+  credito?: string;
 };
 
 // Texto de cada post em content/blog/<slug>.md
@@ -21,6 +24,8 @@ export const posts: Post[] = [
     produto: "construtoras",
     data: "2026-12-10",
     autor: "Equipe Agrega",
+    imagem: "https://images.unsplash.com/photo-1768839722382-d483ad9b079a?w=1200&q=75&auto=format&fit=crop",
+    credito: "Sasun Bughdaryan / Unsplash",
   },
   {
     slug: "curva-s-avanco-fisico",
@@ -30,6 +35,8 @@ export const posts: Post[] = [
     produto: "construtoras",
     data: "2026-12-10",
     autor: "Equipe Agrega",
+    imagem: "https://images.unsplash.com/photo-1772442198624-4fc4d7281e89?w=1200&q=75&auto=format&fit=crop",
+    credito: "GN Group / Unsplash",
   },
   {
     slug: "custo-por-betoneira",
@@ -39,6 +46,8 @@ export const posts: Post[] = [
     produto: "concreteiras",
     data: "2026-12-10",
     autor: "Equipe Agrega",
+    imagem: "https://images.unsplash.com/photo-1527410651988-c2f385ccd3f7?w=1200&q=75&auto=format&fit=crop",
+    credito: "CHUTTERSNAP / Unsplash",
   },
   {
     slug: "manutencao-preventiva-frota",
@@ -48,6 +57,8 @@ export const posts: Post[] = [
     produto: "concreteiras",
     data: "2026-12-10",
     autor: "Equipe Agrega",
+    imagem: "https://images.unsplash.com/photo-1777213003301-9efd6d58357d?w=1200&q=75&auto=format&fit=crop",
+    credito: "Diego Romeo / Unsplash",
   },
   {
     slug: "o-que-e-cde",
@@ -57,6 +68,8 @@ export const posts: Post[] = [
     produto: "hub",
     data: "2026-12-10",
     autor: "Equipe Agrega",
+    imagem: "https://images.unsplash.com/photo-1781888688940-5730c3fd5baf?w=1200&q=75&auto=format&fit=crop",
+    credito: "Jonathan Borba / Unsplash",
   },
   {
     slug: "ciclos-de-compatibilizacao",
@@ -66,6 +79,8 @@ export const posts: Post[] = [
     produto: "hub",
     data: "2026-12-10",
     autor: "Equipe Agrega",
+    imagem: "https://images.unsplash.com/photo-1581094488379-6a10d04c0f04?w=1200&q=75&auto=format&fit=crop",
+    credito: "ThisisEngineering / Unsplash",
   },
 ];
 
