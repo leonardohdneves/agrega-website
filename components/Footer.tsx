@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="border-t border-agrega-line text-sm text-agrega-muted">
       <div className="mx-auto grid max-w-6xl gap-8 px-6 pb-8 pt-14 sm:grid-cols-2 md:grid-cols-4">
         <div>
-          <Logo tamanho={26} />
+          <Logo tamanho={36} />
           <p className="mt-3.5 leading-relaxed">Software de gestão para a construção civil.</p>
           <a href="mailto:contato@agregaerp.com.br" className="mt-1.5 inline-block hover:text-agrega-ink">
             contato@agregaerp.com.br
@@ -17,7 +17,9 @@ export default function Footer() {
         <div className="flex flex-col gap-2">
           <p className="mb-1 font-semibold text-agrega-ink">Produtos</p>
           {produtos.map((p) => (
-            <Link key={p.id} href={`/produtos#${p.id}`} className="hover:text-agrega-ink">
+            <Link key={p.id} href={`/produtos#${p.id}`} className="flex items-center gap-2 hover:text-agrega-ink">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.icone} alt="" aria-hidden="true" className="h-5 w-5 rounded-md" />
               {p.nome.replace("Agrega ", "")}
             </Link>
           ))}
@@ -33,7 +35,9 @@ export default function Footer() {
         <div className="flex flex-col gap-2">
           <p className="mb-1 font-semibold text-agrega-ink">Entrar</p>
           {apps.map((a) => (
-            <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="hover:text-agrega-ink">
+            <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-agrega-ink">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={a.icone} alt="" aria-hidden="true" className="h-5 w-5 rounded-md" />
               {a.label}
             </a>
           ))}
