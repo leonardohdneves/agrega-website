@@ -1,16 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Building2, Layers, LandPlot, Truck, type LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Notebook from "@/components/Notebook";
 import SeloGiratorio from "@/components/SeloGiratorio";
 import { produtos } from "@/lib/produtos";
 import { dataPorExtenso, posts } from "@/lib/posts";
-
-const icones: Record<string, LucideIcon> = {
-  construtoras: Building2,
-  incorporadoras: LandPlot,
-  concreteiras: Truck,
-  hub: Layers,
-};
 
 const segmentos = [
   "Construtoras",
@@ -74,7 +67,6 @@ export default function Home() {
           </div>
           <div className="mt-14 grid border-l border-t border-agrega-line-strong sm:grid-cols-2 lg:grid-cols-4">
             {produtos.map((p) => {
-              const Icone = icones[p.id];
               return (
                 <Link
                   key={p.id}
@@ -87,7 +79,8 @@ export default function Home() {
                     aria-hidden="true"
                   />
                   <div className="flex items-center justify-between">
-                    <Icone size={40} strokeWidth={1.25} style={{ color: p.cor }} aria-hidden="true" />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.icone} alt="" aria-hidden="true" className="h-14 w-14 rounded-2xl shadow-md shadow-black/10" />
                     {p.novo && (
                       <span className="rounded-full bg-agrega-hub-dark px-3 py-1 text-xs font-semibold text-white">Novo</span>
                     )}

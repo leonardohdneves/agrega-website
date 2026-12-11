@@ -17,7 +17,9 @@ export default function Footer() {
         <div className="flex flex-col gap-2">
           <p className="mb-1 font-semibold text-agrega-ink">Produtos</p>
           {produtos.map((p) => (
-            <Link key={p.id} href={`/produtos#${p.id}`} className="hover:text-agrega-ink">
+            <Link key={p.id} href={`/produtos#${p.id}`} className="flex items-center gap-2 hover:text-agrega-ink">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.icone} alt="" aria-hidden="true" className="h-5 w-5 rounded-md" />
               {p.nome.replace("Agrega ", "")}
             </Link>
           ))}
@@ -33,7 +35,9 @@ export default function Footer() {
         <div className="flex flex-col gap-2">
           <p className="mb-1 font-semibold text-agrega-ink">Entrar</p>
           {apps.map((a) => (
-            <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="hover:text-agrega-ink">
+            <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-agrega-ink">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={a.icone} alt="" aria-hidden="true" className="h-5 w-5 rounded-md" />
               {a.label}
             </a>
           ))}
