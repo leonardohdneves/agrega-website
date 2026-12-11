@@ -24,8 +24,7 @@ export const posts: Post[] = [
     produto: "construtoras",
     data: "2026-12-10",
     autor: "Equipe Agrega",
-    imagem: "https://images.unsplash.com/photo-1768839722382-d483ad9b079a?w=1200&q=75&auto=format&fit=crop",
-    credito: "Sasun Bughdaryan / Unsplash",
+    imagem: "https://agregaerp.com.br/blog/orcado-x-realizado-grafico.png",
   },
   {
     slug: "curva-s-avanco-fisico",
@@ -35,8 +34,8 @@ export const posts: Post[] = [
     produto: "construtoras",
     data: "2026-12-10",
     autor: "Equipe Agrega",
-    imagem: "https://images.unsplash.com/photo-1772442198624-4fc4d7281e89?w=1200&q=75&auto=format&fit=crop",
-    credito: "GN Group / Unsplash",
+    imagem: "https://images.unsplash.com/photo-1778074762022-c33cc42f79ae?w=1200&q=75&auto=format&fit=crop",
+    credito: "alan boyce / Unsplash",
   },
   {
     slug: "custo-por-betoneira",
