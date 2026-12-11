@@ -39,10 +39,10 @@ export default function Home() {
   return (
     <>
       {/* Topo */}
-      <section className="hero-diagonal -mt-[68px] overflow-hidden px-6 pb-24 pt-[148px] md:pt-[180px]">
+      <section className="hero-diagonal -mt-[68px] overflow-hidden border-b border-agrega-line px-6 pb-24 pt-[148px] md:pt-[180px]">
         <div className="mx-auto max-w-6xl">
           <p className="rotulo">Software para a construção civil</p>
-          <h1 className="titulo-hero mt-5 max-w-[860px] font-display text-[40px] font-light leading-[1.12] tracking-[-0.02em] text-white sm:text-[52px] md:text-[60px]">
+          <h1 className="titulo-hero mt-5 max-w-[860px] font-display text-[40px] font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink sm:text-[52px] md:text-[60px]">
             Gestão de <b>obras</b>, <b>terrenos</b>, <b>frotas</b> e <b>projetos</b> conectada num <b>só lugar</b>.
           </h1>
           <p className="mt-6 max-w-[600px] text-lg leading-relaxed text-agrega-muted">
@@ -79,7 +79,7 @@ export default function Home() {
                 <Link
                   key={p.id}
                   href={`/produtos#${p.id}`}
-                  className="group relative flex flex-col border-b border-r border-agrega-line-strong px-7 pb-9 pt-10 transition hover:bg-white/[0.03]"
+                  className="group relative flex flex-col border-b border-r border-agrega-line-strong px-7 pb-9 pt-10 transition hover:bg-agrega-surface"
                 >
                   <span
                     className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition group-hover:scale-x-100"
@@ -92,7 +92,7 @@ export default function Home() {
                       <span className="rounded-full bg-agrega-hub-dark px-3 py-1 text-xs font-semibold text-white">Novo</span>
                     )}
                   </div>
-                  <h3 className="mt-7 font-display text-[22px] font-bold text-white">{p.nome.replace("Agrega ", "")}</h3>
+                  <h3 className="mt-7 font-display text-[22px] font-bold text-agrega-ink">{p.nome.replace("Agrega ", "")}</h3>
                   <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.14em]" style={{ color: p.cor }}>
                     Agrega {p.nome.replace("Agrega ", "")}
                   </p>
@@ -101,7 +101,7 @@ export default function Home() {
                       <li key={r}>{r}</li>
                     ))}
                   </ul>
-                  <span className="mt-auto pt-8 text-[15px] font-semibold text-white">
+                  <span className="mt-auto pt-8 text-[15px] font-semibold text-agrega-blue">
                     Conhecer <span className="inline-block transition group-hover:translate-x-1">→</span>
                   </span>
                 </Link>
@@ -120,20 +120,20 @@ export default function Home() {
       <section className="relative overflow-hidden border-y border-agrega-line">
         <div
           className="pointer-events-none absolute -right-48 top-1/2 h-[620px] w-[620px] -translate-y-1/2 rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(124,92,255,0.28), rgba(124,92,255,0) 65%)" }}
+          style={{ background: "radial-gradient(circle, rgba(124,92,255,0.12), rgba(124,92,255,0) 65%)" }}
           aria-hidden="true"
         />
         <div className="relative grid md:grid-cols-[1fr_minmax(0,1.15fr)]">
           {/* Prancha técnica no lugar de foto */}
-          <div className="relative min-h-[320px] border-agrega-line bg-[#08111F] md:min-h-[560px] md:border-r" aria-hidden="true">
+          <div className="relative min-h-[320px] border-agrega-line bg-[#F3F7FD] md:min-h-[560px] md:border-r" aria-hidden="true">
             <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 560">
               <defs>
                 <pattern id="malha" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M24 0H0V24" fill="none" stroke="#14243C" strokeWidth="1" />
+                  <path d="M24 0H0V24" fill="none" stroke="#DCE6F4" strokeWidth="1" />
                 </pattern>
               </defs>
               <rect width="600" height="560" fill="url(#malha)" />
-              <g fill="none" stroke="#6FA3E6" strokeWidth="1.4" opacity="0.9">
+              <g fill="none" stroke="#1F5FAD" strokeWidth="1.4" opacity="0.9">
                 <rect x="150" y="130" width="300" height="330" />
                 <line x1="150" y1="196" x2="450" y2="196" />
                 <line x1="150" y1="262" x2="450" y2="262" />
@@ -144,7 +144,7 @@ export default function Home() {
                 <polyline points="130,130 300,70 470,130" />
                 <rect x="280" y="410" width="40" height="50" />
               </g>
-              <g stroke="#A897FF" strokeWidth="1" opacity="0.8">
+              <g stroke="#7C5CFF" strokeWidth="1" opacity="0.8">
                 <line x1="110" y1="130" x2="110" y2="460" />
                 <line x1="104" y1="130" x2="116" y2="130" />
                 <line x1="104" y1="460" x2="116" y2="460" />
@@ -152,15 +152,15 @@ export default function Home() {
                 <line x1="150" y1="489" x2="150" y2="501" />
                 <line x1="450" y1="489" x2="450" y2="501" />
               </g>
-              <g fill="#A897FF" fontFamily="monospace" fontSize="12">
+              <g fill="#7C5CFF" fontFamily="monospace" fontSize="12">
                 <text x="60" y="300">16,50</text>
                 <text x="278" y="518">24,00</text>
               </g>
-              <g fill="#5FD39A">
+              <g fill="#2FA36B">
                 <circle cx="450" cy="196" r="5" />
                 <circle cx="250" cy="328" r="5" />
               </g>
-              <g fill="#F59A5B">
+              <g fill="#C2410C">
                 <circle cx="350" cy="262" r="5" />
               </g>
             </svg>
@@ -168,19 +168,19 @@ export default function Home() {
 
           <div className="flex flex-col gap-10 px-6 py-20 md:flex-row md:items-center md:gap-14 md:px-14">
             <div className="flex shrink-0 flex-col items-center gap-6">
-              <span className="hidden h-24 w-px bg-gradient-to-b from-transparent to-white/40 md:block" aria-hidden="true" />
+              <span className="hidden h-24 w-px bg-gradient-to-b from-transparent to-agrega-ink/25 md:block" aria-hidden="true" />
               <SeloGiratorio />
-              <span className="hidden h-24 w-px bg-gradient-to-t from-transparent to-white/40 md:block" aria-hidden="true" />
+              <span className="hidden h-24 w-px bg-gradient-to-t from-transparent to-agrega-ink/25 md:block" aria-hidden="true" />
             </div>
             <div>
               <p className="rotulo">Sobre a Agrega</p>
-              <p className="mt-5 text-[21px] leading-[1.6] text-white md:text-[23px]">
+              <p className="mt-5 text-[21px] leading-[1.6] md:text-[23px] text-agrega-ink">
                 Feito por quem conhece a obra. A Agrega nasceu da engenharia e da arquitetura para resolver o que o
                 software genérico não resolve:{" "}
-                <span className="text-agrega-blue-light">orçamento que vira cronograma</span>,{" "}
-                <span className="text-agrega-roxo-light">viabilidade antes de comprar o terreno</span>,{" "}
-                <span className="text-agrega-orange-light">custo por betoneira</span> e{" "}
-                <span className="text-agrega-hub-light">projetos compatibilizados</span>.
+                <span className="text-agrega-blue">orçamento que vira cronograma</span>,{" "}
+                <span className="text-agrega-roxo">viabilidade antes de comprar o terreno</span>,{" "}
+                <span className="text-agrega-orange">custo por betoneira</span> e{" "}
+                <span className="text-agrega-hub-dark">projetos compatibilizados</span>.
               </p>
               <Link href="/sobre" className="btn-contorno mt-10 px-8">
                 Mais sobre a Agrega
@@ -204,21 +204,21 @@ export default function Home() {
               <Link
                 key={p.slug}
                 href={`/blog/${p.slug}`}
-                className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-2xl border border-agrega-line-strong bg-agrega-panel p-7 transition hover:-translate-y-1 hover:border-white/25"
+                className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-2xl border border-agrega-line-strong bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <span
-                  className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-40 transition group-hover:opacity-70"
+                  className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-20 transition group-hover:opacity-35"
                   style={{ background: `radial-gradient(circle, ${corDoProduto[p.produto]}, transparent 65%)` }}
                   aria-hidden="true"
                 />
                 <span className="relative font-mono text-[12px] uppercase tracking-[0.14em]" style={{ color: corDoProduto[p.produto] }}>
                   {p.categoria}
                 </span>
-                <h3 className="relative mt-5 font-display text-xl font-bold leading-snug text-white">{p.titulo}</h3>
+                <h3 className="relative mt-5 font-display text-xl font-bold leading-snug text-agrega-ink">{p.titulo}</h3>
                 <p className="relative mt-3 text-[15px] leading-relaxed text-agrega-muted">{p.resumo}</p>
                 <span className="relative mt-auto flex items-center justify-between pt-6 text-sm text-agrega-subtle">
                   {dataPorExtenso(p.data)}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-agrega-blue">
                     Ler <span className="inline-block transition group-hover:translate-x-1">→</span>
                   </span>
                 </span>
@@ -259,8 +259,8 @@ export default function Home() {
         </h2>
         <div className="mt-10 space-y-3">
           {faqs.map((f, i) => (
-            <details key={f.pergunta} open={i === 0} className="group rounded-2xl border border-agrega-line-strong bg-agrega-panel px-6 py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[17px] font-semibold text-white">
+            <details key={f.pergunta} open={i === 0} className="group rounded-2xl border border-agrega-line-strong bg-white px-6 py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-[17px] font-semibold">
                 {f.pergunta}
                 <span className="ml-4 text-2xl leading-none text-agrega-subtle transition group-open:rotate-45" aria-hidden="true">
                   +
@@ -278,7 +278,7 @@ export default function Home() {
           className="mx-auto max-w-6xl rounded-[28px] border border-agrega-line-strong px-8 py-16 text-center md:px-12 md:py-20"
           style={{
             background:
-              "radial-gradient(60% 90% at 50% 0%, rgba(124,92,255,0.22), rgba(124,92,255,0) 70%), #0A0D14",
+              "radial-gradient(60% 90% at 50% 0%, rgba(124,92,255,0.14), rgba(124,92,255,0) 70%), #F7F8FA",
           }}
         >
           <p className="rotulo">Contato</p>

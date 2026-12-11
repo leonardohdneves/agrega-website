@@ -33,7 +33,7 @@ export default function BlogPage() {
                   <Link
                     key={p.slug}
                     href={`/blog/${p.slug}`}
-                    className="group flex flex-col rounded-3xl border border-agrega-line bg-agrega-surface p-8 transition hover:-translate-y-1 hover:bg-[#121822] hover:shadow-xl hover:shadow-black/40"
+                    className="group flex flex-col rounded-3xl border border-agrega-line bg-agrega-surface p-8 transition hover:-translate-y-1 hover:bg-white hover:shadow-xl"
                   >
                     <span className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${classeCategoria(p.produto)}`}>
                       {p.categoria}
@@ -42,7 +42,7 @@ export default function BlogPage() {
                     <p className="mt-3 leading-relaxed text-agrega-muted">{p.resumo}</p>
                     <span className="mt-auto pt-6 text-sm text-agrega-subtle">
                       {dataPorExtenso(p.data)}
-                      <span className="float-right font-semibold text-agrega-blue-light">
+                      <span className="float-right font-semibold text-agrega-blue">
                         Ler <span className="inline-block transition group-hover:translate-x-1">→</span>
                       </span>
                     </span>

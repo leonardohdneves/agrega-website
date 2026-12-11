@@ -6,14 +6,14 @@ export type Produto = {
   descricao: string;
   recursos: string[];
   novo?: boolean;
-  /** Cor do produto para usar sobre o fundo escuro do site. */
+  /** Cor do produto para usar no site. */
   cor: string;
 };
 
 export const produtos: Produto[] = [
   {
     id: "construtoras",
-    cor: "#6FA3E6",
+    cor: "#1F5FAD",
     nome: "Agrega Construtoras",
     icone: "/logos/agrega-construtoras-icone.svg",
     resumo: "Orçamento, cronograma, compras, medições e financeiro da obra num só sistema.",
@@ -29,7 +29,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "incorporadoras",
-    cor: "#A897FF",
+    cor: "#7C5CFF",
     nome: "Agrega Incorporadoras",
     icone: "/logos/agrega-incorporadoras-icone.svg",
     resumo: "Viabilidade de empreendimentos: saiba se o terreno para de pé antes de comprar.",
@@ -45,7 +45,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "concreteiras",
-    cor: "#F59A5B",
+    cor: "#C2410C",
     nome: "Agrega Concreteiras",
     icone: "/logos/agrega-concreteiras-icone.svg",
     resumo: "Frota de betoneiras e bombas, operação e financeiro com custo por veículo.",
@@ -61,7 +61,7 @@ export const produtos: Produto[] = [
   },
   {
     id: "hub",
-    cor: "#5FD39A",
+    cor: "#2FA36B",
     nome: "Agrega Hub",
     icone: "/logos/agrega-hub-icone.svg",
     novo: true,

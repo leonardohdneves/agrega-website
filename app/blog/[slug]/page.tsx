@@ -46,7 +46,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           <p className="mt-5 text-sm text-agrega-subtle">
             {post.autor} · <time dateTime={post.data}>{dataPorExtenso(post.data)}</time> · {minutosDeLeitura(texto)} min de leitura
           </p>
-          <div className="mt-10 border-t border-agrega-line pt-4 text-[17px] leading-[1.75] text-[#C9D0DB]">
+          <div className="mt-10 border-t border-agrega-line pt-4 text-[17px] leading-[1.75] text-gray-700">
             <Markdown texto={texto} />
           </div>
 
@@ -72,11 +72,11 @@ export default function PostPage({ params }: { params: { slug: string } }) {
               <Link
                 key={p.slug}
                 href={`/blog/${p.slug}`}
-                className="group rounded-3xl border border-agrega-line bg-agrega-panel p-7 transition hover:-translate-y-1 hover:shadow-xl"
+                className="group rounded-3xl border border-agrega-line bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <span className="text-xs font-semibold text-agrega-blue-light">{p.categoria}</span>
+                <span className="text-xs font-semibold text-agrega-blue">{p.categoria}</span>
                 <p className="mt-2 font-display text-lg font-bold leading-snug">{p.titulo}</p>
-                <span className="mt-4 inline-flex items-center gap-1 font-semibold text-agrega-blue-light">
+                <span className="mt-4 inline-flex items-center gap-1 font-semibold text-agrega-blue">
                   Ler <ArrowRight size={16} className="transition group-hover:translate-x-1" />
                 </span>
               </Link>
