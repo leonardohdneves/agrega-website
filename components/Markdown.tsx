@@ -13,7 +13,7 @@ function inline(texto: string): ReactNode[] {
     if (m[1]) partes.push(<strong key={m.index} className="font-semibold text-agrega-ink">{m[1]}</strong>);
     else
       partes.push(
-        <Link key={m.index} href={m[3]} className="font-semibold text-agrega-blue underline-offset-4 hover:underline">
+        <Link key={m.index} href={m[3]} className="font-semibold text-agrega-blue-light underline-offset-4 hover:underline">
           {m[2]}
         </Link>
       );
@@ -51,7 +51,7 @@ export default function Markdown({ texto }: { texto: string }) {
             <ol key={i} className="mt-5 space-y-2.5">
               {linhas.map((l, j) => (
                 <li key={j} className="flex gap-3">
-                  <span className="font-mono text-sm leading-7 text-agrega-blue">{String(j + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-sm leading-7 text-agrega-blue-light">{String(j + 1).padStart(2, "0")}</span>
                   <span>{inline(l.replace(/^\d+\. /, ""))}</span>
                 </li>
               ))}

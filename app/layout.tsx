@@ -7,7 +7,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["300", "400", "600", "700", "800"],
   variable: "--font-montserrat",
   display: "swap",
 });
@@ -37,7 +37,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={`${inter.variable} ${montserrat.variable} ${plexMono.variable}`}>
-      <body className="flex min-h-screen flex-col bg-white font-sans text-agrega-ink">
+      <body className="flex min-h-screen flex-col bg-agrega-night font-sans text-agrega-ink">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -33,7 +33,7 @@ export default function ContatoPage() {
   };
 
   const campo =
-    "mt-1.5 w-full rounded-xl border border-agrega-line-strong bg-white px-4 py-3 text-agrega-ink transition focus:border-agrega-blue focus:outline-none focus:ring-4 focus:ring-agrega-blue/10";
+    "mt-1.5 w-full rounded-xl border border-agrega-line-strong bg-agrega-night px-4 py-3 text-agrega-ink transition focus:border-agrega-blue focus:outline-none focus:ring-4 focus:ring-agrega-blue/10";
   const rotulo = "text-sm font-medium text-agrega-ink";
 
   return (
@@ -51,15 +51,15 @@ export default function ContatoPage() {
           <div className="mt-10 space-y-3">
             <a
               href="mailto:contato@agregaerp.com.br"
-              className="flex items-center gap-4 rounded-2xl border border-agrega-line bg-white p-4 hover:border-agrega-blue"
+              className="flex items-center gap-4 rounded-2xl border border-agrega-line bg-agrega-panel p-4 hover:border-agrega-blue"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-agrega-blue-soft text-agrega-blue">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-agrega-blue-soft text-agrega-blue-light">
                 <Mail size={20} />
               </span>
               contato@agregaerp.com.br
             </a>
-            <p className="flex items-center gap-4 rounded-2xl border border-agrega-line bg-white p-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-agrega-blue-soft text-agrega-blue">
+            <p className="flex items-center gap-4 rounded-2xl border border-agrega-line bg-agrega-panel p-4">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-agrega-blue-soft text-agrega-blue-light">
                 <Phone size={20} />
               </span>
               WhatsApp: (00) 00000-0000
@@ -67,7 +67,7 @@ export default function ContatoPage() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5 rounded-3xl border border-agrega-line bg-white p-8 shadow-xl shadow-black/5">
+        <form onSubmit={handleSubmit} className="space-y-5 rounded-3xl border border-agrega-line bg-agrega-panel p-8 shadow-2xl shadow-black/50">
           <div>
             <label htmlFor="nome" className={rotulo}>Nome</label>
             <input id="nome" required name="nome" value={formData.nome} onChange={handleChange} className={campo} />
@@ -101,7 +101,7 @@ export default function ContatoPage() {
           <button type="submit" className="btn-primario w-full">
             Enviar
           </button>
-          {enviado && <p className="text-center text-green-700">Mensagem enviada. Retornaremos em breve.</p>}
+          {enviado && <p className="text-center text-green-400">Mensagem enviada. Retornaremos em breve.</p>}
         </form>
       </div>
     </div>

@@ -88,5 +88,5 @@ export function minutosDeLeitura(texto: string) {
 
 /** Cor do selo de categoria: o Hub usa verde, os demais o azul da marca. */
 export function classeCategoria(produto: Post["produto"]) {
-  return produto === "hub" ? "bg-agrega-hub-soft text-agrega-hub-dark" : "bg-agrega-blue-soft text-agrega-blue";
+  return produto === "hub" ? "bg-agrega-hub-soft text-agrega-hub-light" : "bg-agrega-blue-soft text-agrega-blue-light";
 }

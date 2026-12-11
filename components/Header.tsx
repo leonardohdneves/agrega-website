@@ -34,7 +34,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-agrega-line bg-white/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-agrega-night/75 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-6 px-6">
         <Link href="/" aria-label="Agrega, página inicial">
           <Logo />
@@ -62,14 +62,14 @@ export default function Header() {
               Entrar <ChevronDown size={16} className={appsAberto ? "rotate-180 transition" : "transition"} />
             </button>
             {appsAberto && (
-              <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-agrega-line bg-white p-2 shadow-xl">
+              <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-agrega-line-strong bg-agrega-panel p-2 shadow-2xl shadow-black/60">
                 {apps.map((a) => (
                   <a
                     key={a.href}
                     href={a.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-agrega-ink hover:bg-agrega-surface"
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-agrega-ink hover:bg-white/5"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={a.icone} alt="" aria-hidden="true" className="h-8 w-8" />
@@ -79,7 +79,7 @@ export default function Header() {
               </div>
             )}
           </div>
-          <Link href="/contato" className="btn-escuro h-11 px-5 text-[15px]">
+          <Link href="/contato" className="btn-escuro h-11 px-5 text-[15px] shadow-azul">
             Agendar demo
           </Link>
         </div>
@@ -95,7 +95,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-agrega-line bg-white px-6 py-4 md:hidden">
+        <nav className="flex flex-col gap-1 border-t border-agrega-line bg-agrega-night px-6 py-4 md:hidden">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="rounded-lg py-2.5 font-medium text-agrega-ink">
               {l.label}

@@ -4,6 +4,8 @@
 
 html {
   scroll-behavior: smooth;
+  background: #05070b;
+  color-scheme: dark;
 }
 
 body {
@@ -16,25 +18,60 @@ body {
     @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition;
   }
   .btn-primario {
-    @apply btn bg-agrega-blue text-white shadow-azul hover:bg-agrega-blue-dark;
+    @apply btn bg-agrega-blue text-white shadow-azul hover:bg-[#2A6FC4];
   }
   .btn-escuro {
-    @apply btn bg-agrega-ink text-white hover:bg-black;
+    @apply btn bg-agrega-blue text-white hover:bg-[#2A6FC4];
   }
   .btn-contorno {
-    @apply btn border border-agrega-line-strong bg-white text-agrega-ink hover:bg-agrega-surface;
+    @apply btn border border-white/70 bg-transparent text-white hover:bg-white hover:text-agrega-night;
   }
   .rotulo {
-    @apply text-sm font-semibold text-agrega-blue;
+    @apply font-mono text-[13px] font-medium uppercase tracking-[0.18em] text-agrega-blue-light;
   }
   .titulo-secao {
-    @apply font-display text-4xl font-extrabold leading-tight tracking-tight text-agrega-ink md:text-[44px];
+    @apply font-display text-4xl font-light leading-tight tracking-tight text-white md:text-[46px];
+  }
+  .titulo-secao b,
+  .titulo-hero b {
+    @apply font-extrabold;
   }
   .brilho {
-    background: radial-gradient(60% 50% at 50% 0%, rgba(31, 95, 173, 0.14), rgba(31, 95, 173, 0) 70%);
+    background: radial-gradient(70% 60% at 85% 0%, rgba(31, 95, 173, 0.35), rgba(31, 95, 173, 0) 70%);
   }
   .pontos {
-    background-image: radial-gradient(#d7dce3 1px, transparent 1px);
+    background-image: radial-gradient(#1b222c 1px, transparent 1px);
     background-size: 22px 22px;
+  }
+  /* Topo da home: corte diagonal do preto para o azul da marca */
+  .hero-diagonal {
+    background:
+      radial-gradient(60% 70% at 95% 10%, rgba(124, 92, 255, 0.35), rgba(124, 92, 255, 0) 70%),
+      linear-gradient(118deg, #05070b 0%, #05070b 46%, #0b1d3a 46.2%, #10305f 70%, #1f5fad 100%);
+  }
+  /* Faixa colorida com a borda de baixo em "V" */
+  .faixa-marca {
+    background: linear-gradient(100deg, #1f5fad 0%, #3b5fe0 45%, #7c5cff 100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 50% 100%, 0 calc(100% - 56px));
+  }
+  .anel-brilho {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 0 80px rgba(111, 163, 230, 0.25),
+      inset 0 0 60px rgba(111, 163, 230, 0.12);
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.girar {
+  animation: girar 22s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .girar {
+    animation: none;
   }
 }

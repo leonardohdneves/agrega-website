@@ -37,10 +37,10 @@ export default function ProdutosPage() {
                 Agendar demonstração <ArrowRight size={18} />
               </Link>
             </div>
-            <ul className="space-y-1 self-start rounded-2xl border border-agrega-line bg-white p-6">
+            <ul className="space-y-1 self-start rounded-2xl border border-agrega-line bg-agrega-panel p-6">
               {p.recursos.map((f) => (
                 <li key={f} className="flex items-start gap-3 rounded-lg px-2 py-2.5">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-agrega-blue-soft text-agrega-blue">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-agrega-blue-soft text-agrega-blue-light">
                     <Check size={13} strokeWidth={3} />
                   </span>
                   <span>{f}</span>
