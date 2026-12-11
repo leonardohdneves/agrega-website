@@ -4,7 +4,7 @@ import JanelaApp from "@/components/JanelaApp";
 import ProdutoCard from "@/components/ProdutoCard";
 import { produtos } from "@/lib/produtos";
 
-const segmentos = ["Construtoras", "Concreteiras", "Escritórios de projeto", "Coordenação BIM"];
+const segmentos = ["Construtoras", "Incorporadoras", "Concreteiras", "Escritórios de projeto", "Coordenação BIM"];
 
 const recursos = [
   {
@@ -50,8 +50,8 @@ export default function Home() {
           A gestão da sua obra, <span className="text-agrega-blue">num só lugar.</span>
         </h1>
         <p className="mx-auto mt-6 max-w-[640px] text-lg leading-relaxed text-agrega-muted md:text-xl">
-          Orçamento, cronograma, compras, frota e projetos conectados. Software feito para construtoras, concreteiras e
-          coordenação de projetos.
+          Viabilidade, orçamento, cronograma, compras, frota e projetos conectados. Software feito para construtoras,
+          incorporadoras, concreteiras e coordenação de projetos.
         </p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/contato" className="btn-primario h-[52px] px-7">
@@ -83,9 +83,9 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6 pb-24 pt-28">
         <div className="mx-auto max-w-[720px] text-center">
           <p className="rotulo">Produtos</p>
-          <h2 className="titulo-secao mt-3">Uma plataforma, três frentes da construção.</h2>
+          <h2 className="titulo-secao mt-3">Uma plataforma, quatro frentes da construção.</h2>
         </div>
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {produtos.map((p) => (
             <ProdutoCard key={p.id} produto={p} destaque={p.novo} />
           ))}

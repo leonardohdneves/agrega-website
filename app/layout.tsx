@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://agregaerp.com.br"),
   title: "Agrega - ERP para Construção Civil",
   description:
-    "Software de gestão para construtoras, concreteiras e coordenação de projetos. Orçamento, obra, frota e projetos conectados.",
+    "Software de gestão para construtoras, incorporadoras, concreteiras e coordenação de projetos. Viabilidade, orçamento, obra, frota e projetos conectados.",
   openGraph: {
     title: "Agrega - ERP para Construção Civil",
     description: "A gestão da sua obra, num só lugar.",

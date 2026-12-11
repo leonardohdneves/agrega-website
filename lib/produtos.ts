@@ -25,6 +25,21 @@ export const produtos: Produto[] = [
     ],
   },
   {
+    id: "incorporadoras",
+    nome: "Agrega Incorporadoras",
+    icone: "/logos/agrega-incorporadoras-icone.svg",
+    resumo: "Viabilidade de empreendimentos: saiba se o terreno para de pé antes de comprar.",
+    descricao:
+      "Estudo de viabilidade técnica e econômica de incorporação. Do potencial construtivo do terreno ao fluxo de caixa mês a mês, com os indicadores para decidir a compra.",
+    recursos: [
+      "Potencial construtivo e quadro de áreas (NBR 12721)",
+      "Custo de obra pelo CUB, com base por estado e mês",
+      "Vendas, permuta, financiamento e fluxo de caixa mensal",
+      "TIR, VPL, exposição máxima e payback",
+      "Cenários, sensibilidade e versões do estudo",
+    ],
+  },
+  {
     id: "concreteiras",
     nome: "Agrega Concreteiras",
     icone: "/logos/agrega-concreteiras-icone.svg",
@@ -59,6 +74,7 @@ export const produtos: Produto[] = [
 
 export const apps = [
   { href: "https://app.agregaerp.com.br", label: "Agrega Construtoras", icone: "/logos/agrega-construtoras-icone.svg" },
+  { href: "https://viabiliza-production.up.railway.app", label: "Agrega Incorporadoras", icone: "/logos/agrega-incorporadoras-icone.svg" },
   { href: "https://agrega-app-teste.up.railway.app", label: "Agrega Concreteiras", icone: "/logos/agrega-concreteiras-icone.svg" },
   { href: "https://hub.agregaerp.com.br", label: "Agrega Hub", icone: "/logos/agrega-hub-icone.svg" },
 ];
