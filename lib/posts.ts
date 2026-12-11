@@ -6,7 +6,7 @@ export type Post = {
   titulo: string;
   resumo: string;
   categoria: string;
-  produto: "construtoras" | "concreteiras" | "hub";
+  produto: "construtoras" | "incorporadoras" | "concreteiras" | "hub";
   data: string; // AAAA-MM-DD
   autor: string;
 };
