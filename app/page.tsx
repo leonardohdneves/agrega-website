@@ -32,7 +32,7 @@ export default function Home() {
   return (
     <>
       {/* Topo */}
-      <section className="hero-diagonal -mt-[68px] overflow-hidden border-b border-agrega-line px-6 pb-24 pt-[148px] md:pt-[180px]">
+      <section className="hero-diagonal -mt-[84px] overflow-hidden border-b border-agrega-line px-6 pb-24 pt-[160px] md:pt-[192px]">
         <div className="mx-auto max-w-6xl">
           <p className="rotulo">Software para a construção civil</p>
           <h1 className="titulo-hero mt-5 max-w-[860px] font-display text-[40px] font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink sm:text-[52px] md:text-[60px]">

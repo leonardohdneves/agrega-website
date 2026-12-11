@@ -34,10 +34,10 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-agrega-line bg-white/85 backdrop-blur-md">
-      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-6 px-6">
+    <header className="sticky top-0 z-50 bg-[#0E1B2E] shadow-[0_1px_0_rgba(255,255,255,0.06),0_8px_30px_rgba(14,27,46,0.18)]">
+      <div className="mx-auto flex h-[84px] max-w-6xl items-center justify-between gap-6 px-6">
         <Link href="/" aria-label="Agrega, página inicial">
-          <Logo />
+          <Logo tamanho={44} escuro />
         </Link>
 
         <nav className="hidden items-center gap-7 text-[15px] font-medium md:flex">
@@ -45,7 +45,7 @@ export default function Header() {
             <Link
               key={l.href}
               href={l.href}
-              className={pathname === l.href ? "text-agrega-ink" : "text-agrega-muted hover:text-agrega-ink"}
+              className={pathname === l.href ? "text-white" : "text-[#B8C4D6] hover:text-white"}
             >
               {l.label}
             </Link>
@@ -57,7 +57,7 @@ export default function Header() {
             <button
               onClick={() => setAppsAberto(!appsAberto)}
               aria-expanded={appsAberto}
-              className="inline-flex h-11 items-center gap-1 px-4 text-[15px] font-semibold text-agrega-ink"
+              className="inline-flex h-11 items-center gap-1 px-4 text-[15px] font-semibold text-white"
             >
               Entrar <ChevronDown size={16} className={appsAberto ? "rotate-180 transition" : "transition"} />
             </button>
@@ -79,13 +79,13 @@ export default function Header() {
               </div>
             )}
           </div>
-          <Link href="/contato" className="btn-escuro h-11 px-5 text-[15px]">
+          <Link href="/contato" className="btn h-11 bg-agrega-blue px-5 text-[15px] text-white hover:bg-[#2A6FC4]">
             Agendar demo
           </Link>
         </div>
 
         <button
-          className="flex h-11 w-11 items-center justify-center md:hidden"
+          className="flex h-11 w-11 items-center justify-center text-white md:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}

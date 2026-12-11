@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="border-t border-agrega-line text-sm text-agrega-muted">
       <div className="mx-auto grid max-w-6xl gap-8 px-6 pb-8 pt-14 sm:grid-cols-2 md:grid-cols-4">
         <div>
-          <Logo tamanho={26} />
+          <Logo tamanho={36} />
           <p className="mt-3.5 leading-relaxed">Software de gestão para a construção civil.</p>
           <a href="mailto:contato@agregaerp.com.br" className="mt-1.5 inline-block hover:text-agrega-ink">
             contato@agregaerp.com.br
