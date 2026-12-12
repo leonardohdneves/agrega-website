@@ -117,46 +117,14 @@ export default function Home() {
           aria-hidden="true"
         />
         <div className="relative grid md:grid-cols-[1fr_minmax(0,1.15fr)]">
-          {/* Prancha técnica no lugar de foto */}
-          <div className="relative min-h-[320px] border-agrega-line bg-[#F3F7FD] md:min-h-[560px] md:border-r" aria-hidden="true">
-            <svg className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 560">
-              <defs>
-                <pattern id="malha" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M24 0H0V24" fill="none" stroke="#DCE6F4" strokeWidth="1" />
-                </pattern>
-              </defs>
-              <rect width="600" height="560" fill="url(#malha)" />
-              <g fill="none" stroke="#1F5FAD" strokeWidth="1.4" opacity="0.9">
-                <rect x="150" y="130" width="300" height="330" />
-                <line x1="150" y1="196" x2="450" y2="196" />
-                <line x1="150" y1="262" x2="450" y2="262" />
-                <line x1="150" y1="328" x2="450" y2="328" />
-                <line x1="150" y1="394" x2="450" y2="394" />
-                <line x1="250" y1="130" x2="250" y2="460" />
-                <line x1="350" y1="130" x2="350" y2="460" />
-                <polyline points="130,130 300,70 470,130" />
-                <rect x="280" y="410" width="40" height="50" />
-              </g>
-              <g stroke="#7C5CFF" strokeWidth="1" opacity="0.8">
-                <line x1="110" y1="130" x2="110" y2="460" />
-                <line x1="104" y1="130" x2="116" y2="130" />
-                <line x1="104" y1="460" x2="116" y2="460" />
-                <line x1="150" y1="495" x2="450" y2="495" />
-                <line x1="150" y1="489" x2="150" y2="501" />
-                <line x1="450" y1="489" x2="450" y2="501" />
-              </g>
-              <g fill="#7C5CFF" fontFamily="monospace" fontSize="12">
-                <text x="60" y="300">16,50</text>
-                <text x="278" y="518">24,00</text>
-              </g>
-              <g fill="#2FA36B">
-                <circle cx="450" cy="196" r="5" />
-                <circle cx="250" cy="328" r="5" />
-              </g>
-              <g fill="#C2410C">
-                <circle cx="350" cy="262" r="5" />
-              </g>
-            </svg>
+          {/* Foto real: grua em obra vertical */}
+          <div className="relative min-h-[320px] overflow-hidden border-agrega-line bg-[#DDE5F0] md:min-h-[560px] md:border-r">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/sobre/grua.jpg"
+              alt="Grua trabalhando no topo de um edifício em construção"
+              className="absolute inset-0 h-full w-full object-cover object-[38%_70%]"
+            />
           </div>
 
           <div className="flex flex-col gap-10 px-6 py-20 md:flex-row md:items-center md:gap-14 md:px-14">
@@ -180,6 +148,37 @@ export default function Home() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Chamada: módulo de produção / canteiro vertical */}
+      <section className="px-6 py-16 md:py-20">
+        <div className="relative mx-auto flex max-w-6xl flex-col items-start gap-8 overflow-hidden rounded-3xl border border-agrega-line-strong bg-[#F3F7FD] p-8 md:flex-row md:items-center md:justify-between md:p-12">
+          <span
+            className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full"
+            style={{ background: "radial-gradient(circle, rgba(31,95,173,0.16), rgba(31,95,173,0) 65%)" }}
+            aria-hidden="true"
+          />
+          <div className="relative max-w-2xl">
+            <p className="rotulo">Módulo de produção</p>
+            <h2 className="titulo-secao mt-4">
+              <b>Canteiro vertical:</b> da engenharia para a produção
+            </h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-agrega-muted">
+              O Agrega tem um módulo de produção que verticaliza o canteiro: as ordens de serviço (OS) de controle de
+              produção das centrais e da grua saem da engenharia direto para a equipe, acompanhadas num kanban de OS.
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-2 text-sm text-agrega-ink">
+              {["OS das centrais de concreto", "OS da grua", "Kanban de OS"].map((t) => (
+                <li key={t} className="rounded-full border border-agrega-line-strong bg-white px-4 py-1.5">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Link href="/produtos#construtoras" className="btn-contorno relative shrink-0 bg-white px-9">
+            Conheça o módulo
+          </Link>
         </div>
       </section>
 
