@@ -27,6 +27,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-2">
           <p className="mb-1 font-semibold text-agrega-ink">Empresa</p>
+          <Link href="/planos" className="hover:text-agrega-ink">Planos</Link>
           <Link href="/sobre" className="hover:text-agrega-ink">Sobre</Link>
           <Link href="/blog" className="hover:text-agrega-ink">Blog</Link>
           <Link href="/contato" className="hover:text-agrega-ink">Contato</Link>
