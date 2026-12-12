@@ -9,6 +9,7 @@ import { apps } from "@/lib/produtos";
 
 const links = [
   { href: "/produtos", label: "Produtos" },
+  { href: "/planos", label: "Planos" },
   { href: "/sobre", label: "Sobre" },
   { href: "/blog", label: "Blog" },
   { href: "/contato", label: "Contato" },
