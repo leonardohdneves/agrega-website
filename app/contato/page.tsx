@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone } from "lucide-react";
+import Link from "next/link";
+import { Mail } from "lucide-react";
 
 const vazio = {
   nome: "",
@@ -25,8 +26,9 @@ export default function ContatoPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: integrar com backend ou serviço de e-mail
-    console.log("Formulário enviado:", formData);
+    // Ainda não há backend: abre o e-mail do visitante já preenchido (nada é enviado sem ele confirmar).
+    const corpo = `Nome: ${formData.nome}\nE-mail: ${formData.email}\nTelefone: ${formData.telefone}\nEmpresa: ${formData.empresa}\nTipo: ${formData.tipo}\n\n${formData.mensagem}`;
+    window.location.href = `mailto:contato@agregaerp.com.br?subject=${encodeURIComponent("Contato pelo site")}&body=${encodeURIComponent(corpo)}`;
     setEnviado(true);
     setFormData(vazio);
     setTimeout(() => setEnviado(false), 4000);
@@ -58,12 +60,6 @@ export default function ContatoPage() {
               </span>
               contato@agregaerp.com.br
             </a>
-            <p className="flex items-center gap-4 rounded-2xl border border-agrega-line bg-white p-4">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-agrega-blue-soft text-agrega-blue">
-                <Phone size={20} />
-              </span>
-              WhatsApp: (00) 00000-0000
-            </p>
           </div>
         </div>
 
@@ -98,10 +94,13 @@ export default function ContatoPage() {
             <label htmlFor="mensagem" className={rotulo}>Mensagem</label>
             <textarea id="mensagem" name="mensagem" rows={4} value={formData.mensagem} onChange={handleChange} className={campo} />
           </div>
+          <p className="text-sm text-agrega-muted">
+            Usamos seus dados só para responder a este contato. Veja a <Link href="/privacidade" className="font-semibold text-agrega-blue hover:underline">Política de Privacidade</Link>.
+          </p>
           <button type="submit" className="btn-primario w-full">
-            Enviar
+            Abrir meu e-mail para enviar
           </button>
-          {enviado && <p className="text-center text-green-700">Mensagem enviada. Retornaremos em breve.</p>}
+          {enviado && <p className="text-center text-green-700">Abrimos o seu aplicativo de e-mail com a mensagem pronta. Confirme o envio por lá.</p>}
         </form>
       </div>
     </div>
