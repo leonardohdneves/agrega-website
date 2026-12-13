@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import { apps, produtos } from "@/lib/produtos";
+import { empresa } from "@/lib/empresa";
 
 export default function Footer() {
   return (
@@ -31,6 +32,14 @@ export default function Footer() {
           <Link href="/sobre" className="hover:text-agrega-ink">Sobre</Link>
           <Link href="/blog" className="hover:text-agrega-ink">Blog</Link>
           <Link href="/contato" className="hover:text-agrega-ink">Contato</Link>
+          <p className="mb-1 mt-3 font-semibold text-agrega-ink">Legal</p>
+          <Link href="/termos" className="hover:text-agrega-ink">Termos de Uso</Link>
+          <Link href="/privacidade" className="hover:text-agrega-ink">Privacidade</Link>
+          <Link href="/cancelamento-e-reembolso" className="hover:text-agrega-ink">Cancelamento e reembolso</Link>
+          <Link href="/suboperadores" className="hover:text-agrega-ink">Empresas que tratam dados</Link>
+          <Link href="/cookies" className="hover:text-agrega-ink">Cookies</Link>
+          <Link href="/denuncias" className="hover:text-agrega-ink">Denúncias e direitos autorais</Link>
+          <Link href="/licencas" className="hover:text-agrega-ink">Licenças de terceiros</Link>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -45,7 +54,12 @@ export default function Footer() {
         </div>
       </div>
       <div className="mx-auto max-w-6xl border-t border-agrega-line px-6 py-6 text-[13px] text-agrega-subtle">
-        © {new Date().getFullYear()} Agrega. Todos os direitos reservados.
+        <p>© {new Date().getFullYear()} Agrega. Todos os direitos reservados.</p>
+        {empresa.cnpj && empresa.endereco && (
+          <p className="mt-1">
+            {empresa.razaoSocial}, CNPJ {empresa.cnpj}, {empresa.endereco}. Contato: {empresa.emailContato}. Privacidade: {empresa.emailPrivacidade}.
+          </p>
+        )}
       </div>
     </footer>
   );

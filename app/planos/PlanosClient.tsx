@@ -78,7 +78,7 @@ export default function PlanosClient() {
       <CabecalhoPagina
         rotulo="Planos e preços"
         titulo="Escolha o plano da sua empresa."
-        texto="Cobrança por usuário. Teste grátis por 15 dias: o cartão é pedido no cadastro, mas nada é cobrado antes do fim do teste."
+        texto="Cobrança por usuário. Teste grátis por 15 dias, que começam quando a implantação é concluída. A implantação é cobrada antes; o cartão só é cobrado depois do teste. A assinatura renova automaticamente e você cancela quando quiser."
       />
 
       <div className="mx-auto max-w-6xl px-6 pb-24">
@@ -139,7 +139,7 @@ export default function PlanosClient() {
                 </ul>
                 <div className="mt-auto pt-6">
                   <p className="border-t border-agrega-line-strong pt-4 text-sm text-agrega-muted">
-                    Implantação única a partir de <b className="text-agrega-ink">{brl(p.implantacao)}</b>
+                    Implantação única de <b className="text-agrega-ink">{brl(p.implantacao)}</b>
                   </p>
                   <a href={CADASTRO} className="btn-primario mt-4 w-full px-3 text-sm">
                     Começar teste de 15 dias
@@ -175,14 +175,14 @@ export default function PlanosClient() {
               </tbody>
             </table>
           </div>
-          <p className="mt-5 text-agrega-muted">Um login, uma fatura. Pix, boleto ou cartão.</p>
+          <p className="mt-5 text-agrega-muted">Um login, uma fatura. Pix, boleto ou cartão. Valores sem impostos adicionais além dos informados. Veja os <a href="/termos" className="font-semibold text-agrega-blue hover:underline">Termos de Uso</a> e a <a href="/cancelamento-e-reembolso" className="font-semibold text-agrega-blue hover:underline">política de cancelamento e reembolso</a>.</p>
         </section>
 
         <section className="mt-8 grid gap-5 md:grid-cols-3">
           {[
-            ["Teste de 15 dias", "Use todos os recursos do app escolhido. O cartão é cadastrado no início e a primeira cobrança só acontece depois do teste. Cancele quando quiser antes disso."],
+            ["Teste de 15 dias", "Use todos os recursos do app escolhido. A implantação é paga antes e, quando ela termina, começam os 15 dias de teste. O cartão é cadastrado no início e só é cobrado depois do teste: no dia 16, 50% da mensalidade (plano mensal) ou o valor anual, e a mensalidade cheia a cada 30 dias. Renova automaticamente; cancele quando quiser, sem nova cobrança."],
             ["Plano anual", "Pague 10 mensalidades e use 12: dois meses grátis em todos os apps."],
-            ["Implantação", "Valor único por empresa para configurar o app e treinar sua equipe. O valor final depende do escopo; os apresentados são a partir de."],
+            ["Implantação", "Valor único por empresa para configurar o app e treinar sua equipe, cobrado antes do teste. Os valores da tabela são os cobrados no cadastro; escopo maior sob proposta."],
           ].map(([t, d]) => (
             <div key={t} className="rounded-3xl border border-agrega-line-strong p-6">
               <h3 className="font-display text-lg font-extrabold">{t}</h3>
