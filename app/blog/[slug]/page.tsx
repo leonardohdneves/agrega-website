@@ -14,7 +14,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const post = buscarPost(params.slug);
   if (!post) return {};
   return {
-    title: `${post.titulo} | Blog Agrega`,
+    title: post.titulo,
+    alternates: { canonical: `/blog/${post.slug}` },
     description: post.resumo,
     openGraph: { title: post.titulo, description: post.resumo, type: "article", publishedTime: post.data },
   };

@@ -2,7 +2,9 @@ import { Heart, Lightbulb, Target } from "lucide-react";
 import CabecalhoPagina from "@/components/CabecalhoPagina";
 
 export const metadata = {
-  title: "Sobre | Agrega",
+  title: "Sobre a Agrega",
+  description: "Quem faz o Agrega ERP e por que criamos software de gestão integrado para a construção civil.",
+  alternates: { canonical: "/sobre" },
 };
 
 const valores = [

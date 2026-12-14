@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter, Montserrat } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { jsonLdOrganizacao, jsonLdSite } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -20,11 +22,22 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://agregaerp.com.br"),
-  title: "Agrega - ERP para Construção Civil",
+  title: {
+    default: "Agrega ERP | Software de gestão para construtoras e construção civil",
+    template: "%s | Agrega ERP",
+  },
   description:
-    "Software de gestão para construtoras, incorporadoras, concreteiras e coordenação de projetos. Viabilidade, orçamento, obra, frota e projetos conectados.",
+    "Agrega ERP: sistema de gestão para construtoras, incorporadoras e concreteiras. Orçamento, cronograma, compras, medições, financeiro e coordenação de projetos conectados.",
+  applicationName: "Agrega ERP",
+  keywords: ["Agrega ERP", "ERP para construtoras", "software de gestão de obras", "ERP construção civil", "Agrega"],
+  robots: { index: true, follow: true },
+  // Código de verificação do Google Search Console (método "tag HTML"). Opcional: a verificação por DNS dispensa.
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   openGraph: {
-    title: "Agrega - ERP para Construção Civil",
+    type: "website",
+    siteName: "Agrega ERP",
+    locale: "pt_BR",
+    title: "Agrega ERP | Gestão de obras, terrenos, frotas e projetos",
     description: "A gestão da sua obra, num só lugar.",
     url: "https://agregaerp.com.br",
   },
@@ -38,6 +51,8 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${inter.variable} ${montserrat.variable} ${plexMono.variable}`}>
       <body className="flex min-h-screen flex-col bg-white font-sans text-agrega-ink">
+        <JsonLd dados={jsonLdOrganizacao} />
+        <JsonLd dados={jsonLdSite} />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

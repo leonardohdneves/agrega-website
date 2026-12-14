@@ -5,7 +5,7 @@ import Markdown from "@/components/Markdown";
 import { empresa } from "@/lib/empresa";
 
 export function metadadosLegais(titulo: string, descricao: string) {
-  return { title: `${titulo} | Agrega`, description: descricao };
+  return { title: titulo, description: descricao };
 }
 
 /** Página de texto legal: lê content/legal/<arquivo>.md. */

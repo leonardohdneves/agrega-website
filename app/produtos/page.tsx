@@ -4,7 +4,9 @@ import CabecalhoPagina from "@/components/CabecalhoPagina";
 import { produtos } from "@/lib/produtos";
 
 export const metadata = {
-  title: "Produtos | Agrega",
+  title: "Produtos: ERP, Hub, Incorporadoras e Concreteiras",
+  description: "Conheça os produtos Agrega: Agrega ERP para construtoras, Agrega Incorporadoras, Agrega ERP - Concreteiras e Agrega Hub para coordenação de projetos.",
+  alternates: { canonical: "/produtos" },
 };
 
 export default function ProdutosPage() {
