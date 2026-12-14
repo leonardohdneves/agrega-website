@@ -23,7 +23,7 @@ const planos = [
   },
   {
     id: "erp",
-    nome: "Agrega Construtoras",
+    nome: "Agrega ERP",
     selo: "obras e financeiro",
     icone: "/logos/agrega-construtoras-icone.svg",
     cor: "#1F5FAD",
@@ -47,7 +47,7 @@ const planos = [
   },
   {
     id: "concreteiras",
-    nome: "Agrega Concreteiras",
+    nome: "Agrega ERP - Concreteiras",
     selo: "usinas",
     icone: "/logos/agrega-concreteiras-icone.svg",
     cor: "#C2410C",

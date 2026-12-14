@@ -14,7 +14,7 @@ export const produtos: Produto[] = [
   {
     id: "construtoras",
     cor: "#1F5FAD",
-    nome: "Agrega Construtoras",
+    nome: "Agrega ERP",
     icone: "/logos/agrega-construtoras-icone.svg",
     resumo: "Orçamento, cronograma, compras, medições e financeiro da obra num só sistema.",
     descricao:
@@ -46,7 +46,7 @@ export const produtos: Produto[] = [
   {
     id: "concreteiras",
     cor: "#C2410C",
-    nome: "Agrega Concreteiras",
+    nome: "Agrega ERP - Concreteiras",
     icone: "/logos/agrega-concreteiras-icone.svg",
     resumo: "Frota de betoneiras e bombas, operação e financeiro com custo por veículo.",
     descricao:
@@ -79,8 +79,8 @@ export const produtos: Produto[] = [
 ];
 
 export const apps = [
-  { href: "https://app.agregaerp.com.br", label: "Agrega Construtoras", icone: "/logos/agrega-construtoras-icone.svg" },
+  { href: "https://app.agregaerp.com.br", label: "Agrega ERP", icone: "/logos/agrega-construtoras-icone.svg" },
   { href: "https://incorporadoras.agregaerp.com.br/entrar", label: "Agrega Incorporadoras", icone: "/logos/agrega-incorporadoras-icone.svg" },
-  { href: "https://agrega-app-teste.up.railway.app", label: "Agrega Concreteiras", icone: "/logos/agrega-concreteiras-icone.svg" },
+  { href: "https://agrega-app-teste.up.railway.app", label: "Agrega ERP - Concreteiras", icone: "/logos/agrega-concreteiras-icone.svg" },
   { href: "https://hub.agregaerp.com.br", label: "Agrega Hub", icone: "/logos/agrega-hub-icone.svg" },
 ];

@@ -19,7 +19,7 @@ export default function JanelaApp() {
     <div
       className="mx-auto max-w-[1120px] overflow-hidden rounded-t-[20px] border border-b-0 border-agrega-line-strong bg-white text-left shadow-janela"
       role="img"
-      aria-label="Tela do Agrega Construtoras com o painel de uma obra: avanço físico, orçado, realizado e curva S"
+      aria-label="Tela do Agrega ERP com o painel de uma obra: avanço físico, orçado, realizado e curva S"
     >
       <div className="flex h-10 items-center gap-2 border-b border-agrega-line bg-agrega-surface px-4" aria-hidden="true">
         <span className="h-[11px] w-[11px] rounded-full bg-agrega-line-strong" />

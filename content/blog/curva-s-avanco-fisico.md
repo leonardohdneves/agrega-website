@@ -40,6 +40,6 @@ Vale acompanhar duas curvas: a física, de avanço da obra, e a financeira, de d
 
 ## Como o Agrega ajuda
 
-No Agrega Construtoras, a curva S é montada a partir do cronograma e do orçamento da própria obra, com os pesos de cada etapa. O avanço físico é declarado por etapa e as medições alimentam o realizado sem planilha intermediária. O painel mostra previsto e realizado lado a lado, com o detalhe por etapa a um clique.
+No Agrega ERP, a curva S é montada a partir do cronograma e do orçamento da própria obra, com os pesos de cada etapa. O avanço físico é declarado por etapa e as medições alimentam o realizado sem planilha intermediária. O painel mostra previsto e realizado lado a lado, com o detalhe por etapa a um clique.
 
 Quer ver a curva S da sua obra atualizada de verdade? [Agende uma demonstração](/contato).

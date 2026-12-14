@@ -42,6 +42,6 @@ O custo por veículo só fecha a história quando cruza com a receita. Ligando a
 
 ## Como o Agrega ajuda
 
-No Agrega Concreteiras, cada abastecimento, manutenção e despesa é lançado no veículo. O sistema calcula consumo, custo mensal e custo por veículo, e os indicadores mostram quais betoneiras e bombas estão fora do padrão. O financeiro fica ligado à operação, com DRE e indicadores de lucratividade.
+No Agrega ERP - Concreteiras, cada abastecimento, manutenção e despesa é lançado no veículo. O sistema calcula consumo, custo mensal e custo por veículo, e os indicadores mostram quais betoneiras e bombas estão fora do padrão. O financeiro fica ligado à operação, com DRE e indicadores de lucratividade.
 
 Quer saber quanto custa cada betoneira da sua frota? [Agende uma demonstração](/contato).
