@@ -4,7 +4,8 @@ import { produtos } from "@/lib/produtos";
 import { classeCategoria, dataPorExtenso, posts } from "@/lib/posts";
 
 export const metadata = {
-  title: "Blog | Agrega",
+  title: "Blog",
+  alternates: { canonical: "/blog" },
   description: "Conteúdo prático sobre orçamento, planejamento, frota e coordenação de projetos na construção civil.",
 };
 

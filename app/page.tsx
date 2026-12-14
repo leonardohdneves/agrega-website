@@ -5,6 +5,8 @@ import SeloGiratorio from "@/components/SeloGiratorio";
 import { produtos } from "@/lib/produtos";
 import { dataPorExtenso, posts } from "@/lib/posts";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 const segmentos = [
   "Construtoras",
   "Incorporadoras",
