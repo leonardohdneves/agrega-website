@@ -1,4 +1,4 @@
-Estes Termos regulam o uso dos apps da Agrega (Agrega Hub, ERP Construtoras, Incorporadoras e Concreteiras) e do site agregaerp.com.br. Ao marcar a caixa de aceite no cadastro ou no primeiro acesso, a empresa contratante e cada usuário concordam com eles.
+Estes Termos regulam o uso dos apps da Agrega (Agrega Hub, Agrega ERP, Agrega Incorporadoras e Agrega ERP - Concreteiras) e do site agregaerp.com.br. Ao marcar a caixa de aceite no cadastro ou no primeiro acesso, a empresa contratante e cada usuário concordam com eles.
 
 ## 1. Quem somos e a quem se destina
 

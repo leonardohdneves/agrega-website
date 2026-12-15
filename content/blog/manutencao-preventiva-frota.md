@@ -41,6 +41,6 @@ Com o histórico registrado, a manutenção deixa de ser só operação e passa 
 
 ## Como o Agrega ajuda
 
-No Agrega Concreteiras, cada abastecimento atualiza quilometragem e horímetro do veículo. O plano de manutenção gera alertas antes do vencimento, com o que fazer e quanto falta, e cada serviço fica no histórico com seu custo. Documentos como licenciamento e seguro também têm alerta de vencimento.
+No Agrega ERP - Concreteiras, cada abastecimento atualiza quilometragem e horímetro do veículo. O plano de manutenção gera alertas antes do vencimento, com o que fazer e quanto falta, e cada serviço fica no histórico com seu custo. Documentos como licenciamento e seguro também têm alerta de vencimento.
 
 Quer parar de ser surpreendido por caminhão quebrado? [Agende uma demonstração](/contato).

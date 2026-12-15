@@ -50,6 +50,6 @@ Nenhuma dessas ações é possível quando o número só aparece no fechamento.
 
 ## Como o Agrega ajuda
 
-No Agrega Construtoras, orçamento, compras e financeiro usam a mesma estrutura de etapas. Cada compra e cada lançamento é apropriado a um item do orçamento, e o avanço físico é declarado na própria etapa. O painel da obra mostra orçado, realizado e avanço lado a lado, e o desvio aparece enquanto ainda dá tempo de corrigir o rumo.
+No Agrega ERP, orçamento, compras e financeiro usam a mesma estrutura de etapas. Cada compra e cada lançamento é apropriado a um item do orçamento, e o avanço físico é declarado na própria etapa. O painel da obra mostra orçado, realizado e avanço lado a lado, e o desvio aparece enquanto ainda dá tempo de corrigir o rumo.
 
 Quer ver como isso funciona com os dados da sua obra? [Agende uma demonstração](/contato).
