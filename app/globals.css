@@ -73,3 +73,187 @@ body {
     animation: none;
   }
 }
+
+/* Órbita dos apps no topo da home */
+.orbita-anel {
+  fill: none;
+  stroke: rgba(31, 95, 173, 0.22);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+  vector-effect: non-scaling-stroke;
+}
+.orbita-linha {
+  stroke: var(--cor);
+  stroke-opacity: 0.16;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  vector-effect: non-scaling-stroke;
+  transition: stroke-opacity 0.25s, stroke-width 0.25s;
+}
+.orbita-linha[data-ativo],
+.orbita[data-centro] .orbita-linha {
+  stroke-opacity: 0.85;
+  stroke-width: 2.5;
+  animation: orbita-fluxo 0.9s linear infinite;
+}
+@keyframes orbita-fluxo {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Esferas: logo recortado em círculo, com luz no alto à esquerda, borda escura e reflexo da cor do app */
+.orbita-bola {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #1f2328;
+  box-shadow:
+    0 18px 36px rgba(17, 20, 24, 0.28),
+    0 4px 10px rgba(17, 20, 24, 0.18);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.orbita-logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(0.9);
+}
+.orbita-luz {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.16) 18%, rgba(255, 255, 255, 0) 42%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.55) 100%);
+  box-shadow:
+    inset -6px -10px 22px color-mix(in srgb, var(--cor) 55%, transparent),
+    inset 3px 4px 10px rgba(255, 255, 255, 0.18);
+}
+.orbita-chao {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -14%;
+  height: 16%;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(17, 20, 24, 0.28) 0%, rgba(17, 20, 24, 0) 70%);
+  filter: blur(2px);
+}
+.orbita-planeta[data-ativo] .orbita-bola {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px var(--cor),
+    0 22px 44px rgba(17, 20, 24, 0.32);
+}
+.orbita-planeta:focus-visible .orbita-bola,
+.orbita-erp:focus-visible .orbita-bola {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px #1f5fad;
+}
+.orbita-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--cor);
+  opacity: 0;
+  animation: orbita-pulso 3.2s ease-out infinite;
+}
+@keyframes orbita-pulso {
+  0% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  70%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Esfera do ERP: flutua devagar e acende as ligações ao passar o mouse */
+.orbita-erp .orbita-esfera {
+  animation: orbita-flutua 6s ease-in-out infinite;
+}
+.orbita-erp .orbita-bola {
+  box-shadow:
+    0 30px 70px rgba(31, 95, 173, 0.35),
+    0 8px 18px rgba(17, 20, 24, 0.22);
+}
+.orbita-erp .orbita-luz {
+  box-shadow:
+    inset -12px -18px 40px color-mix(in srgb, var(--cor) 60%, transparent),
+    inset 6px 8px 18px rgba(255, 255, 255, 0.18);
+}
+.orbita-erp .orbita-halo {
+  animation-duration: 4s;
+}
+.orbita[data-centro] .orbita-erp .orbita-bola {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 8px var(--cor),
+    0 36px 80px rgba(31, 95, 173, 0.45);
+}
+@keyframes orbita-flutua {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.orbita-selo-extra {
+  display: none;
+}
+.orbita[data-centro] .orbita-selo-extra {
+  display: inline;
+}
+.orbita[data-centro] .orbita-selo {
+  box-shadow: 0 0 0 2px #1f5fad, 0 8px 24px rgba(31, 95, 173, 0.28);
+}
+
+.orbita-cartao {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.orbita-planeta[data-ativo] .orbita-cartao {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.orbita-planeta[data-vertical="baixo"] .orbita-cartao {
+  top: calc(100% + 48px);
+}
+.orbita-planeta[data-vertical="cima"] .orbita-cartao {
+  bottom: calc(100% + 14px);
+}
+.orbita-planeta[data-lado="centro"] .orbita-cartao {
+  left: 50%;
+  margin-left: -115px;
+}
+@media (min-width: 768px) {
+  .orbita-planeta[data-lado="centro"] .orbita-cartao {
+    margin-left: -135px;
+  }
+}
+.orbita-planeta[data-lado="direita"] .orbita-cartao {
+  right: 0;
+}
+.orbita-planeta[data-lado="esquerda"] .orbita-cartao {
+  left: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbita-halo,
+  .orbita-linha,
+  .orbita-erp .orbita-esfera {
+    animation: none !important;
+  }
+}

@@ -4,8 +4,8 @@ import CabecalhoPagina from "@/components/CabecalhoPagina";
 import { produtos } from "@/lib/produtos";
 
 export const metadata = {
-  title: "Produtos: ERP, Hub, Incorporadoras e Concreteiras",
-  description: "Conheça os produtos Agrega: Agrega ERP para construtoras, Agrega Incorporadoras, Agrega ERP - Concreteiras e Agrega Hub para coordenação de projetos.",
+  title: "Produtos: ERP, Hub, Incorporadoras, CRM e Concreteiras",
+  description: "Conheça os produtos Agrega: Agrega ERP para construtoras, Agrega Incorporadoras, Agrega CRM para vendas de unidades, Agrega ERP - Concreteiras e Agrega Hub para coordenação de projetos.",
   alternates: { canonical: "/produtos" },
 };
 
@@ -15,7 +15,7 @@ export default function ProdutosPage() {
       <CabecalhoPagina
         rotulo="Produtos"
         titulo="Um produto para cada frente da construção."
-        texto="Soluções especializadas para construtoras, incorporadoras, concreteiras e coordenação de projetos, com a mesma base de dados."
+        texto="Soluções especializadas para construtoras, incorporadoras, vendas de imóveis, concreteiras e coordenação de projetos, com a mesma base de dados."
       />
 
       <div className="mx-auto max-w-6xl space-y-6 px-6 pb-24">

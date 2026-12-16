@@ -39,6 +39,16 @@ const planos = [
     itens: ["Viabilidade, memorial e quadros da NBR 12721", "Vendas, contratos e distrato", "Empreendimentos ilimitados"],
   },
   {
+    id: "crm",
+    nome: "Agrega CRM",
+    selo: "vendas de unidades",
+    icone: "/logos/agrega-crm-icone.svg",
+    cor: "#B91C1C",
+    fundo: "#FDECEC",
+    minimo: 3,
+    itens: ["Funil de leads, reservas e espelho de vendas", "Propostas com simulador e comissões", "Corretor parceiro também conta como usuário"],
+  },
+  {
     id: "concreteiras",
     nome: "Agrega ERP - Concreteiras",
     selo: "usinas",
@@ -60,9 +70,12 @@ export default function PlanosClient() {
       />
 
       <div className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-wrap justify-center gap-5">
           {planos.map((p) => (
-            <section key={p.id} className="flex flex-col rounded-3xl border border-agrega-line-strong bg-white p-6">
+            <section
+              key={p.id}
+              className="flex w-full flex-col rounded-3xl border border-agrega-line-strong bg-white p-6 sm:w-[calc(50%-10px)] lg:w-[calc((100%-40px)/3)]"
+            >
               <div className="flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.icone} alt="" aria-hidden="true" className="h-11 w-11 rounded-xl" />

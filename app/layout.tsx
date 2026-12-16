@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Agrega ERP",
   },
   description:
-    "Agrega ERP: sistema de gestão para construtoras, incorporadoras e concreteiras. Orçamento, cronograma, compras, medições, financeiro e coordenação de projetos conectados.",
+    "Agrega ERP: sistema de gestão para construtoras, incorporadoras e concreteiras. Orçamento, cronograma, compras, medições, financeiro, vendas e coordenação de projetos conectados.",
   applicationName: "Agrega ERP",
   keywords: ["Agrega ERP", "ERP para construtoras", "software de gestão de obras", "ERP construção civil", "Agrega"],
   robots: { index: true, follow: true },

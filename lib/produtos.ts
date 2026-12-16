@@ -44,6 +44,23 @@ export const produtos: Produto[] = [
     ],
   },
   {
+    id: "crm",
+    cor: "#DC2626",
+    nome: "Agrega CRM",
+    icone: "/logos/agrega-crm-icone.svg",
+    novo: true,
+    resumo: "Vendas de unidades: do primeiro contato do interessado à proposta aceita.",
+    descricao:
+      "CRM de vendas para incorporadoras. Funil de leads, espelho de vendas com reservas e tabela de preços, propostas com simulador e comissão dos corretores, num app ligado ao Agrega Incorporadoras.",
+    recursos: [
+      "Funil de leads com ficha, agenda e cadastro rápido no plantão",
+      "Espelho de vendas com reservas e tabela de preços",
+      "Propostas com simulador e aprovação de desconto",
+      "Corretores, imobiliárias parceiras e comissões",
+      "Painel comercial com VGV, VSO e conversão",
+    ],
+  },
+  {
     id: "concreteiras",
     cor: "#C2410C",
     nome: "Agrega ERP - Concreteiras",
