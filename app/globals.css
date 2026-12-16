@@ -73,3 +73,133 @@ body {
     animation: none;
   }
 }
+
+/* Órbita dos apps no topo da home */
+.orbita-anel {
+  fill: none;
+  stroke: rgba(31, 95, 173, 0.22);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+  vector-effect: non-scaling-stroke;
+}
+.orbita-linha {
+  stroke: var(--cor);
+  stroke-opacity: 0.16;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  vector-effect: non-scaling-stroke;
+  transition: stroke-opacity 0.25s, stroke-width 0.25s;
+}
+.orbita-linha[data-ativo],
+.orbita[data-centro] .orbita-linha {
+  stroke-opacity: 0.85;
+  stroke-width: 2.5;
+  animation: orbita-fluxo 0.9s linear infinite;
+}
+@keyframes orbita-fluxo {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.orbita-tela {
+  aspect-ratio: 1040 / 520;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.orbita-tela[data-pronta] {
+  aspect-ratio: auto;
+}
+.orbita-tela:not([data-pronta]) [data-tela-interna] {
+  opacity: 0;
+}
+.orbita[data-centro] .orbita-tela {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 110px rgba(31, 95, 173, 0.4);
+}
+.orbita-selo-extra {
+  display: none;
+}
+.orbita[data-centro] .orbita-selo-extra {
+  display: inline;
+}
+.orbita[data-centro] .orbita-selo {
+  box-shadow: 0 0 0 2px #1f5fad, 0 8px 24px rgba(31, 95, 173, 0.28);
+}
+.orbita-icone {
+  box-shadow: 0 0 0 3px #fff, 0 12px 28px rgba(17, 20, 24, 0.2);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.orbita-planeta[data-ativo] .orbita-icone {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--cor), 0 18px 40px rgba(17, 20, 24, 0.25);
+}
+.orbita-planeta:focus-visible .orbita-icone {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px #1f5fad;
+}
+.orbita-halo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4rem;
+  height: 4rem;
+  margin-left: -2rem;
+  border-radius: 1.25rem;
+  background: var(--cor);
+  opacity: 0;
+  animation: orbita-pulso 3.2s ease-out infinite;
+}
+@media (max-width: 767px) {
+  .orbita-halo {
+    width: 3rem;
+    height: 3rem;
+    margin-left: -1.5rem;
+  }
+}
+@keyframes orbita-pulso {
+  0% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  70%,
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.orbita-cartao {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.orbita-planeta[data-ativo] .orbita-cartao {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.orbita-planeta[data-vertical="baixo"] .orbita-cartao {
+  top: calc(100% + 12px);
+}
+.orbita-planeta[data-vertical="cima"] .orbita-cartao {
+  bottom: calc(100% + 12px);
+}
+.orbita-planeta[data-lado="centro"] .orbita-cartao {
+  left: 50%;
+  margin-left: -115px;
+}
+@media (min-width: 768px) {
+  .orbita-planeta[data-lado="centro"] .orbita-cartao {
+    margin-left: -135px;
+  }
+}
+.orbita-planeta[data-lado="direita"] .orbita-cartao {
+  right: 0;
+}
+.orbita-planeta[data-lado="esquerda"] .orbita-cartao {
+  left: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbita-halo,
+  .orbita-linha {
+    animation: none !important;
+  }
+}

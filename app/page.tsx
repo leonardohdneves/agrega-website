@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Notebook from "@/components/Notebook";
+import OrbitaApps from "@/components/OrbitaApps";
 import SeloGiratorio from "@/components/SeloGiratorio";
 import { produtos } from "@/lib/produtos";
 import { dataPorExtenso, posts } from "@/lib/posts";
@@ -54,7 +54,7 @@ export default function Home() {
           </div>
         </div>
         <div className="mt-20 md:mt-24">
-          <Notebook />
+          <OrbitaApps />
         </div>
       </section>
 
