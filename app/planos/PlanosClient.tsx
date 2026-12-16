@@ -101,7 +101,7 @@ export default function PlanosClient() {
           <p className="mt-4 max-w-2xl text-agrega-muted">
             Contrate um ou mais apps e use todos com o mesmo login. Os valores de cada app aparecem na página de contratação.
           </p>
-          <p className="mt-5 text-agrega-muted">Um login, uma fatura. Pix, boleto ou cartão. Veja os <a href="/termos" className="font-semibold text-agrega-blue hover:underline">Termos de Uso</a> e a <a href="/cancelamento-e-reembolso" className="font-semibold text-agrega-blue hover:underline">política de cancelamento e reembolso</a>.</p>
+          <p className="mt-5 text-agrega-muted">Pague por Pix, boleto ou cartão. Veja os <a href="/termos" className="font-semibold text-agrega-blue hover:underline">Termos de Uso</a> e a <a href="/cancelamento-e-reembolso" className="font-semibold text-agrega-blue hover:underline">política de cancelamento e reembolso</a>.</p>
         </section>
 
         <section className="mt-8 grid gap-5 md:grid-cols-3">
