@@ -7,7 +7,7 @@ import { jsonLdErp } from "@/lib/seo";
 export const metadata = {
   title: "Agrega ERP: ERP para construtoras e gestão de obras",
   description:
-    "O Agrega ERP reúne orçamento, cronograma, compras, medições, diário de obra e financeiro por obra num só sistema para construtoras. Teste grátis.",
+    "O Agrega ERP reúne orçamento, cronograma, compras, medições, diário de obra e financeiro por obra num só sistema para construtoras.",
   alternates: { canonical: "/erp-para-construtoras" },
 };
 
@@ -32,8 +32,8 @@ const faqs = [
       "Para construtoras e empresas de engenharia que querem controlar custo e prazo de cada obra sem planilhas soltas. Há também produtos para incorporadoras, concreteiras e coordenação de projetos.",
   },
   {
-    pergunta: "Existe período de teste?",
-    resposta: "Sim. Há teste grátis antes de contratar. Veja os detalhes na página de planos.",
+    pergunta: "Como funciona a contratação?",
+    resposta: "Você escolhe os apps e o número de usuários na página de contratação, que mostra os valores. A implantação e a primeira mensalidade são pagas juntas, e a assinatura começa quando a implantação termina.",
   },
   {
     pergunta: "O Agrega ERP funciona no celular?",
@@ -88,7 +88,7 @@ export default function ErpParaConstrutoras() {
             Agendar demonstração <ArrowRight size={18} />
           </Link>
           <Link href="/planos" className="btn-contorno h-[54px] px-9">
-            Ver planos e preços
+            Ver planos
           </Link>
         </div>
       </div>

@@ -12,8 +12,8 @@ Os serviços são oferecidos pela empresa identificada no rodapé desta página 
 
 ## 3. Planos, preços e cobrança
 
-- Cobrança por usuário, por app, conforme a página de planos. Há implantação única por empresa, cobrada antes do início do teste.
-- O teste grátis de 15 dias começa quando a implantação é concluída. O cartão é cadastrado no início e só é cobrado depois do teste. No dia 16 cobramos 50% da mensalidade e, depois, a mensalidade cheia a cada 30 dias. No plano anual, o valor anual é cobrado no dia 16.
+- Cobrança por usuário, por app, conforme os valores mostrados na página de contratação. Há implantação única por empresa.
+- Na contratação cobramos a implantação junto com a primeira mensalidade (no plano anual, junto com o valor anual), numa cobrança só. A assinatura começa quando a implantação é concluída, e a cobrança seguinte vence 30 dias depois (no plano anual, 12 meses depois), no cartão cadastrado.
 - A assinatura **renova automaticamente** a cada período (30 dias ou 12 meses) até ser cancelada. Avisamos por e-mail antes da renovação anual.
 - Atraso: avisos a partir do primeiro dia; a partir do 10º dia de atraso o acesso passa a somente leitura, com exportação liberada, até a regularização.
 - Impostos e nota fiscal seguem a legislação aplicável.

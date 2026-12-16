@@ -6,9 +6,9 @@ O cancelamento é feito pelo próprio cliente, a qualquer momento, em [página d
 
 As assinaturas mensais renovam a cada 30 dias e as anuais a cada 12 meses, até o cancelamento. Avisamos por e-mail cerca de 30 dias antes da renovação anual.
 
-## Teste grátis
+## Implantação e primeira mensalidade
 
-Os 15 dias de teste começam quando a implantação é concluída. Se você cancelar durante o teste, o cartão não é cobrado. A implantação, cobrada antes do teste, segue a regra de reembolso abaixo.
+A implantação e a primeira mensalidade (ou o valor anual) são cobradas juntas na contratação e seguem as regras de reembolso abaixo.
 
 ## Direito de arrependimento (7 dias)
 

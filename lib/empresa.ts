@@ -11,7 +11,7 @@ export const empresa = {
   emailContato: "contato@agregaerp.com.br",
   emailPrivacidade: "privacidade@agregaerp.com.br",
   /** Versão dos textos legais: mesma de agrega-conta (src/legal.js). Mude a data a cada alteração de texto. */
-  versaoLegal: "2026-12-13-minuta",
+  versaoLegal: "2026-12-16-minuta",
   /** Enquanto os textos não forem revisados por advogado, as páginas mostram o aviso de minuta. */
   minuta: true,
 };
