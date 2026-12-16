@@ -21,7 +21,7 @@ const faqs = [
     pergunta: "Quanto custa?",
     resposta: "O preço depende do produto, do plano e do tamanho da empresa. Fale com o time para receber uma proposta.",
   },
-  { pergunta: "Existe período de teste?", resposta: "Sim. Você usa os módulos antes de contratar." },
+  { pergunta: "Como funciona a contratação?", resposta: "Você escolhe os apps e o número de usuários na página de contratação, paga a implantação junto com a primeira mensalidade e começa a usar com o acompanhamento do time." },
   { pergunta: "Preciso de treinamento?", resposta: "A implantação inclui acompanhamento do time." },
   { pergunta: "Integra com meus sistemas?", resposta: "Fale com o time para avaliar a integração." },
 ];
