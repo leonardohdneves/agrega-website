@@ -11,7 +11,7 @@ const valores = [
   {
     icone: Target,
     titulo: "Missão",
-    texto: "Transformar a gestão de obras, frotas e projetos na construção civil com tecnologia acessível e integrada.",
+    texto: "Transformar a gestão de obras, vendas, frotas e projetos na construção civil com tecnologia acessível e integrada.",
   },
   {
     icone: Lightbulb,

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Agrega ERP",
     locale: "pt_BR",
-    title: "Agrega ERP | Gestão de obras, terrenos, frotas e projetos",
+    title: "Agrega ERP | Gestão de obras, terrenos, vendas, frotas e projetos",
     description: "A gestão da sua obra, num só lugar.",
     url: "https://agregaerp.com.br",
   },
