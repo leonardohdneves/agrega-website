@@ -97,9 +97,9 @@ export default function PlanosClient() {
 
         <section className="mt-8 rounded-3xl border border-agrega-line-strong bg-agrega-surface p-6 md:p-10">
           <p className="rotulo">Pacote Agrega</p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">Quanto mais apps, maior o desconto.</h2>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">Um login e uma fatura para todos os apps.</h2>
           <p className="mt-4 max-w-2xl text-agrega-muted">
-            Contratando dois ou mais apps, a mensalidade e a implantação têm desconto progressivo. Os valores com desconto aparecem na página de contratação.
+            Contrate um ou mais apps e use todos com o mesmo login. Os valores de cada app aparecem na página de contratação.
           </p>
           <p className="mt-5 text-agrega-muted">Um login, uma fatura. Pix, boleto ou cartão. Veja os <a href="/termos" className="font-semibold text-agrega-blue hover:underline">Termos de Uso</a> e a <a href="/cancelamento-e-reembolso" className="font-semibold text-agrega-blue hover:underline">política de cancelamento e reembolso</a>.</p>
         </section>
