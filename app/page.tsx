@@ -38,11 +38,11 @@ export default function Home() {
         <div className="mx-auto max-w-6xl">
           <p className="rotulo">Software para a construção civil</p>
           <h1 className="titulo-hero mt-5 max-w-[860px] font-display text-[40px] font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink sm:text-[52px] md:text-[60px]">
-            Gestão de <b>obras</b>, <b>terrenos</b>, <b>frotas</b> e <b>projetos</b> conectada num <b>só lugar</b>.
+            Gestão de <b>obras</b>, <b>terrenos</b>, <b>vendas</b>, <b>frotas</b> e <b>projetos</b> conectada num <b>só lugar</b>.
           </h1>
           <p className="mt-6 max-w-[600px] text-lg leading-relaxed text-agrega-muted">
-            Quatro produtos com a mesma base de dados, feitos para quem constrói, incorpora, entrega concreto e coordena
-            projetos.
+            Cinco produtos com a mesma base de dados, feitos para quem constrói, incorpora, vende imóveis, entrega concreto
+            e coordena projetos.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Link href="/contato" className="btn-primario h-[54px] px-9">
@@ -64,10 +64,10 @@ export default function Home() {
           <div className="max-w-[720px]">
             <p className="rotulo">Produtos</p>
             <h2 className="titulo-secao mt-4">
-              Uma plataforma, <b>quatro frentes</b> da construção.
+              Uma plataforma, <b>cinco frentes</b> da construção.
             </h2>
           </div>
-          <div className="mt-14 grid border-l border-t border-agrega-line-strong sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid border-l border-t border-agrega-line-strong sm:grid-cols-2 lg:grid-cols-5">
             {produtos.map((p) => {
               return (
                 <Link

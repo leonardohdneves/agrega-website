@@ -29,7 +29,7 @@ const faqs = [
   {
     pergunta: "Para quem o Agrega ERP serve?",
     resposta:
-      "Para construtoras e empresas de engenharia que querem controlar custo e prazo de cada obra sem planilhas soltas. Há também produtos para incorporadoras, concreteiras e coordenação de projetos.",
+      "Para construtoras e empresas de engenharia que querem controlar custo e prazo de cada obra sem planilhas soltas. Há também produtos para incorporadoras, vendas de unidades, concreteiras e coordenação de projetos.",
   },
   {
     pergunta: "Como funciona a contratação?",
