@@ -87,8 +87,8 @@ export default function ErpParaConstrutoras() {
           <Link href="/contato" className="btn-primario h-[54px] px-9">
             Agendar demonstração <ArrowRight size={18} />
           </Link>
-          <Link href="/planos" className="btn-contorno h-[54px] px-9">
-            Ver planos
+          <Link href="/contratar" className="btn-contorno h-[54px] px-9">
+            Como contratar
           </Link>
         </div>
       </div>

@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["", 1],
     ["/erp-para-construtoras", 0.9],
     ["/produtos", 0.8],
-    ["/planos", 0.8],
+    ["/contratar", 0.8],
     ["/blog", 0.7],
     ["/sobre", 0.5],
     ["/contato", 0.5],

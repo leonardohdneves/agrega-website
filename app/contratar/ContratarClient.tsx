@@ -60,12 +60,12 @@ const planos = [
   },
 ];
 
-export default function PlanosClient() {
+export default function ContratarClient() {
   return (
     <>
       <CabecalhoPagina
-        rotulo="Planos"
-        titulo="Escolha o plano da sua empresa."
+        rotulo="Contratar"
+        titulo="Escolha os apps da sua empresa."
         texto="Cobrança por usuário, com implantação única por empresa. Você escolhe os apps e o número de usuários na página de contratação, que mostra os valores. A assinatura renova automaticamente e você cancela quando quiser."
       />
 
