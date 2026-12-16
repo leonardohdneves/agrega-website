@@ -97,17 +97,17 @@ export default function PlanosClient() {
 
         <section className="mt-8 rounded-3xl border border-agrega-line-strong bg-agrega-surface p-6 md:p-10">
           <p className="rotulo">Pacote Agrega</p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">Quanto mais apps, maior o desconto.</h2>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">Um login e uma fatura para todos os apps.</h2>
           <p className="mt-4 max-w-2xl text-agrega-muted">
-            Contratando dois ou mais apps, a mensalidade e a implantação têm desconto progressivo. Os valores com desconto aparecem na página de contratação.
+            Contrate um ou mais apps e use todos com o mesmo login. Os valores de cada app aparecem na página de contratação.
           </p>
-          <p className="mt-5 text-agrega-muted">Um login, uma fatura. Pix, boleto ou cartão. Veja os <a href="/termos" className="font-semibold text-agrega-blue hover:underline">Termos de Uso</a> e a <a href="/cancelamento-e-reembolso" className="font-semibold text-agrega-blue hover:underline">política de cancelamento e reembolso</a>.</p>
+          <p className="mt-5 text-agrega-muted">Pague por Pix, boleto ou cartão. Veja os <a href="/termos" className="font-semibold text-agrega-blue hover:underline">Termos de Uso</a> e a <a href="/cancelamento-e-reembolso" className="font-semibold text-agrega-blue hover:underline">política de cancelamento e reembolso</a>.</p>
         </section>
 
         <section className="mt-8 grid gap-5 md:grid-cols-3">
           {[
             ["Contratação", "Na página de contratação você escolhe os apps e os usuários e vê os valores. A implantação e a primeira mensalidade são pagas juntas, e a assinatura começa quando a implantação termina. Renova automaticamente; cancele quando quiser."],
-            ["Plano anual", "Pague 10 mensalidades e use 12: dois meses grátis em todos os apps."],
+            ["Plano anual", "Pague o ano de uma vez: 12 mensalidades numa cobrança só, renovada a cada 12 meses."],
             ["Implantação", "Valor único por empresa para configurar o app e treinar sua equipe, pago junto com a primeira mensalidade. Escopo maior sob proposta."],
           ].map(([t, d]) => (
             <div key={t} className="rounded-3xl border border-agrega-line-strong p-6">
