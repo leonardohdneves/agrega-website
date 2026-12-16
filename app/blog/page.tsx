@@ -14,8 +14,8 @@ export default function BlogPage() {
     <>
       <CabecalhoPagina
         rotulo="Blog"
-        titulo="Gestão de obras, frotas e projetos."
-        texto="Conteúdo prático sobre orçamento, planejamento, frota e coordenação de projetos na construção civil."
+        titulo="Gestão de obras, vendas, frotas e projetos."
+        texto="Conteúdo prático sobre orçamento, planejamento, vendas de imóveis, frota e coordenação de projetos na construção civil."
       />
 
       <div className="mx-auto max-w-6xl space-y-16 px-6 pb-24">

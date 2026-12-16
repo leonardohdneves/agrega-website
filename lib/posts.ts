@@ -6,7 +6,7 @@ export type Post = {
   titulo: string;
   resumo: string;
   categoria: string;
-  produto: "construtoras" | "incorporadoras" | "concreteiras" | "hub";
+  produto: "construtoras" | "incorporadoras" | "crm" | "concreteiras" | "hub";
   data: string; // AAAA-MM-DD
   autor: string;
   /** Foto de capa (Unsplash, licença Unsplash: uso comercial livre) e crédito do fotógrafo */
@@ -16,6 +16,33 @@ export type Post = {
 
 // Texto de cada post em content/blog/<slug>.md
 export const posts: Post[] = [
+  {
+    slug: "espelho-de-vendas-reservas",
+    titulo: "Espelho de vendas: como não vender a mesma unidade duas vezes",
+    resumo: "Reserva com prazo e dono, tabela de preços por versão e um lugar só para a situação de cada unidade.",
+    categoria: "Vendas",
+    produto: "crm",
+    data: "2026-12-16",
+    autor: "Equipe Agrega",
+  },
+  {
+    slug: "funil-de-vendas-incorporadora",
+    titulo: "Funil de vendas na incorporadora: do plantão à proposta aceita",
+    resumo: "As etapas do funil, onde os leads se perdem, por que registrar a origem e o motivo de perda e quais números acompanhar.",
+    categoria: "Vendas",
+    produto: "crm",
+    data: "2026-12-16",
+    autor: "Equipe Agrega",
+  },
+  {
+    slug: "comissao-de-corretores",
+    titulo: "Comissão de corretores sem planilha: regras, liberação e extrato",
+    resumo: "O que definir antes de calcular, os erros mais comuns e como separar comissão prevista, liberada e paga.",
+    categoria: "Comissões",
+    produto: "crm",
+    data: "2026-12-16",
+    autor: "Equipe Agrega",
+  },
   {
     slug: "orcado-x-realizado-desvio-por-etapa",
     titulo: "Orçado x realizado: como ler o desvio por etapa antes que vire prejuízo",
@@ -100,7 +127,9 @@ export function minutosDeLeitura(texto: string) {
   return Math.max(1, Math.round(texto.split(/\s+/).length / 200));
 }
 
-/** Cor do selo de categoria: o Hub usa verde, os demais o azul da marca. */
+/** Cor do selo de categoria: o Hub usa verde, o CRM vermelho, os demais o azul da marca. */
 export function classeCategoria(produto: Post["produto"]) {
-  return produto === "hub" ? "bg-agrega-hub-soft text-agrega-hub-dark" : "bg-agrega-blue-soft text-agrega-blue";
+  if (produto === "hub") return "bg-agrega-hub-soft text-agrega-hub-dark";
+  if (produto === "crm") return "bg-red-50 text-red-700";
+  return "bg-agrega-blue-soft text-agrega-blue";
 }
