@@ -107,7 +107,7 @@ export default function PlanosClient() {
         <section className="mt-8 grid gap-5 md:grid-cols-3">
           {[
             ["Contratação", "Na página de contratação você escolhe os apps e os usuários e vê os valores. A implantação e a primeira mensalidade são pagas juntas, e a assinatura começa quando a implantação termina. Renova automaticamente; cancele quando quiser."],
-            ["Plano anual", "Pague 10 mensalidades e use 12: dois meses grátis em todos os apps."],
+            ["Plano anual", "Pague o ano de uma vez: 12 mensalidades numa cobrança só, renovada a cada 12 meses."],
             ["Implantação", "Valor único por empresa para configurar o app e treinar sua equipe, pago junto com a primeira mensalidade. Escopo maior sob proposta."],
           ].map(([t, d]) => (
             <div key={t} className="rounded-3xl border border-agrega-line-strong p-6">
