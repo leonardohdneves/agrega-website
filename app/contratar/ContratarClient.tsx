@@ -7,12 +7,12 @@ import CabecalhoPagina from "@/components/CabecalhoPagina";
 // Sem valores no site: os preços vêm na proposta feita para cada empresa.
 // Todo combo inclui o Agrega ERP, que é a base de todo plano.
 
-type App = { nome: string; icone: string };
+type App = { id: string; nome: string; icone: string };
 
-const ERP: App = { nome: "Agrega ERP", icone: "/logos/agrega-construtoras-icone.svg" };
-const HUB: App = { nome: "Agrega Hub", icone: "/logos/agrega-hub-icone.svg" };
-const INCORPORADORAS: App = { nome: "Agrega Incorporadoras", icone: "/logos/agrega-incorporadoras-icone.svg" };
-const CRM: App = { nome: "Agrega CRM", icone: "/logos/agrega-crm-icone.svg" };
+const ERP: App = { id: "erp", nome: "Agrega ERP", icone: "/logos/agrega-construtoras-icone.svg" };
+const HUB: App = { id: "hub", nome: "Agrega Hub", icone: "/logos/agrega-hub-icone.svg" };
+const INCORPORADORAS: App = { id: "incorporadoras", nome: "Agrega Incorporadoras", icone: "/logos/agrega-incorporadoras-icone.svg" };
+const CRM: App = { id: "crm", nome: "Agrega CRM", icone: "/logos/agrega-crm-icone.svg" };
 
 const modulosErp = [
   ["Engenharia", "Orçamento, cronograma, canteiro e acompanhamento da obra."],
@@ -36,8 +36,10 @@ const combos: { id: string; nome: string; texto: string; apps: App[]; destaque?:
   },
 ];
 
-function linkProposta(combo: string) {
-  return `/contato?combo=${encodeURIComponent(combo)}`;
+// O pedido de proposta é feito no Agrega Conta, que já abre com os apps do combo marcados.
+const PEDIDO = "https://conta.agregaerp.com.br/cadastro";
+function linkProposta(apps: string[]) {
+  return `${PEDIDO}?${apps.map((a) => `app=${a}`).join("&")}`;
 }
 
 export default function ContratarClient() {
@@ -92,9 +94,9 @@ export default function ContratarClient() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-6">
-                  <Link href={linkProposta(c.nome)} className="btn-primario w-full px-3 text-sm">
+                  <a href={linkProposta(c.apps.map((a) => a.id))} className="btn-primario w-full px-3 text-sm">
                     Solicitar proposta
-                  </Link>
+                  </a>
                 </div>
               </section>
             ))}
@@ -124,9 +126,9 @@ export default function ContratarClient() {
             <Check size={18} strokeWidth={3} className="mt-0.5 shrink-0 text-agrega-blue" />
             <span>
               Usina de concreto? O Agrega ERP - Concreteiras tem proposta própria.{" "}
-              <Link href={linkProposta("Agrega ERP - Concreteiras")} className="font-semibold text-agrega-blue hover:underline">
+              <a href={linkProposta(["concreteiras"])} className="font-semibold text-agrega-blue hover:underline">
                 Solicitar proposta
-              </Link>
+              </a>
             </span>
           </p>
           <p className="mt-5 text-sm text-agrega-muted">
