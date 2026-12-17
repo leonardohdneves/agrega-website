@@ -73,7 +73,7 @@ export default function ContratarClient() {
 
         <section className="mt-14">
           <h2 className="font-display text-3xl font-extrabold tracking-tight">Escolha o combo da sua empresa</h2>
-          <p className="mt-3 text-agrega-muted">Todos incluem o Agrega ERP. Você escolhe o número de usuários de cada app.</p>
+          <p className="mt-3 text-agrega-muted">Os combos incluem o Agrega ERP, e o Agrega Hub também é contratado sozinho. Você escolhe o número de usuários de cada app.</p>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {combos.map((c) => (
               <section
@@ -101,6 +101,19 @@ export default function ContratarClient() {
               </section>
             ))}
           </div>
+          <section className="mt-5 flex flex-col gap-4 rounded-3xl border border-agrega-line-strong bg-white p-6 sm:flex-row sm:items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={HUB.icone} alt="" aria-hidden="true" className="h-12 w-12 shrink-0 rounded-xl" />
+            <div className="flex-1">
+              <h3 className="font-display text-xl font-extrabold">Agrega Hub sozinho</h3>
+              <p className="mt-1 text-[15px] leading-relaxed text-agrega-muted">
+                Para quem só coordena projetos. Contratado sem o Agrega ERP.
+              </p>
+            </div>
+            <a href={linkProposta([HUB.id])} className="btn-primario px-6 text-sm sm:w-auto">
+              Solicitar proposta
+            </a>
+          </section>
         </section>
 
         <section className="mt-8 flex flex-col gap-4 rounded-3xl border border-agrega-line-strong bg-agrega-surface p-6 md:flex-row md:items-start md:p-10">
@@ -120,15 +133,6 @@ export default function ContratarClient() {
             <Check size={18} strokeWidth={3} className="mt-0.5 shrink-0 text-agrega-blue" />
             <span>
               Os valores vêm na proposta, feita para a sua empresa. A implantação e a primeira mensalidade são pagas juntas, e a assinatura começa quando a implantação termina.
-            </span>
-          </p>
-          <p className="mt-3 flex gap-2.5 text-agrega-muted">
-            <Check size={18} strokeWidth={3} className="mt-0.5 shrink-0 text-agrega-blue" />
-            <span>
-              Só coordena projetos? O Agrega Hub também é contratado sozinho, sem o ERP.{" "}
-              <a href={linkProposta(["hub"])} className="font-semibold text-agrega-blue hover:underline">
-                Solicitar proposta
-              </a>
             </span>
           </p>
           <p className="mt-3 flex gap-2.5 text-agrega-muted">
