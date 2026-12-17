@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 
@@ -16,6 +16,17 @@ const vazio = {
 export default function ContatoPage() {
   const [formData, setFormData] = useState(vazio);
   const [enviado, setEnviado] = useState(false);
+
+  // Vindo do botão "Solicitar proposta" da página Contratar: já escreve o combo na mensagem.
+  useEffect(() => {
+    const combo = new URLSearchParams(window.location.search).get("combo");
+    if (!combo) return;
+    setFormData((prev) => ({
+      ...prev,
+      tipo: combo.includes("Concreteiras") ? "concreteira" : prev.tipo,
+      mensagem: prev.mensagem || `Quero uma proposta do combo ${combo}.`,
+    }));
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
