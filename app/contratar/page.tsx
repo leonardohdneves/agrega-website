@@ -4,7 +4,7 @@ export const metadata = {
   title: "Contratar",
   alternates: { canonical: "/contratar" },
   description:
-    "Cobrança por usuário e implantação única, com um login e uma fatura para todos os apps. Hub, Agrega ERP, Incorporadoras, Agrega CRM e Agrega ERP - Concreteiras.",
+    "Todo plano começa pelo Agrega ERP. Combos para construtora, construtora com projetos, incorporadora e completo, com um e-mail e uma senha para todos os apps e uma fatura só.",
 };
 
 export default function ContratarPage() {

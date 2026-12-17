@@ -1,140 +1,146 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, KeyRound } from "lucide-react";
 import CabecalhoPagina from "@/components/CabecalhoPagina";
 
-const CADASTRO = "https://conta.agregaerp.com.br/cadastro";
+// Sem valores no site: os preços vêm na proposta feita para cada empresa.
+// Todo combo inclui o Agrega ERP, que é a base de todo plano.
 
-// Sem valores no site: os preços aparecem só na página de contratação do Agrega Conta.
-const planos = [
+type App = { nome: string; icone: string };
+
+const ERP: App = { nome: "Agrega ERP", icone: "/logos/agrega-construtoras-icone.svg" };
+const HUB: App = { nome: "Agrega Hub", icone: "/logos/agrega-hub-icone.svg" };
+const INCORPORADORAS: App = { nome: "Agrega Incorporadoras", icone: "/logos/agrega-incorporadoras-icone.svg" };
+const CRM: App = { nome: "Agrega CRM", icone: "/logos/agrega-crm-icone.svg" };
+
+const modulosErp = [
+  ["Engenharia", "Orçamento, cronograma, canteiro e acompanhamento da obra."],
+  ["Suprimentos", "Solicitações, cotações, pedidos, estoque e contratos com prestadores."],
+  ["Financeiro", "Contas a pagar e a receber, conciliação bancária e notas fiscais."],
+  ["Gerencial", "DRE, fluxo de caixa, indicadores e relatórios das obras."],
+  ["Administrativo", "Cadastro de clientes, fornecedores e colaboradores."],
+  ["Comercial", "Propostas e contratos com os seus clientes, com as parcelas a receber."],
+];
+
+const combos: { id: string; nome: string; texto: string; apps: App[]; destaque?: boolean }[] = [
+  { id: "construtora", nome: "Construtora", texto: "Para quem executa obras.", apps: [ERP] },
+  { id: "construtora-projetos", nome: "Construtora + Projetos", texto: "Para quem também coordena projetos.", apps: [ERP, HUB] },
+  { id: "incorporadora", nome: "Incorporadora", texto: "Da viabilidade à venda das unidades.", apps: [ERP, INCORPORADORAS, CRM] },
   {
-    id: "hub",
-    nome: "Agrega Hub",
-    selo: "coordenação de projetos",
-    icone: "/logos/agrega-hub-icone.svg",
-    cor: "#15803D",
-    fundo: "#E7F6EE",
-    minimo: 3,
-    itens: ["Documentos, revisões e fluxo de aprovação", "Compatibilização e pendências", "Convidado (cliente) também conta como usuário"],
-  },
-  {
-    id: "erp",
-    nome: "Agrega ERP",
-    selo: "obras e financeiro",
-    icone: "/logos/agrega-construtoras-icone.svg",
-    cor: "#1F5FAD",
-    fundo: "#E8EFF8",
-    minimo: 3,
-    itens: ["Orçamento, cronograma, compras e medições", "Financeiro e fluxo de caixa por obra", "Obras ilimitadas"],
-  },
-  {
-    id: "incorporadoras",
-    nome: "Agrega Incorporadoras",
-    selo: "viabilidade ao habite-se",
-    icone: "/logos/agrega-incorporadoras-icone.svg",
-    cor: "#5B3FD6",
-    fundo: "#EFEBFF",
-    minimo: 2,
-    itens: ["Viabilidade, memorial e quadros da NBR 12721", "Vendas, contratos e distrato", "Empreendimentos ilimitados"],
-  },
-  {
-    id: "crm",
-    nome: "Agrega CRM",
-    selo: "vendas de unidades",
-    icone: "/logos/agrega-crm-icone.svg",
-    cor: "#B91C1C",
-    fundo: "#FDECEC",
-    minimo: 3,
-    itens: ["Funil de leads, reservas e espelho de vendas", "Propostas com simulador e comissões", "Corretor parceiro também conta como usuário"],
-  },
-  {
-    id: "concreteiras",
-    nome: "Agrega ERP - Concreteiras",
-    selo: "usinas",
-    icone: "/logos/agrega-concreteiras-icone.svg",
-    cor: "#C2410C",
-    fundo: "#FFF0E6",
-    minimo: 3,
-    itens: ["Pedidos, programação e entregas", "Custo por betoneira e frota", "Manutenção preventiva"],
+    id: "completo",
+    nome: "Completo",
+    texto: "Toda a família Agrega numa empresa, com todos os módulos do ERP.",
+    apps: [ERP, INCORPORADORAS, CRM, HUB],
+    destaque: true,
   },
 ];
+
+function linkProposta(combo: string) {
+  return `/contato?combo=${encodeURIComponent(combo)}`;
+}
 
 export default function ContratarClient() {
   return (
     <>
       <CabecalhoPagina
         rotulo="Contratar"
-        titulo="Escolha os apps da sua empresa."
-        texto="Cobrança por usuário, com implantação única por empresa. Você escolhe os apps e o número de usuários na página de contratação, que mostra os valores. A assinatura renova automaticamente e você cancela quando quiser."
+        titulo="Todo plano começa pelo Agrega ERP."
+        texto="O ERP é a base da sua empresa: engenharia, suprimentos, financeiro, gerencial, administrativo e comercial já vêm juntos. Os outros apps se somam a ele e alimentam o mesmo financeiro."
       />
 
       <div className="mx-auto max-w-6xl px-6 pb-24">
-        <div className="flex flex-wrap justify-center gap-5">
-          {planos.map((p) => (
-            <section
-              key={p.id}
-              className="flex w-full flex-col rounded-3xl border border-agrega-line-strong bg-white p-6 sm:w-[calc(50%-10px)] lg:w-[calc((100%-40px)/3)]"
-            >
-              <div className="flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.icone} alt="" aria-hidden="true" className="h-11 w-11 rounded-xl" />
-                <h2 className="font-display text-lg font-extrabold leading-tight">{p.nome}</h2>
+        <section className="rounded-3xl border border-agrega-line-strong bg-agrega-blue-soft p-6 md:p-10">
+          <div className="flex flex-wrap items-center gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={ERP.icone} alt="" aria-hidden="true" className="h-12 w-12 rounded-xl" />
+            <div>
+              <h2 className="font-display text-2xl font-extrabold">Agrega ERP</h2>
+              <p className="text-sm font-semibold text-agrega-blue">Base de todo plano · mínimo de 3 usuários</p>
+            </div>
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {modulosErp.map(([nome, texto]) => (
+              <div key={nome} className="rounded-2xl bg-white p-5">
+                <h3 className="font-display text-base font-extrabold">{nome}</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-agrega-muted">{texto}</p>
               </div>
-              <span
-                className="mt-3 self-start rounded-full px-3 py-1 text-xs font-semibold"
-                style={{ background: p.fundo, color: p.cor }}
-              >
-                {p.selo}
-              </span>
-              <ul className="mt-5 space-y-2 text-[15px]">
-                <li className="flex gap-2.5">
-                  <Check size={16} strokeWidth={3} className="mt-1 shrink-0" style={{ color: p.cor }} />
-                  <span>Mínimo de {p.minimo} usuários</span>
-                </li>
-                {p.itens.map((i) => (
-                  <li key={i} className="flex gap-2.5">
-                    <Check size={16} strokeWidth={3} className="mt-1 shrink-0" style={{ color: p.cor }} />
-                    <span>{i}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-6">
-                <a href={CADASTRO} className="btn-primario w-full px-3 text-sm">
-                  Contratar
-                </a>
-              </div>
-            </section>
-          ))}
-        </div>
-
-        <section className="mt-8 rounded-3xl border border-agrega-line-strong bg-agrega-surface p-6 md:p-10">
-          <p className="rotulo">Pacote Agrega</p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">Um login e uma fatura para todos os apps.</h2>
-          <p className="mt-4 max-w-2xl text-agrega-muted">
-            Contrate um ou mais apps e use todos com o mesmo login. Os valores de cada app aparecem na página de contratação.
-          </p>
-          <p className="mt-5 text-agrega-muted">Pague por Pix, boleto ou cartão. Veja os <a href="/termos" className="font-semibold text-agrega-blue hover:underline">Termos de Uso</a> e a <a href="/cancelamento-e-reembolso" className="font-semibold text-agrega-blue hover:underline">política de cancelamento e reembolso</a>.</p>
+            ))}
+          </div>
         </section>
 
-        <section className="mt-8 grid gap-5 md:grid-cols-3">
-          {[
-            ["Contratação", "Na página de contratação você escolhe os apps e os usuários e vê os valores. A implantação e a primeira mensalidade são pagas juntas, e a assinatura começa quando a implantação termina. Renova automaticamente; cancele quando quiser."],
-            ["Plano anual", "Pague o ano de uma vez: 12 mensalidades numa cobrança só, renovada a cada 12 meses."],
-            ["Implantação", "Valor único por empresa para configurar o app e treinar sua equipe, pago junto com a primeira mensalidade. Escopo maior sob proposta."],
-          ].map(([t, d]) => (
-            <div key={t} className="rounded-3xl border border-agrega-line-strong p-6">
-              <h3 className="font-display text-lg font-extrabold">{t}</h3>
-              <p className="mt-2 leading-relaxed text-agrega-muted">{d}</p>
-            </div>
-          ))}
+        <section className="mt-14">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight">Escolha o combo da sua empresa</h2>
+          <p className="mt-3 text-agrega-muted">Todos incluem o Agrega ERP. Você escolhe o número de usuários de cada app.</p>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {combos.map((c) => (
+              <section
+                key={c.id}
+                className={`flex flex-col rounded-3xl border bg-white p-6 ${
+                  c.destaque ? "border-agrega-blue shadow-azul" : "border-agrega-line-strong"
+                }`}
+              >
+                <h3 className="font-display text-xl font-extrabold">{c.nome}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-agrega-muted">{c.texto}</p>
+                <ul className="mt-5 space-y-3">
+                  {c.apps.map((a) => (
+                    <li key={a.nome} className="flex items-center gap-3 text-[15px] font-medium">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={a.icone} alt="" aria-hidden="true" className="h-8 w-8 rounded-lg" />
+                      {a.nome}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-6">
+                  <Link href={linkProposta(c.nome)} className="btn-primario w-full px-3 text-sm">
+                    Solicitar proposta
+                  </Link>
+                </div>
+              </section>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-8 flex flex-col gap-4 rounded-3xl border border-agrega-line-strong bg-agrega-surface p-6 md:flex-row md:items-start md:p-10">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-agrega-blue-soft text-agrega-blue">
+            <KeyRound size={22} />
+          </span>
+          <div>
+            <h2 className="font-display text-2xl font-extrabold tracking-tight">Um e-mail e uma senha para todos os apps.</h2>
+            <p className="mt-3 max-w-2xl text-agrega-muted">
+              O dono entra uma vez na área do cliente do Agrega Conta e abre cada app contratado sem digitar outra senha. Uma fatura só para o combo inteiro.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-8 rounded-3xl border border-agrega-line-strong p-6 md:p-10">
+          <p className="flex gap-2.5 text-agrega-muted">
+            <Check size={18} strokeWidth={3} className="mt-0.5 shrink-0 text-agrega-blue" />
+            <span>
+              Os valores vêm na proposta, feita para a sua empresa. A implantação e a primeira mensalidade são pagas juntas, e a assinatura começa quando a implantação termina.
+            </span>
+          </p>
+          <p className="mt-3 flex gap-2.5 text-agrega-muted">
+            <Check size={18} strokeWidth={3} className="mt-0.5 shrink-0 text-agrega-blue" />
+            <span>
+              Usina de concreto? O Agrega ERP - Concreteiras tem proposta própria.{" "}
+              <Link href={linkProposta("Agrega ERP - Concreteiras")} className="font-semibold text-agrega-blue hover:underline">
+                Solicitar proposta
+              </Link>
+            </span>
+          </p>
+          <p className="mt-5 text-sm text-agrega-muted">
+            Pague por Pix, boleto ou cartão. Veja os{" "}
+            <a href="/termos" className="font-semibold text-agrega-blue hover:underline">Termos de Uso</a> e a{" "}
+            <a href="/cancelamento-e-reembolso" className="font-semibold text-agrega-blue hover:underline">política de cancelamento e reembolso</a>.
+          </p>
         </section>
 
         <section className="faixa-marca mt-12 rounded-3xl px-8 pb-24 pt-12 text-white md:px-14">
           <h2 className="max-w-xl font-display text-3xl font-light leading-tight md:text-4xl">
-            Time grande, vários apps ou <b className="font-extrabold">necessidade especial</b>?
+            Quer ver o Agrega <b className="font-extrabold">funcionando</b> antes de decidir?
           </h2>
-          <p className="mt-3 max-w-xl text-white/85">Montamos uma proposta sob medida para a sua empresa.</p>
+          <p className="mt-3 max-w-xl text-white/85">Agende uma demonstração com o nosso time.</p>
           <Link href="/contato" className="btn mt-6 bg-white text-agrega-ink hover:bg-agrega-surface">
             Fale conosco <ArrowRight size={18} />
           </Link>
