@@ -5,7 +5,7 @@ import { ArrowRight, Check, KeyRound } from "lucide-react";
 import CabecalhoPagina from "@/components/CabecalhoPagina";
 
 // Sem valores no site: os preços vêm na proposta feita para cada empresa.
-// Todo combo inclui o Agrega ERP, que é a base de todo plano.
+// Todo combo inclui o Agrega ERP. O Agrega Hub também é contratado sozinho, sem o ERP (pedido do Leo em 17/12/2026).
 
 type App = { id: string; nome: string; icone: string };
 
@@ -47,7 +47,7 @@ export default function ContratarClient() {
     <>
       <CabecalhoPagina
         rotulo="Contratar"
-        titulo="Todo plano começa pelo Agrega ERP."
+        titulo="Os combos começam pelo Agrega ERP."
         texto="O ERP é a base da sua empresa: engenharia, suprimentos, financeiro, gerencial, administrativo e comercial já vêm juntos. Os outros apps se somam a ele e alimentam o mesmo financeiro."
       />
 
@@ -58,7 +58,7 @@ export default function ContratarClient() {
             <img src={ERP.icone} alt="" aria-hidden="true" className="h-12 w-12 rounded-xl" />
             <div>
               <h2 className="font-display text-2xl font-extrabold">Agrega ERP</h2>
-              <p className="text-sm font-semibold text-agrega-blue">Base de todo plano · mínimo de 3 usuários</p>
+              <p className="text-sm font-semibold text-agrega-blue">Base de todos os combos · mínimo de 3 usuários</p>
             </div>
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -120,6 +120,15 @@ export default function ContratarClient() {
             <Check size={18} strokeWidth={3} className="mt-0.5 shrink-0 text-agrega-blue" />
             <span>
               Os valores vêm na proposta, feita para a sua empresa. A implantação e a primeira mensalidade são pagas juntas, e a assinatura começa quando a implantação termina.
+            </span>
+          </p>
+          <p className="mt-3 flex gap-2.5 text-agrega-muted">
+            <Check size={18} strokeWidth={3} className="mt-0.5 shrink-0 text-agrega-blue" />
+            <span>
+              Só coordena projetos? O Agrega Hub também é contratado sozinho, sem o ERP.{" "}
+              <a href={linkProposta(["hub"])} className="font-semibold text-agrega-blue hover:underline">
+                Solicitar proposta
+              </a>
             </span>
           </p>
           <p className="mt-3 flex gap-2.5 text-agrega-muted">
