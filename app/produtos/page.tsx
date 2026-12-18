@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import CabecalhoPagina from "@/components/CabecalhoPagina";
 import { produtos } from "@/lib/produtos";
+import { paginaDoProduto } from "@/lib/pacotes";
 
 export const metadata = {
   title: "Produtos: ERP, Hub, Incorporadoras, CRM e Concreteiras",
@@ -35,8 +36,8 @@ export default function ProdutosPage() {
               </div>
               <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight">{p.nome}</h2>
               <p className="mt-4 text-lg leading-relaxed text-agrega-muted">{p.descricao}</p>
-              <Link href="/contato" className="btn-primario mt-8">
-                Agendar demonstração <ArrowRight size={18} />
+              <Link href={`/produtos/${paginaDoProduto(p.id)?.slug ?? ""}`} className="btn-primario mt-8">
+                Saiba mais <ArrowRight size={18} />
               </Link>
             </div>
             <ul className="space-y-1 self-start rounded-2xl border border-agrega-line bg-white p-6">
