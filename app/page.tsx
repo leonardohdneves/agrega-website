@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import OrbitaApps from "@/components/OrbitaApps";
 import SeloGiratorio from "@/components/SeloGiratorio";
 import { produtos } from "@/lib/produtos";
+import { paginaDoProduto } from "@/lib/pacotes";
 import { dataPorExtenso, posts } from "@/lib/posts";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -72,7 +73,7 @@ export default function Home() {
               return (
                 <Link
                   key={p.id}
-                  href={`/produtos#${p.id}`}
+                  href={`/produtos/${paginaDoProduto(p.id)?.slug ?? ""}`}
                   className="group relative flex flex-col border-b border-r border-agrega-line-strong px-7 pb-9 pt-10 transition hover:bg-agrega-surface"
                 >
                   <span
@@ -97,7 +98,7 @@ export default function Home() {
                     ))}
                   </ul>
                   <span className="mt-auto pt-8 text-[15px] font-semibold text-agrega-blue">
-                    Conhecer <span className="inline-block transition group-hover:translate-x-1">→</span>
+                    Saiba mais <span className="inline-block transition group-hover:translate-x-1">→</span>
                   </span>
                 </Link>
               );

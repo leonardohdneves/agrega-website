@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/lib/posts";
 import { SITE_URL } from "@/lib/seo";
+import { paginasApps } from "@/lib/pacotes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const fixas: [string, number][] = [
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return [
     ...fixas.map(([caminho, priority]) => ({ url: `${SITE_URL}${caminho}`, priority })),
+    ...paginasApps.map((a) => ({ url: `${SITE_URL}/produtos/${a.slug}`, priority: 0.7 })),
     ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.data, priority: 0.6 })),
   ];
 }
