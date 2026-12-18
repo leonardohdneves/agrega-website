@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, KeyRound } from "lucide-react";
 import CabecalhoPagina from "@/components/CabecalhoPagina";
@@ -37,12 +38,21 @@ const combos: { id: string; nome: string; texto: string; apps: App[]; destaque?:
 ];
 
 // O pedido de proposta é feito no Agrega Conta, que já abre com os apps do combo marcados.
+// Quem chega por um link de campanha (?c=código) leva o código junto, para o lead ficar marcado com a campanha.
+// Nada fica guardado no navegador: o código só segue nesta visita à página.
 const PEDIDO = "https://conta.agregaerp.com.br/cadastro";
-function linkProposta(apps: string[]) {
-  return `${PEDIDO}?${apps.map((a) => `app=${a}`).join("&")}`;
+const CODIGO = /^[a-z0-9][a-z0-9-]{0,38}[a-z0-9]$/;
+function linkProposta(apps: string[], campanha = "") {
+  const c = campanha ? `&c=${campanha}` : "";
+  return `${PEDIDO}?${apps.map((a) => `app=${a}`).join("&")}${c}`;
 }
 
 export default function ContratarClient() {
+  const [campanha, setCampanha] = useState("");
+  useEffect(() => {
+    const c = (new URLSearchParams(window.location.search).get("c") || "").toLowerCase();
+    if (CODIGO.test(c)) setCampanha(c);
+  }, []);
   return (
     <>
       <CabecalhoPagina
@@ -94,7 +104,7 @@ export default function ContratarClient() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-6">
-                  <a href={linkProposta(c.apps.map((a) => a.id))} className="btn-primario w-full px-3 text-sm">
+                  <a href={linkProposta(c.apps.map((a) => a.id), campanha)} className="btn-primario w-full px-3 text-sm">
                     Solicitar proposta
                   </a>
                 </div>
@@ -110,7 +120,7 @@ export default function ContratarClient() {
                 Para quem só coordena projetos. Contratado sem o Agrega ERP.
               </p>
             </div>
-            <a href={linkProposta([HUB.id])} className="btn-primario px-6 text-sm sm:w-auto">
+            <a href={linkProposta([HUB.id], campanha)} className="btn-primario px-6 text-sm sm:w-auto">
               Solicitar proposta
             </a>
           </section>
@@ -139,7 +149,7 @@ export default function ContratarClient() {
             <Check size={18} strokeWidth={3} className="mt-0.5 shrink-0 text-agrega-blue" />
             <span>
               Usina de concreto? O Agrega ERP - Concreteiras tem proposta própria.{" "}
-              <a href={linkProposta(["concreteiras"])} className="font-semibold text-agrega-blue hover:underline">
+              <a href={linkProposta(["concreteiras"], campanha)} className="font-semibold text-agrega-blue hover:underline">
                 Solicitar proposta
               </a>
             </span>
