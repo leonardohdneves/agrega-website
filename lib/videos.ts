@@ -61,6 +61,23 @@ export const videos: Video[] = [
     capa: "/videos/contratar-o-agrega-hub.jpg",
     youtube: "",
   },
+  {
+    id: "concreteiras-apresentacao",
+    titulo: "Agrega ERP Concreteiras: apresentação",
+    resumo: "O Agrega para concreteiras: frota de betoneiras e bombas e o financeiro da empresa.",
+    grupo: "concreteiras",
+    capa: "/videos/concreteiras-apresentacao.jpg",
+    youtube: "DzGE-MM1CUI",
+  },
+  {
+    // Apresentação atual do Hub no canal. Sai quando o vídeo 18 (coordenação de projetos) for publicado.
+    id: "hub-apresentacao",
+    titulo: "Agrega Hub: apresentação",
+    resumo: "A coordenação de projetos do Agrega Hub em poucos minutos.",
+    grupo: "hub",
+    capa: "/videos/hub-apresentacao.jpg",
+    youtube: "lQIYd9q5wFY",
+  },
   hub("18", "apresentacao", "Agrega Hub: coordenação de projetos do Agrega", "A apresentação do Agrega Hub."),
   hub("01", "visao-geral", "Agrega Hub: visão geral do fluxo de trabalho", "O caminho do projeto, do convite à entrega."),
   hub("02", "siglas-e-termos", "Agrega Hub: siglas e termos", "O vocabulário usado no Hub."),
