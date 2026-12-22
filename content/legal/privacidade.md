@@ -37,7 +37,7 @@ O conteúdo enviado a recursos de IA vai ao provedor contratado somente para exe
 ## 7. Por quanto tempo guardamos
 
 - Durante o contrato.
-- Após o encerramento: exportação disponível por 30 dias e eliminação em até 90 dias, salvo obrigação legal. Dados fiscais e de cobrança: 5 anos. Registros de acesso: no mínimo 6 meses (Marco Civil, art. 15). [Prazos a confirmar com o jurídico.]
+- Após o encerramento: exportação disponível por 30 dias e eliminação em até 90 dias, salvo obrigação legal. Dados fiscais e de cobrança: 5 anos. Registros de acesso: no mínimo 6 meses (Marco Civil, art. 15).
 - Backups são sobrescritos em até 30 dias.
 
 ## 8. Segurança
