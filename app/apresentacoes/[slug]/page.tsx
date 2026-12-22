@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import ApresentacaoSlides from "@/components/ApresentacaoSlides";
 import { exigirAcesso } from "@/lib/apresentacoesAcesso";
-import { apresentacaoPorSlug } from "@/lib/apresentacoes";
+import { apresentacaoPorSlug, videoDaApresentacao } from "@/lib/apresentacoes";
 
 export const dynamic = "force-dynamic";
 
@@ -12,5 +12,5 @@ export default function Apresentacao({ params }: { params: { slug: string } }) {
     notFound();
   }
   exigirAcesso(`/apresentacoes/${apresentacao.slug}`);
-  return <ApresentacaoSlides apresentacao={apresentacao} />;
+  return <ApresentacaoSlides apresentacao={apresentacao} video={videoDaApresentacao(apresentacao)} />;
 }
