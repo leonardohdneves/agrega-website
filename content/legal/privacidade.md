@@ -12,12 +12,14 @@ Esta Política explica como a Agrega trata dados pessoais, conforme a Lei Geral 
 - Acesso: e-mail, senha (somente o hash), registros de acesso (data, hora, IP) e de auditoria.
 - Conteúdo dos apps: projetos, documentos, cadastros e, no Incorporadoras, dados de compradores (como CPF) inseridos pela contratante.
 - Aceites: data, versão do texto, IP e navegador do aceite dos Termos.
+- Contato pelo site (Saiba mais, Contato e pedido de reunião): nome, empresa, WhatsApp, e-mail, apps de interesse, mensagem, a página e a campanha pela qual a pessoa chegou, e se ela aceitou receber novidades pelo WhatsApp.
 
 ## 3. Para que usamos (bases legais)
 
 - Prestar o serviço e cumprir o contrato (LGPD art. 7º, V).
 - Cobrar, emitir nota e cumprir obrigações legais e fiscais (art. 7º, II).
 - Segurança, prevenção a fraude e registros de acesso, inclusive o Marco Civil da Internet (art. 7º, II e IX).
+- Responder quem deixou o contato no site e apresentar o Agrega a quem pediu (procedimentos preliminares a um contrato, art. 7º, V).
 - Comunicações sobre o serviço (avisos, convites, cobrança). Mensagens de marketing só com consentimento separado e com opção de sair (art. 7º, I).
 
 ## 4. Dados que não coletamos
