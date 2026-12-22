@@ -14,3 +14,7 @@ Nas configurações do navegador, apague cookies e dados do site agregaerp.com.b
 ## Fontes externas
 
 Algumas telas dos apps carregam fontes do Google Fonts, o que envia o seu endereço IP ao Google para entregar a fonte.
+
+## Vídeos do YouTube
+
+Os vídeos do site ficam no YouTube. O player só é carregado quando você clica para assistir; antes disso, mostramos apenas uma imagem guardada no próprio site. Ao clicar, o vídeo abre pelo domínio youtube-nocookie.com, e o Google passa a receber o seu endereço IP e pode guardar dados no navegador conforme a política de privacidade dele.
