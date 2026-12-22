@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CONTA_URL } from "@/lib/pacotes";
+import { campanhaDaVisita } from "@/components/CampanhaNoPedido";
 
 // Pedido de reunião da página de pacotes (18/12/2026, escolha do Leo: formulário com dia e turno).
 // Vai para o Agrega Conta, que cria o lead no funil e avisa o Leo. O horário é confirmado por WhatsApp ou e-mail.
@@ -47,6 +48,7 @@ export default function FormReuniao({ appInicial }: { appInicial: string }) {
           turno,
           apps,
           mensagem: f.get("mensagem"),
+          campanha: campanhaDaVisita(),
           site: f.get("site"),
         }),
       });

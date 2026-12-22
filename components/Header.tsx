@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
+import SaibaMais from "@/components/SaibaMais";
 import { apps } from "@/lib/produtos";
 import { videosPublicados } from "@/lib/videos";
 
@@ -83,6 +84,7 @@ export default function Header() {
               </div>
             )}
           </div>
+          <SaibaMais className="btn h-11 border border-white/30 px-5 text-[15px] text-white hover:border-white hover:bg-white/10" />
           <Link href="/contato" className="btn h-11 bg-agrega-blue px-5 text-[15px] text-white hover:bg-[#2A6FC4]">
             Agendar demo
           </Link>
@@ -119,7 +121,8 @@ export default function Header() {
               {a.label}
             </a>
           ))}
-          <Link href="/contato" className="btn-escuro mt-3">
+          <SaibaMais className="btn-contorno mt-3 w-full" />
+          <Link href="/contato" className="btn-escuro mt-2">
             Agendar demo
           </Link>
         </nav>
