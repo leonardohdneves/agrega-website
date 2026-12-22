@@ -108,6 +108,42 @@ export const posts: Post[] = [
     imagem: "https://images.unsplash.com/photo-1581094488379-6a10d04c0f04?w=1200&q=75&auto=format&fit=crop",
     credito: "ThisisEngineering / Unsplash",
   },
+  {
+    slug: "antes-de-comprar-o-terreno-a-conta-fecha",
+    titulo: "Antes de comprar o terreno, saiba se a conta fecha",
+    resumo: "As cinco perguntas que um estudo de viabilidade precisa responder e onde a conta costuma escapar.",
+    categoria: "Viabilidade",
+    produto: "incorporadoras",
+    data: "2026-12-15",
+    autor: "Equipe Agrega",
+  },
+  {
+    slug: "o-terreno-vale-a-compra",
+    titulo: "O terreno vale a compra? O que ele permite e o que ele rende",
+    resumo: "Separar o que o lote permite construir do que o negócio rende, e os erros comuns na hora de decidir.",
+    categoria: "Viabilidade",
+    produto: "incorporadoras",
+    data: "2026-12-15",
+    autor: "Equipe Agrega",
+  },
+  {
+    slug: "viabilidade-do-terreno-em-minutos",
+    titulo: "Viabilidade do terreno em minutos: triagem rápida sem perder o rigor",
+    resumo: "Como separar triagem e estudo completo e o que ajuda a ganhar velocidade sem pular a diligência.",
+    categoria: "Viabilidade",
+    produto: "incorporadoras",
+    data: "2026-12-15",
+    autor: "Equipe Agrega",
+  },
+  {
+    slug: "margem-tir-e-fluxo-de-caixa",
+    titulo: "Margem, TIR e fluxo de caixa: o que olhar antes de comprar o terreno",
+    resumo: "O que cada indicador responde, por que olhar o fluxo mês a mês e como usar sensibilidade e cenários.",
+    categoria: "Indicadores",
+    produto: "incorporadoras",
+    data: "2026-12-15",
+    autor: "Equipe Agrega",
+  },
 ];
 
 export function buscarPost(slug: string) {

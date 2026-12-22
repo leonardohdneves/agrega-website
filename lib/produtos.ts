@@ -32,7 +32,7 @@ export const produtos: Produto[] = [
     cor: "#7C5CFF",
     nome: "Agrega Incorporadoras",
     icone: "/logos/agrega-incorporadoras-icone.svg",
-    resumo: "Viabilidade de empreendimentos: saiba se o terreno para de pé antes de comprar.",
+    resumo: "Viabilidade de empreendimentos: do terreno ao fluxo de caixa, decida a compra com números.",
     descricao:
       "Estudo de viabilidade técnica e econômica de incorporação. Do potencial construtivo do terreno ao fluxo de caixa mês a mês, com os indicadores para decidir a compra.",
     recursos: [
