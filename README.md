@@ -21,3 +21,8 @@ do sitemap e do Google, e só abre com senha.
   fica visível lá: use só conteúdo que já pode ser mostrado a clientes.
 - **Apresentar:** setas do teclado, barra de espaço, toque na direita ou na esquerda da tela, ou deslizar o dedo. `F` liga a tela cheia
   no computador. O número do slide fica no endereço (`#3`).
+- **Uma por sistema:** além da visão geral, há uma apresentação para cada produto (ERP, Incorporadoras, CRM, Concreteiras e Hub).
+  Os pacotes vêm de `lib/pacotes.ts`, sem preços.
+- **Vídeo ao lado:** cada apresentação lista em `videos` os ids de `lib/videos.ts` que podem acompanhá-la, em ordem de
+  preferência. Aparece o primeiro que já tiver código do YouTube; sem nenhum, a página mostra o espaço "Vídeo em breve".
+  Na apresentação, o botão Vídeo abre o vídeo por cima dos slides.
