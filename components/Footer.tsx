@@ -2,6 +2,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import { apps, produtos } from "@/lib/produtos";
 import { empresa } from "@/lib/empresa";
+import { videosPublicados } from "@/lib/videos";
 
 export default function Footer() {
   return (
@@ -32,6 +33,9 @@ export default function Footer() {
           <Link href="/contratar" className="hover:text-agrega-ink">Contratar</Link>
           <Link href="/sobre" className="hover:text-agrega-ink">Sobre</Link>
           <Link href="/blog" className="hover:text-agrega-ink">Blog</Link>
+          {videosPublicados.length > 0 && (
+            <Link href="/videos" className="hover:text-agrega-ink">Vídeos</Link>
+          )}
           <Link href="/contato" className="hover:text-agrega-ink">Contato</Link>
           <p className="mb-1 mt-3 font-semibold text-agrega-ink">Legal</p>
           <Link href="/termos" className="hover:text-agrega-ink">Termos de Uso</Link>

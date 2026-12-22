@@ -6,12 +6,15 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import { apps } from "@/lib/produtos";
+import { videosPublicados } from "@/lib/videos";
 
 const links = [
   { href: "/produtos", label: "Produtos" },
   { href: "/contratar", label: "Contratar" },
   { href: "/sobre", label: "Sobre" },
   { href: "/blog", label: "Blog" },
+  // "Vídeos" só entra no menu quando houver vídeo publicado em lib/videos.ts.
+  ...(videosPublicados.length ? [{ href: "/videos", label: "Vídeos" }] : []),
   { href: "/contato", label: "Contato" },
 ];
 

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import OrbitaApps from "@/components/OrbitaApps";
 import SeloGiratorio from "@/components/SeloGiratorio";
+import VideoYoutube from "@/components/VideoYoutube";
+import { videoDestaque, videosPublicados } from "@/lib/videos";
 import { produtos } from "@/lib/produtos";
 import { paginaDoProduto } from "@/lib/pacotes";
 import { dataPorExtenso, posts } from "@/lib/posts";
@@ -58,6 +60,31 @@ export default function Home() {
           <OrbitaApps />
         </div>
       </section>
+
+      {/* Vídeo de apresentação: só aparece quando o vídeo tiver o código do YouTube em lib/videos.ts */}
+      {videoDestaque && (
+        <section className="border-b border-agrega-line px-6 py-24 md:py-28">
+          <div className="mx-auto max-w-5xl">
+            <div className="mx-auto max-w-[720px] text-center">
+              <p className="rotulo">Em vídeo</p>
+              <h2 className="titulo-secao mt-4">
+                <b>{videoDestaque.titulo}</b>
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-agrega-muted">{videoDestaque.resumo}</p>
+            </div>
+            <div className="mt-12">
+              <VideoYoutube video={videoDestaque} grande />
+            </div>
+            {videosPublicados.length > 1 && (
+              <div className="mt-10 flex justify-center">
+                <Link href="/videos" className="btn-contorno px-9">
+                  Ver todos os vídeos
+                </Link>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Produtos */}
       <section className="px-6 py-24 md:py-28">
