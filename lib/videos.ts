@@ -83,7 +83,7 @@ export const videos: Video[] = [
   hub("11", "compatibilizacao", "Agrega Hub: compatibilização em ciclos", "Interferências encontradas e resolvidas.", "PxP_-Osvtww"),
   hub("12", "pendencias-e-restricoes", "Agrega Hub: pendências e restrições", "O que trava o projeto, com dono e prazo.", "chPIKUQm6Vk"),
   hub("13", "reunioes", "Agrega Hub: reuniões, pauta, ata e ações", "Reuniões que viram tarefas."),
-  hub("14", "relatorio-e-painel", "Agrega Hub: relatório semanal e painel", "O andamento do projeto num relance."),
+  hub("14", "relatorio-e-painel", "Agrega Hub: relatório semanal e painel", "O andamento do projeto num relance.", "alihuNYPAws"),
   hub("15", "portao-da-etapa", "Agrega Hub: portão da etapa", "A etapa só fecha com tudo aprovado.", "RvHP-rrfVMk"),
   hub("16", "entrega-final-obra", "Agrega Hub: entrega final para a obra", "O pacote certo chegando à obra.", "E6Yvu1Fbjkk"),
   hub("17", "integracao-incorporadoras", "Agrega Hub: integração com o Agrega Incorporadoras", "Projeto e empreendimento conectados.", "-HccJOO_-9k"),
