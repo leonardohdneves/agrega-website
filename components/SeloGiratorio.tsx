@@ -1,6 +1,6 @@
-/** Selo redondo com os cinco produtos girando em volta do símbolo da Agrega. */
+/** Selo redondo com os produtos girando em volta do símbolo da Agrega. */
 export default function SeloGiratorio({ tamanho = 150 }: { tamanho?: number }) {
-  const texto = "CONSTRUTORAS • INCORPORADORAS • CRM • CONCRETEIRAS • HUB • ";
+  const texto = "CONSTRUTORAS • INCORPORADORAS • CRM • CONCRETEIRAS • HUB • VISTA • ";
   return (
     <div className="relative" style={{ width: tamanho, height: tamanho }} aria-hidden="true">
       <svg viewBox="0 0 200 200" className="girar absolute inset-0 h-full w-full">

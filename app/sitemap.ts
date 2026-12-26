@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...fixas.map(([caminho, priority]) => ({ url: `${SITE_URL}${caminho}`, priority })),
     ...paginasApps.map((a) => ({ url: `${SITE_URL}/produtos/${a.slug}`, priority: 0.7 })),
+    { url: `${SITE_URL}/produtos/vista`, priority: 0.7 },
     ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.data, priority: 0.6 })),
   ];
 }

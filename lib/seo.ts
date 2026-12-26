@@ -5,7 +5,7 @@ export const jsonLdOrganizacao = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Agrega",
-  alternateName: ["Agrega ERP", "Agrega Hub", "Agrega Incorporadoras", "Agrega CRM", "Agrega ERP - Concreteiras"],
+  alternateName: ["Agrega ERP", "Agrega Hub", "Agrega Incorporadoras", "Agrega CRM", "Agrega ERP - Concreteiras", "Agrega Vista"],
   url: SITE_URL,
   logo: `${SITE_URL}/logos/agrega-simbolo.svg`,
   email: "contato@agregaerp.com.br",

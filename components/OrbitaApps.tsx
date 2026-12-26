@@ -75,7 +75,7 @@ export default function OrbitaApps() {
         <Esfera icone={erp.icone} tamanho="h-28 w-28 sm:h-32 sm:w-32 md:h-44 md:w-44" />
         <span className="orbita-selo absolute left-1/2 top-[calc(100%+18px)] flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 shadow-md">
           <span className="text-[13px] font-semibold text-agrega-ink">{erp.nome}</span>
-          <span className="orbita-selo-extra text-[13px] text-agrega-muted">conecta todos os apps</span>
+          <span className="orbita-selo-extra text-[13px] text-agrega-muted">conecta os apps de gestão</span>
         </span>
       </a>
 
@@ -98,7 +98,7 @@ export default function OrbitaApps() {
               {curto(p.nome)}
             </span>
             <span className="orbita-cartao absolute w-[230px] rounded-2xl border border-agrega-line-strong bg-white p-4 text-left shadow-xl md:w-[270px]" aria-hidden="true">
-              <span className="block font-display text-[15px] font-bold" style={{ color: p.cor }}>
+              <span className="block font-display text-[15px] font-bold" style={{ color: p.corTexto ?? p.cor }}>
                 {p.nome}
                 {p.novo && <span className="ml-2 rounded-full bg-agrega-hub-dark px-2 py-0.5 align-middle text-[10px] font-semibold text-white">Novo</span>}
               </span>

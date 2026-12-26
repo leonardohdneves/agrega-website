@@ -232,6 +232,9 @@ export default function PaginaPacotes({ params }: { params: { app: string } }) {
               {a.nomeCurto}
             </Link>
           ))}
+          <Link href="/produtos/vista" className="font-semibold text-agrega-blue hover:text-agrega-blue-dark">
+            Vista
+          </Link>
         </div>
       </section>
 
