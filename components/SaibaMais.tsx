@@ -16,7 +16,12 @@ const APPS = [
   ["crm", "CRM"],
   ["hub", "Hub"],
   ["concreteiras", "ERP - Concreteiras"],
+  ["vista", "Vista"],
 ] as const;
+
+// O Agrega Conta ainda não tem o Vista entre os apps e descarta esse id. A escolha vai também na mensagem,
+// que o Conta guarda no histórico do lead e mostra no aviso por e-mail.
+const recado = (apps: string[]) => (apps.includes("vista") ? "Marcou o Agrega Vista na lista de apps do site." : undefined);
 
 const campo =
   "mt-1.5 h-12 w-full rounded-xl border border-agrega-line-strong bg-white px-3.5 text-[15px] font-normal text-agrega-ink outline-none focus:border-agrega-blue";
@@ -24,6 +29,7 @@ const campo =
 /** App da página de pacotes em que a pessoa está (/produtos/hub marca o Hub). */
 function appDaPagina(caminho: string) {
   const slug = caminho.match(/^\/produtos\/([^/]+)/)?.[1];
+  if (slug === "vista") return "vista";
   return paginasApps.find((a) => a.slug === slug)?.conta;
 }
 
@@ -74,6 +80,7 @@ export default function SaibaMais({ className, rotulo = "Saiba mais" }: { classN
           email: f.get("email"),
           empresa: f.get("empresa"),
           apps,
+          mensagem: recado(apps),
           whatsappAceite: f.get("aceite") === "sim",
           pagina: caminho,
           campanha: campanhaDaVisita(),
