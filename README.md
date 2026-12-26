@@ -26,3 +26,12 @@ do sitemap e do Google, e só abre com senha.
 - **Vídeo ao lado:** cada apresentação lista em `videos` os ids de `lib/videos.ts` que podem acompanhá-la, em ordem de
   preferência. Aparece o primeiro que já tiver código do YouTube; sem nenhum, a página mostra o espaço "Vídeo em breve".
   Na apresentação, o botão Vídeo abre o vídeo por cima dos slides.
+- **Obras públicas:** `/apresentacoes/agrega-obras-publicas` usa dados fictícios, os mesmos do vídeo de demonstração. Mostra só o que o
+  ERP já faz, sem preços e sem nomes de órgãos ou de pessoas.
+- **Duas frentes:** o slide do tipo `colunas` mostra dois cartões; `erp` põe um botão que abre a tela do Agrega ERP em outra aba.
+- **Mapa do Tocantins:** o slide do tipo `mapa` mostra as obras fictícias de `lib/obrasExemplo.ts`: cidade, lista de obras e obra. O
+  contorno do Estado e a posição das cidades são reais e ficam no próprio arquivo. No mapa, tocar na tela não muda de slide: use os
+  botões de baixo ou as setas do teclado.
+- **Vídeo e telas atrás da senha:** quando a apresentação tem `videoDoSite`, o vídeo sai do próprio site e não do YouTube. Os arquivos
+  ficam em `privado/apresentacoes`, estão listados em `lib/arquivosApresentacoes.ts` e só abrem para quem entrou com a senha. No site,
+  a senha protege; no GitHub, enquanto o repositório for público, os arquivos podem ser vistos como o texto dos slides.

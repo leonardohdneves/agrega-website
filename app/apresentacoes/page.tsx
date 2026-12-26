@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogOut, Play, Video as IconeVideo } from "lucide-react";
 import Logo from "@/components/Logo";
+import VideoDoSite from "@/components/VideoDoSite";
 import VideoYoutube from "@/components/VideoYoutube";
 import { exigirAcesso } from "@/lib/apresentacoesAcesso";
 import { apresentacoes, videoDaApresentacao } from "@/lib/apresentacoes";
@@ -57,7 +58,9 @@ export default function ListaApresentacoes() {
                     <Play size={16} /> Apresentar
                   </span>
                 </Link>
-                {video ? (
+                {a.videoDoSite ? (
+                  <VideoDoSite video={a.videoDoSite} />
+                ) : video ? (
                   <VideoYoutube video={video} />
                 ) : (
                   <div

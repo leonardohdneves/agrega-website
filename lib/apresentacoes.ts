@@ -19,7 +19,20 @@ export type Slide =
   | { tipo: "segmentos"; rotulo: string; titulo: string; itens: string[] }
   | { tipo: "fechamento"; rotulo: string; titulo: string; texto: string; contato: string[] }
   /** Os pacotes do app, tirados de lib/pacotes.ts (sempre sem preço). `app` é o slug de /produtos/<app>. */
-  | { tipo: "pacotes"; app: string; rotulo: string; titulo: string };
+  | { tipo: "pacotes"; app: string; rotulo: string; titulo: string }
+  /** Dois cartões lado a lado. `erp` é o caminho da tela que o botão do cartão abre no Agrega ERP, em outra aba. */
+  | { tipo: "colunas"; rotulo: string; titulo: string; texto?: string; colunas: { titulo: string; texto?: string; itens: string[]; pendente?: boolean; erp?: string }[] }
+  /** Mapa do Tocantins com as obras fictícias de lib/obrasExemplo.ts: cidade, lista e obra. */
+  | { tipo: "mapa"; rotulo: string; titulo: string; texto: string }
+  /** Tela do sistema. `imagem` é um nome de lib/arquivosApresentacoes.ts; `retrato` põe a imagem de celular ao lado do texto. */
+  | { tipo: "tela"; rotulo: string; titulo: string; texto: string; imagem: string; alt: string; retrato?: boolean }
+  /** Números em destaque; `alerta` pinta o número de vermelho. */
+  | { tipo: "numeros"; rotulo: string; titulo: string; texto?: string; numeros: { rotulo: string; valor: string; nota?: string; alerta?: boolean }[] }
+  /** Tabela: a primeira coluna é o nome da linha. No celular, cada linha vira um cartão. */
+  | { tipo: "tabela"; rotulo: string; titulo: string; texto?: string; colunas: string[]; linhas: string[][]; total: { rotulo: string; valor: string } };
+
+/** Vídeo guardado no site, atrás da senha (nomes de lib/arquivosApresentacoes.ts). */
+export type VideoDoSite = { titulo: string; arquivo: string; capa: string };
 
 export type Apresentacao = {
   slug: string;
@@ -33,6 +46,8 @@ export type Apresentacao = {
    * Enquanto nenhum tiver código, a lista mostra o lugar do vídeo reservado.
    */
   videos: string[];
+  /** Vídeo que abre só com a senha, sem passar pelo YouTube. Quando existe, vale no lugar de `videos`. */
+  videoDoSite?: VideoDoSite;
   slides: Slide[];
 };
 
@@ -197,6 +212,224 @@ export const apresentacoes: Apresentacao[] = [
         rotulo: "Próximo passo",
         titulo: "Vamos ver o Agrega ERP **na prática**?",
         texto: "Uma conversa rápida para entender a sua obra e mostrar o ERP com os dados da sua empresa.",
+        contato: ["agregaerp.com.br", "contato@agregaerp.com.br"],
+      },
+    ],
+  },
+  // Obras públicas (26/12/2026, pedido do Leo). Dados fictícios, os mesmos do vídeo de demonstração.
+  // Mostra só o que o ERP já faz. Sem preços e sem nomes de órgãos ou de pessoas do governo.
+  {
+    slug: "agrega-obras-publicas",
+    titulo: "Agrega ERP para obras públicas",
+    resumo: "Como a secretaria que contrata acompanha, mede e aprova cada obra. Demonstração com dados fictícios.",
+    produto: "construtoras",
+    videos: [],
+    videoDoSite: {
+      titulo: "Agrega ERP: obras públicas",
+      arquivo: "obras-publicas.mp4",
+      capa: "obras-publicas-capa.jpg",
+    },
+    slides: [
+      {
+        tipo: "capa",
+        produto: "construtoras",
+        rotulo: "Para obras públicas",
+        titulo: "Contrato, medição, cronograma e **campo** de cada obra num só lugar.",
+        texto: "Como a secretaria que contrata acompanha, mede e aprova. Demonstração com dados fictícios.",
+      },
+      {
+        tipo: "texto",
+        rotulo: "O desafio",
+        titulo: "A medição **nasce no canteiro**.",
+        texto: "Quando contrato, planilha, fotos e diário ficam em lugares diferentes, a conferência demora e o erro aparece tarde.",
+        itens: [
+          { texto: "Quantidade medida sem ver o saldo do item" },
+          { texto: "Fotos e diário longe do contrato" },
+          { texto: "Aprovação sem registro de quem fez" },
+          { texto: "Atraso percebido só no fim do prazo" },
+        ],
+      },
+      {
+        tipo: "texto",
+        rotulo: "O papel do Agrega",
+        titulo: "O Agrega **não substitui** os sistemas oficiais do Estado.",
+        texto:
+          "Ele organiza a informação na origem, no canteiro e no contrato. O envio aos órgãos de controle continua sendo feito por quem o Estado autoriza, nos sistemas oficiais.",
+      },
+      {
+        tipo: "colunas",
+        rotulo: "Duas frentes",
+        titulo: "Obra **contratada** ou obra **do próprio Estado**.",
+        colunas: [
+          {
+            titulo: "Fiscalização da obra contratada",
+            texto: "A construtora executa e o Estado confere.",
+            itens: ["Contrato por itens, com saldo", "Medição do fiscal e aprovação do gestor", "Retenções e autorização de pagamento"],
+            erp: "/sup/medicoes",
+          },
+          {
+            titulo: "Administração direta",
+            texto: "O Estado executa com equipe própria e compra o material.",
+            itens: ["Contrato com cada fornecedor, com saldo", "Medição do que o fornecedor entregou", "Estoque, equipe no diário e custo da obra"],
+            erp: "/sup/contratos",
+          },
+        ],
+      },
+      {
+        tipo: "passos",
+        rotulo: "O caminho da obra contratada",
+        titulo: "Do orçamento à **autorização de pagamento**.",
+        passos: [
+          { titulo: "Orçamento", texto: "Planilha por etapas, com a SINAPI importada por mês e o BDI separado." },
+          { titulo: "Cronograma", texto: "O custo distribuído nas datas vira o previsto da Curva S." },
+          { titulo: "Contrato", texto: "Itens, quantidades, preços unitários, vigência e aditivos." },
+          { titulo: "Medição", texto: "O fiscal informa a quantidade ou o percentual de cada item." },
+          { titulo: "Aprovação", texto: "Quem lançou não aprova a própria medição." },
+          { titulo: "Pagamento", texto: "A autorização mostra o bruto, as retenções e o líquido." },
+        ],
+      },
+      {
+        tipo: "mapa",
+        rotulo: "As obras no mapa",
+        titulo: "Do Estado inteiro até **uma obra**.",
+        texto: "Toque em uma cidade para ver as obras da região. Em Palmas, abra a escola, que é obra contratada, ou o centro de convivência, que é administração direta.",
+      },
+      {
+        tipo: "tela",
+        rotulo: "Visão do secretário",
+        titulo: "A obra atrasada **aparece no painel**.",
+        texto: "Acesso somente leitura. Na unidade de saúde do exemplo, o IDP de 0,78 mostra que foi executado 78% do previsto até a data.",
+        imagem: "obras-publicas-painel.jpg",
+        alt: "Painel de uma obra fictícia no Agrega ERP, com orçado, executado, saldo, IDP de 0,78, Curva S e etapas",
+      },
+      {
+        tipo: "tela",
+        rotulo: "Contrato por itens",
+        titulo: "O saldo de **cada serviço**, sempre à vista.",
+        texto: "Escola de Nova Aurora, contrato 001/2026, dados fictícios: o que foi contratado, o que já foi medido e o que falta.",
+        imagem: "obras-publicas-contrato.jpg",
+        alt: "Itens e saldo do contrato fictício da escola de Nova Aurora no Agrega ERP",
+      },
+      {
+        tipo: "numeros",
+        rotulo: "Na hora de medir",
+        titulo: "O Agrega não deixa medir **além do saldo**.",
+        texto: "Alvenaria de vedação da escola do exemplo. Para medir mais do que o contrato permite, é preciso registrar um aditivo.",
+        numeros: [
+          { rotulo: "Contratado", valor: "2.400 m²" },
+          { rotulo: "Já medido", valor: "1.420,08 m²" },
+          { rotulo: "Saldo", valor: "979,92 m²" },
+          { rotulo: "Tentativa", valor: "1.100 m²", nota: "Acima do saldo: a medição é bloqueada.", alerta: true },
+        ],
+      },
+      {
+        tipo: "tabela",
+        rotulo: "7ª medição, dados fictícios",
+        titulo: "O boletim da **escola de Nova Aurora**.",
+        texto: "Contrato 001/2026, período de 01/12 a 21/12/2026.",
+        colunas: ["Serviço", "Contratado", "Medido antes", "Nesta medição", "Saldo depois", "Preço unitário", "Valor"],
+        linhas: [
+          ["Alvenaria de vedação", "2.400 m²", "1.420,08 m²", "420 m²", "559,92 m²", "R$ 76,31", "R$ 32.050,20"],
+          ["Cobertura com telha termoacústica", "1.650 m²", "0 m²", "520 m²", "1.130 m²", "R$ 149,69", "R$ 77.838,80"],
+        ],
+        total: { rotulo: "Total desta medição", valor: "R$ 109.889,00" },
+      },
+      {
+        tipo: "numeros",
+        rotulo: "7ª medição, dados fictícios",
+        titulo: "Quanto já foi, quanto falta e **quanto pagar**.",
+        texto: "Retenções do exemplo: caução de 5% (R$ 5.494,45), ISS de 2% (R$ 2.197,78) e INSS de 3,5% (R$ 3.846,12).",
+        numeros: [
+          { rotulo: "Valor do contrato", valor: "R$ 1.315.423,90" },
+          { rotulo: "Medido acumulado", valor: "R$ 872.286,70", nota: "66,31% do contrato" },
+          { rotulo: "Saldo do contrato", valor: "R$ 443.137,20" },
+          { rotulo: "Líquido desta medição", valor: "R$ 98.350,65", nota: "De R$ 109.889,00 brutos" },
+        ],
+      },
+      {
+        tipo: "tela",
+        rotulo: "Aprovação e pagamento",
+        titulo: "Bruto, retenções e líquido **no mesmo documento**.",
+        texto: "A autorização de pagamento nasce da medição e espera a aprovação do gestor. No exemplo, a 6ª medição da escola.",
+        imagem: "obras-publicas-pagamento.jpg",
+        alt: "Ordem de pagamento fictícia número 0006 no Agrega ERP, com valor bruto, caução, ISS, INSS e líquido a pagar",
+      },
+      {
+        tipo: "tabela",
+        rotulo: "Administração direta, dados fictícios",
+        titulo: "A medição **por fornecedor**.",
+        texto: "Reforma do Centro de Convivência, contrato de fornecimento 002/2026, 3ª entrega. O saldo de cada material baixa a cada entrega.",
+        colunas: ["Material", "Contratado", "Entregue antes", "Nesta entrega", "Saldo depois", "Preço unitário", "Valor"],
+        linhas: [
+          ["Cimento CP II", "600 sacos", "320", "120", "160", "R$ 42,90", "R$ 5.148,00"],
+          ["Areia média lavada", "140 m³", "75", "30", "35", "R$ 128,00", "R$ 3.840,00"],
+          ["Tijolo cerâmico", "28 milheiros", "10", "8", "10", "R$ 890,00", "R$ 7.120,00"],
+        ],
+        total: { rotulo: "Total desta entrega", valor: "R$ 16.108,00" },
+      },
+      {
+        tipo: "colunas",
+        rotulo: "Administração direta",
+        titulo: "O que **funciona hoje** e o que ainda será feito.",
+        colunas: [
+          {
+            titulo: "Funciona hoje",
+            itens: [
+              "Solicitação, cotação e pedido de compra",
+              "Contrato de fornecimento por itens, com saldo",
+              "A nota confirmada vira medição do fornecedor",
+              "Estoque da obra e saída de material por etapa",
+              "Equipe e horas no diário de obra",
+              "Custo realizado contra o orçado, no total da obra",
+            ],
+          },
+          {
+            titulo: "Ainda será feito",
+            pendente: true,
+            itens: [
+              "Obra identificada como administração direta, com relatório próprio",
+              "Custo automático da equipe e das máquinas, pelo diário",
+              "Custo realizado por etapa",
+              "Relatório do material consumido contra o orçado",
+            ],
+          },
+        ],
+      },
+      {
+        tipo: "tela",
+        rotulo: "No canteiro, pelo celular",
+        titulo: "O diário de obra com **fotos e ocorrências**.",
+        texto: "Clima, equipe, equipamentos, atividades, ocorrências e fotos com legenda, com o nome do responsável pelo dia.",
+        imagem: "obras-publicas-diario.jpg",
+        alt: "Diário de obra fictício no celular, com ocorrências e registro fotográfico",
+        retrato: true,
+      },
+      {
+        tipo: "passos",
+        rotulo: "Acessos",
+        titulo: "Cada pessoa vê o que a **sua função** precisa.",
+        passos: [
+          { titulo: "O fiscal mede", texto: "Lança a medição e preenche o diário da obra." },
+          { titulo: "O gestor aprova", texto: "Confere a medição e libera a autorização de pagamento." },
+          { titulo: "O secretário consulta", texto: "Vê todas as obras, sem alterar nada." },
+        ],
+      },
+      {
+        tipo: "passos",
+        rotulo: "Como começar",
+        titulo: "Um piloto com **uma obra**.",
+        passos: [
+          { titulo: "Uma obra em andamento", texto: "De preferência com contrato por itens." },
+          { titulo: "Três medições", texto: "Três ciclos seguidos, com a equipe da própria obra." },
+          { titulo: "Em paralelo", texto: "O processo oficial continua como é hoje." },
+          { titulo: "Avaliação", texto: "Tempo, retrabalho, rastreabilidade e documentos de cada medição." },
+        ],
+      },
+      {
+        tipo: "fechamento",
+        rotulo: "Próximo passo",
+        titulo: "Vamos escolher **a primeira obra**?",
+        texto: "Uma obra, três medições, e a decisão tomada com o resultado na mão.",
         contato: ["agregaerp.com.br", "contato@agregaerp.com.br"],
       },
     ],
