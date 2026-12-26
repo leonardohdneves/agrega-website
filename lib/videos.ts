@@ -34,13 +34,13 @@ export const grupos: { id: GrupoVideo; nome: string }[] = [
   { id: "hub", nome: "Agrega Hub" },
 ];
 
-const hub = (n: string, slug: string, titulo: string, resumo: string): Video => ({
+const hub = (n: string, slug: string, titulo: string, resumo: string, youtube = ""): Video => ({
   id: `hub-${n}`,
   titulo,
   resumo,
   grupo: "hub",
   capa: `/videos/hub/${n}-${slug}.jpg`,
-  youtube: "",
+  youtube,
 });
 
 export const videos: Video[] = [
@@ -59,7 +59,7 @@ export const videos: Video[] = [
     resumo: "Do site ao primeiro acesso.",
     grupo: "hub",
     capa: "/videos/contratar-o-agrega-hub.jpg",
-    youtube: "",
+    youtube: "8wCK6KG_OtU",
   },
   {
     id: "concreteiras-apresentacao",
@@ -69,33 +69,24 @@ export const videos: Video[] = [
     capa: "/videos/concreteiras-apresentacao.jpg",
     youtube: "DzGE-MM1CUI",
   },
-  {
-    // Apresentação atual do Hub no canal. Sai quando o vídeo 18 (coordenação de projetos) for publicado.
-    id: "hub-apresentacao",
-    titulo: "Agrega Hub: apresentação",
-    resumo: "A coordenação de projetos do Agrega Hub em poucos minutos.",
-    grupo: "hub",
-    capa: "/videos/hub-apresentacao.jpg",
-    youtube: "lQIYd9q5wFY",
-  },
-  hub("18", "apresentacao", "Agrega Hub: coordenação de projetos do Agrega", "A apresentação do Agrega Hub."),
-  hub("01", "visao-geral", "Agrega Hub: visão geral do fluxo de trabalho", "O caminho do projeto, do convite à entrega."),
-  hub("02", "siglas-e-termos", "Agrega Hub: siglas e termos", "O vocabulário usado no Hub."),
+  hub("18", "apresentacao", "Agrega Hub: coordenação de projetos do Agrega", "A apresentação do Agrega Hub.", "M5Ntmvp_anc"),
+  hub("01", "visao-geral", "Agrega Hub: visão geral do fluxo de trabalho", "O caminho do projeto, do convite à entrega.", "kkE7a6o1VMY"),
+  hub("02", "siglas-e-termos", "Agrega Hub: siglas e termos", "O vocabulário usado no Hub.", "KuNAqG4ve74"),
   hub("03", "primeiro-acesso", "Agrega Hub: primeiro acesso", "Do convite à primeira tela."),
   hub("04", "papeis-e-permissoes", "Agrega Hub: papéis e permissões", "Quem vê e quem faz o quê."),
-  hub("05", "criar-o-projeto", "Agrega Hub: criar o projeto e configurar", "O projeto pronto para receber a equipe."),
-  hub("06", "formar-a-equipe", "Agrega Hub: formar a equipe e a matriz RACI", "Projetistas, disciplinas e responsabilidades."),
+  hub("05", "criar-o-projeto", "Agrega Hub: criar o projeto e configurar", "O projeto pronto para receber a equipe.", "MY13RlSurxE"),
+  hub("06", "formar-a-equipe", "Agrega Hub: formar a equipe e a matriz RACI", "Projetistas, disciplinas e responsabilidades.", "Xf795qq_wyA"),
   hub("07", "bep", "Agrega Hub: BEP, aceite e aprovação", "O plano de execução BIM aceito por todos."),
-  hub("08", "etapas-e-sprints", "Agrega Hub: etapas e sprints", "O cronograma do projeto em etapas."),
-  hub("09", "enviar-documentos", "Agrega Hub: enviar documentos e novas revisões", "Pranchas e modelos sempre na revisão certa."),
-  hub("10", "aprovacao-em-tres-passos", "Agrega Hub: aprovação em três passos até o A1", "Do envio à aprovação final."),
-  hub("11", "compatibilizacao", "Agrega Hub: compatibilização em ciclos", "Interferências encontradas e resolvidas."),
-  hub("12", "pendencias-e-restricoes", "Agrega Hub: pendências e restrições", "O que trava o projeto, com dono e prazo."),
+  hub("08", "etapas-e-sprints", "Agrega Hub: etapas e sprints", "O cronograma do projeto em etapas.", "vt-xh2QrmAc"),
+  hub("09", "enviar-documentos", "Agrega Hub: enviar documentos e novas revisões", "Pranchas e modelos sempre na revisão certa.", "bF9gB5yyT_g"),
+  hub("10", "aprovacao-em-tres-passos", "Agrega Hub: aprovação em três passos até o A1", "Do envio à aprovação final.", "_TpBo0ZguCc"),
+  hub("11", "compatibilizacao", "Agrega Hub: compatibilização em ciclos", "Interferências encontradas e resolvidas.", "PxP_-Osvtww"),
+  hub("12", "pendencias-e-restricoes", "Agrega Hub: pendências e restrições", "O que trava o projeto, com dono e prazo.", "chPIKUQm6Vk"),
   hub("13", "reunioes", "Agrega Hub: reuniões, pauta, ata e ações", "Reuniões que viram tarefas."),
   hub("14", "relatorio-e-painel", "Agrega Hub: relatório semanal e painel", "O andamento do projeto num relance."),
-  hub("15", "portao-da-etapa", "Agrega Hub: portão da etapa", "A etapa só fecha com tudo aprovado."),
-  hub("16", "entrega-final-obra", "Agrega Hub: entrega final para a obra", "O pacote certo chegando à obra."),
-  hub("17", "integracao-incorporadoras", "Agrega Hub: integração com o Agrega Incorporadoras", "Projeto e empreendimento conectados."),
+  hub("15", "portao-da-etapa", "Agrega Hub: portão da etapa", "A etapa só fecha com tudo aprovado.", "RvHP-rrfVMk"),
+  hub("16", "entrega-final-obra", "Agrega Hub: entrega final para a obra", "O pacote certo chegando à obra.", "E6Yvu1Fbjkk"),
+  hub("17", "integracao-incorporadoras", "Agrega Hub: integração com o Agrega Incorporadoras", "Projeto e empreendimento conectados.", "-HccJOO_-9k"),
   hub("19", "modelo-3d-do-ifc", "Agrega Hub: modelo 3D do IFC", "O modelo IFC aberto no navegador."),
 ];
 
