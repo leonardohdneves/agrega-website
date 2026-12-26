@@ -20,6 +20,10 @@ export type Slide =
   | { tipo: "fechamento"; rotulo: string; titulo: string; texto: string; contato: string[] }
   /** Os pacotes do app, tirados de lib/pacotes.ts (sempre sem preço). `app` é o slug de /produtos/<app>. */
   | { tipo: "pacotes"; app: string; rotulo: string; titulo: string }
+  /** Dois cartões lado a lado. `erp` é o caminho da tela que o botão do cartão abre no Agrega ERP, em outra aba. */
+  | { tipo: "colunas"; rotulo: string; titulo: string; texto?: string; colunas: { titulo: string; texto?: string; itens: string[]; pendente?: boolean; erp?: string }[] }
+  /** Mapa do Tocantins com as obras fictícias de lib/obrasExemplo.ts: cidade, lista e obra. */
+  | { tipo: "mapa"; rotulo: string; titulo: string; texto: string }
   /** Tela do sistema. `imagem` é um nome de lib/arquivosApresentacoes.ts; `retrato` põe a imagem de celular ao lado do texto. */
   | { tipo: "tela"; rotulo: string; titulo: string; texto: string; imagem: string; alt: string; retrato?: boolean }
   /** Números em destaque; `alerta` pinta o número de vermelho. */
@@ -253,8 +257,27 @@ export const apresentacoes: Apresentacao[] = [
           "Ele organiza a informação na origem, no canteiro e no contrato. O envio aos órgãos de controle continua sendo feito por quem o Estado autoriza, nos sistemas oficiais.",
       },
       {
+        tipo: "colunas",
+        rotulo: "Duas frentes",
+        titulo: "Obra **contratada** ou obra **do próprio Estado**.",
+        colunas: [
+          {
+            titulo: "Fiscalização da obra contratada",
+            texto: "A construtora executa e o Estado confere.",
+            itens: ["Contrato por itens, com saldo", "Medição do fiscal e aprovação do gestor", "Retenções e autorização de pagamento"],
+            erp: "/sup/medicoes",
+          },
+          {
+            titulo: "Administração direta",
+            texto: "O Estado executa com equipe própria e compra o material.",
+            itens: ["Contrato com cada fornecedor, com saldo", "Medição do que o fornecedor entregou", "Estoque, equipe no diário e custo da obra"],
+            erp: "/sup/contratos",
+          },
+        ],
+      },
+      {
         tipo: "passos",
-        rotulo: "O caminho da obra",
+        rotulo: "O caminho da obra contratada",
         titulo: "Do orçamento à **autorização de pagamento**.",
         passos: [
           { titulo: "Orçamento", texto: "Planilha por etapas, com a SINAPI importada por mês e o BDI separado." },
@@ -264,6 +287,12 @@ export const apresentacoes: Apresentacao[] = [
           { titulo: "Aprovação", texto: "Quem lançou não aprova a própria medição." },
           { titulo: "Pagamento", texto: "A autorização mostra o bruto, as retenções e o líquido." },
         ],
+      },
+      {
+        tipo: "mapa",
+        rotulo: "As obras no mapa",
+        titulo: "Do Estado inteiro até **uma obra**.",
+        texto: "Toque em uma cidade para ver as obras da região. Em Palmas, abra a escola, que é obra contratada, ou o centro de convivência, que é administração direta.",
       },
       {
         tipo: "tela",
@@ -324,6 +353,47 @@ export const apresentacoes: Apresentacao[] = [
         texto: "A autorização de pagamento nasce da medição e espera a aprovação do gestor. No exemplo, a 6ª medição da escola.",
         imagem: "obras-publicas-pagamento.jpg",
         alt: "Ordem de pagamento fictícia número 0006 no Agrega ERP, com valor bruto, caução, ISS, INSS e líquido a pagar",
+      },
+      {
+        tipo: "tabela",
+        rotulo: "Administração direta, dados fictícios",
+        titulo: "A medição **por fornecedor**.",
+        texto: "Reforma do Centro de Convivência, contrato de fornecimento 002/2026, 3ª entrega. O saldo de cada material baixa a cada entrega.",
+        colunas: ["Material", "Contratado", "Entregue antes", "Nesta entrega", "Saldo depois", "Preço unitário", "Valor"],
+        linhas: [
+          ["Cimento CP II", "600 sacos", "320", "120", "160", "R$ 42,90", "R$ 5.148,00"],
+          ["Areia média lavada", "140 m³", "75", "30", "35", "R$ 128,00", "R$ 3.840,00"],
+          ["Tijolo cerâmico", "28 milheiros", "10", "8", "10", "R$ 890,00", "R$ 7.120,00"],
+        ],
+        total: { rotulo: "Total desta entrega", valor: "R$ 16.108,00" },
+      },
+      {
+        tipo: "colunas",
+        rotulo: "Administração direta",
+        titulo: "O que **funciona hoje** e o que ainda será feito.",
+        colunas: [
+          {
+            titulo: "Funciona hoje",
+            itens: [
+              "Solicitação, cotação e pedido de compra",
+              "Contrato de fornecimento por itens, com saldo",
+              "A nota confirmada vira medição do fornecedor",
+              "Estoque da obra e saída de material por etapa",
+              "Equipe e horas no diário de obra",
+              "Custo realizado contra o orçado, no total da obra",
+            ],
+          },
+          {
+            titulo: "Ainda será feito",
+            pendente: true,
+            itens: [
+              "Obra identificada como administração direta, com relatório próprio",
+              "Custo automático da equipe e das máquinas, pelo diário",
+              "Custo realizado por etapa",
+              "Relatório do material consumido contra o orçado",
+            ],
+          },
+        ],
       },
       {
         tipo: "tela",

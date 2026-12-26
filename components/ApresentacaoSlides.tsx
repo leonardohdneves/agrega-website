@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, Maximize, Minimize, Play, Plus, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Clock, ExternalLink, Maximize, Minimize, Play, Plus, X } from "lucide-react";
 import Logo from "@/components/Logo";
+import MapaObras from "@/components/MapaObras";
 import VideoDoSite from "@/components/VideoDoSite";
 import VideoYoutube from "@/components/VideoYoutube";
 import { enderecoArquivo } from "@/lib/arquivosApresentacoes";
 import { produtos } from "@/lib/produtos";
 import { paginasApps } from "@/lib/pacotes";
+import { ERP } from "@/lib/obrasExemplo";
 import type { Apresentacao, Slide } from "@/lib/apresentacoes";
 import type { Video } from "@/lib/videos";
 
@@ -403,6 +405,77 @@ function ConteudoSlide({ slide, cor = AZUL }: { slide: Slide; cor?: string }) {
       );
     }
 
+    case "colunas":
+      return (
+        <div className="w-full max-w-[1200px]">
+          <Rotulo cor={cor}>{slide.rotulo}</Rotulo>
+          <h2 className="mt-[2vh] font-display font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink" style={{ fontSize: T.titulo }}>
+            <Rico texto={slide.titulo} />
+          </h2>
+          {slide.texto && (
+            <p className="mt-[2vh] max-w-[900px] leading-relaxed text-agrega-muted" style={{ fontSize: T.texto }}>
+              {slide.texto}
+            </p>
+          )}
+          <div className="mt-[4vh] grid gap-3 md:grid-cols-2 lg:gap-4">
+            {slide.colunas.map((c) => {
+              const Icone = c.pendente ? Clock : Check;
+              return (
+                <div key={c.titulo} className={`flex flex-col rounded-2xl border border-agrega-line-strong p-4 lg:p-6 ${c.pendente ? "border-dashed" : "bg-white"}`}>
+                  <p className="font-display font-bold leading-tight text-agrega-ink" style={{ fontSize: "clamp(18px, 0.9vw + 1.1vh, 30px)" }}>
+                    {c.titulo}
+                  </p>
+                  {c.texto && (
+                    <p className="mt-2 leading-snug text-agrega-muted" style={{ fontSize: "clamp(14px, 0.5vw + 0.8vh, 20px)" }}>
+                      {c.texto}
+                    </p>
+                  )}
+                  <ul className="mt-[2vh] space-y-[1.2vh]">
+                    {c.itens.map((i) => (
+                      <li key={i} className="flex items-start gap-3 text-agrega-ink" style={{ fontSize: "clamp(15px, 0.6vw + 0.8vh, 22px)" }}>
+                        <Icone className="mt-[0.2em] shrink-0" size={18} strokeWidth={2.5} style={{ color: c.pendente ? "#7A4A00" : cor }} />
+                        <span className="leading-snug">{i}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {c.erp && (
+                    // O botão abre o sistema e não muda de slide.
+                    <div className="mt-auto pt-[2.5vh]" data-interativo>
+                      <a
+                        href={`${ERP}${c.erp}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex h-11 items-center gap-2 rounded-full px-5 font-semibold text-white hover:opacity-90"
+                        style={{ fontSize: "clamp(14px, 0.5vw + 0.7vh, 18px)", background: cor }}
+                      >
+                        Abrir no Agrega ERP <ExternalLink size={16} />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+
+    case "mapa":
+      return (
+        <MapaObras
+          cor={cor}
+          texto={slide.texto}
+          titulo={
+            <>
+              <Rotulo cor={cor}>{slide.rotulo}</Rotulo>
+              <h2 className="mt-[2vh] font-display font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink" style={{ fontSize: T.titulo }}>
+                <Rico texto={slide.titulo} />
+              </h2>
+            </>
+          }
+        />
+      );
+
     case "segmentos":
       return (
         <div className="w-full max-w-[1100px] text-center">
@@ -493,6 +566,8 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
         if (e.key === "Escape") setVideoAberto(false);
         return;
       }
+      // Enter e espaço dentro do mapa acionam o botão do mapa, não o próximo slide.
+      if ((e.key === "Enter" || e.key === " ") && (e.target as HTMLElement).closest?.("[data-interativo]")) return;
       if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) {
         e.preventDefault();
         proximo();
@@ -511,13 +586,15 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
   const doSite = apresentacao.videoDoSite;
   const temVideo = Boolean(doSite || video);
   const fundoEscuro = escuro(slide);
+  /** No mapa, tocar ou deslizar na tela não muda de slide: só os botões de baixo e o teclado. */
+  const interativo = slide.tipo === "mapa";
 
   return (
     <div
       className={`fixed inset-0 z-[100] flex select-none flex-col ${fundoEscuro ? "bg-[#0E1B2E]" : "bg-agrega-surface"}`}
       style={{ height: "100dvh" }}
       onTouchStart={(e) => {
-        if (videoAberto) return;
+        if (videoAberto || interativo) return;
         toque.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
         arrastou.current = false;
       }}
@@ -544,8 +621,9 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
 
       {/* Slide: toque na direita avança, na esquerda volta */}
       <div
-        className="relative flex flex-1 cursor-pointer overflow-y-auto"
+        className={`relative flex flex-1 overflow-y-auto ${interativo ? "" : "cursor-pointer"}`}
         onClick={(e) => {
+          if (interativo) return;
           if (arrastou.current) {
             arrastou.current = false;
             return;

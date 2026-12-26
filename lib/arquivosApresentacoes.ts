@@ -13,6 +13,9 @@ export const arquivosApresentacoes: Record<string, string> = {
   "obras-publicas-contrato.jpg": "image/jpeg",
   "obras-publicas-pagamento.jpg": "image/jpeg",
   "obras-publicas-diario.jpg": "image/jpeg",
+  "obras-publicas-foto-alvenaria.jpg": "image/jpeg",
+  "obras-publicas-foto-cobertura.jpg": "image/jpeg",
+  "obras-publicas-foto-canteiro.jpg": "image/jpeg",
 };
 
 export function enderecoArquivo(nome: string): string {
