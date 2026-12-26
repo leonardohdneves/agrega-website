@@ -158,7 +158,7 @@ function ConteudoAba({ aba, d, cor }: { aba: Aba; d: DetalheObra; cor: string })
         ))}
       </div>
       <p className="mt-[2vh] text-agrega-muted" style={{ fontSize: F.texto }}>
-        Desenhos ilustrativos, os mesmos do diário de exemplo. Na obra de verdade, são as fotos tiradas pelo celular.
+        Desenhos ilustrativos, os mesmos do diário de exemplo. Na obra de verdade, são as fotos do diário e da medição.
       </p>
     </>
   );

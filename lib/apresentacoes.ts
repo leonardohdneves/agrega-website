@@ -264,7 +264,7 @@ export const apresentacoes: Apresentacao[] = [
           {
             titulo: "Fiscalização da obra contratada",
             texto: "A construtora executa e o Estado confere.",
-            itens: ["Contrato por itens, com saldo", "Medição do fiscal e aprovação do gestor", "Retenções e autorização de pagamento"],
+            itens: ["Contrato por itens, com saldo", "Medição do fiscal com fotos e aprovação do gestor", "Retenções e autorização de pagamento"],
             erp: "/sup/medicoes",
           },
           {
@@ -283,8 +283,8 @@ export const apresentacoes: Apresentacao[] = [
           { titulo: "Orçamento", texto: "Planilha por etapas, com a SINAPI importada por mês e o BDI separado." },
           { titulo: "Cronograma", texto: "O custo distribuído nas datas vira o previsto da Curva S." },
           { titulo: "Contrato", texto: "Itens, quantidades, preços unitários, vigência e aditivos." },
-          { titulo: "Medição", texto: "O fiscal informa a quantidade ou o percentual de cada item." },
-          { titulo: "Aprovação", texto: "Quem lançou não aprova a própria medição." },
+          { titulo: "Medição", texto: "O fiscal informa a quantidade ou o percentual de cada item e anexa as fotos." },
+          { titulo: "Aprovação", texto: "O gestor confere as fotos antes de aprovar. O fiscal não aprova o que lançou." },
           { titulo: "Pagamento", texto: "A autorização mostra o bruto, as retenções e o líquido." },
         ],
       },
@@ -326,7 +326,7 @@ export const apresentacoes: Apresentacao[] = [
         tipo: "tabela",
         rotulo: "7ª medição, dados fictícios",
         titulo: "O boletim da **escola de Nova Aurora**.",
-        texto: "Contrato 001/2026, período de 01/12 a 21/12/2026.",
+        texto: "Contrato 001/2026, período de 01/12 a 21/12/2026. As fotos anexadas à medição saem no boletim impresso.",
         colunas: ["Serviço", "Contratado", "Medido antes", "Nesta medição", "Saldo depois", "Preço unitário", "Valor"],
         linhas: [
           ["Alvenaria de vedação", "2.400 m²", "1.420,08 m²", "420 m²", "559,92 m²", "R$ 76,31", "R$ 32.050,20"],
@@ -375,6 +375,7 @@ export const apresentacoes: Apresentacao[] = [
           {
             titulo: "Funciona hoje",
             itens: [
+              "Obra marcada como administração direta, com filtro na lista",
               "Solicitação, cotação e pedido de compra",
               "Contrato de fornecimento por itens, com saldo",
               "A nota confirmada vira medição do fornecedor",
@@ -387,7 +388,7 @@ export const apresentacoes: Apresentacao[] = [
             titulo: "Ainda será feito",
             pendente: true,
             itens: [
-              "Obra identificada como administração direta, com relatório próprio",
+              "Relatório próprio das obras por administração direta",
               "Custo automático da equipe e das máquinas, pelo diário",
               "Custo realizado por etapa",
               "Relatório do material consumido contra o orçado",
@@ -409,8 +410,8 @@ export const apresentacoes: Apresentacao[] = [
         rotulo: "Acessos",
         titulo: "Cada pessoa vê o que a **sua função** precisa.",
         passos: [
-          { titulo: "O fiscal mede", texto: "Lança a medição e preenche o diário da obra." },
-          { titulo: "O gestor aprova", texto: "Confere a medição e libera a autorização de pagamento." },
+          { titulo: "O fiscal mede", texto: "Lança a medição com as fotos e preenche o diário da obra." },
+          { titulo: "O gestor aprova", texto: "Confere a medição e as fotos e libera a autorização de pagamento." },
           { titulo: "O secretário consulta", texto: "Vê todas as obras, sem alterar nada." },
         ],
       },
