@@ -4,7 +4,9 @@ import Link from "next/link";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Maximize, Minimize, Play, Plus, X } from "lucide-react";
 import Logo from "@/components/Logo";
+import VideoDoSite from "@/components/VideoDoSite";
 import VideoYoutube from "@/components/VideoYoutube";
+import { enderecoArquivo } from "@/lib/arquivosApresentacoes";
 import { produtos } from "@/lib/produtos";
 import { paginasApps } from "@/lib/pacotes";
 import type { Apresentacao, Slide } from "@/lib/apresentacoes";
@@ -259,6 +261,148 @@ function ConteudoSlide({ slide, cor = AZUL }: { slide: Slide; cor?: string }) {
       );
     }
 
+    case "tela": {
+      const cabecalho = (
+        <>
+          <Rotulo cor={cor}>{slide.rotulo}</Rotulo>
+          <h2 className="mt-[1.5vh] font-display font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink" style={{ fontSize: T.titulo }}>
+            <Rico texto={slide.titulo} />
+          </h2>
+          <p className="mt-[1.5vh] max-w-[900px] leading-relaxed text-agrega-muted" style={{ fontSize: T.texto }}>
+            {slide.texto}
+          </p>
+        </>
+      );
+      const imagem = (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={enderecoArquivo(slide.imagem)}
+          alt={slide.alt}
+          className={`h-auto w-auto max-w-full rounded-2xl border border-agrega-line-strong bg-white shadow-xl shadow-black/10 ${
+            slide.retrato ? "max-h-[62vh] md:max-h-[76vh]" : "max-h-[56vh]"
+          }`}
+        />
+      );
+      return slide.retrato ? (
+        <div className="grid w-full max-w-[1200px] items-center gap-[4vh] md:grid-cols-[1.2fr_1fr] md:gap-12">
+          <div>{cabecalho}</div>
+          <div className="flex justify-center">{imagem}</div>
+        </div>
+      ) : (
+        <div className="w-full max-w-[1200px]">
+          {cabecalho}
+          <div className="mt-[3vh] flex justify-center">{imagem}</div>
+        </div>
+      );
+    }
+
+    case "numeros":
+      return (
+        <div className="w-full max-w-[1200px]">
+          <Rotulo cor={cor}>{slide.rotulo}</Rotulo>
+          <h2 className="mt-[2vh] font-display font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink" style={{ fontSize: T.titulo }}>
+            <Rico texto={slide.titulo} />
+          </h2>
+          {slide.texto && (
+            <p className="mt-[2vh] max-w-[900px] leading-relaxed text-agrega-muted" style={{ fontSize: T.texto }}>
+              {slide.texto}
+            </p>
+          )}
+          <dl className="mt-[4vh] grid gap-3 sm:grid-cols-2 lg:gap-4">
+            {slide.numeros.map((n) => (
+              <div key={n.rotulo} className="rounded-2xl border border-agrega-line-strong bg-white p-4 lg:p-6">
+                <dt className="text-agrega-muted" style={{ fontSize: "clamp(14px, 0.5vw + 0.8vh, 20px)" }}>
+                  {n.rotulo}
+                </dt>
+                <dd className={`mt-1 font-display font-bold tabular-nums ${n.alerta ? "text-[#B42318]" : "text-agrega-ink"}`} style={{ fontSize: "clamp(22px, 1.6vw + 1.6vh, 46px)" }}>
+                  {n.valor}
+                </dd>
+                {n.nota && (
+                  <dd className="mt-1 leading-snug text-agrega-muted" style={{ fontSize: "clamp(13px, 0.45vw + 0.75vh, 18px)" }}>
+                    {n.nota}
+                  </dd>
+                )}
+              </div>
+            ))}
+          </dl>
+        </div>
+      );
+
+    case "tabela": {
+      const fonte = "clamp(13px, 0.55vw + 0.7vh, 20px)";
+      const destaque = slide.colunas.length - 1;
+      return (
+        <div className="w-full max-w-[1200px]">
+          <Rotulo cor={cor}>{slide.rotulo}</Rotulo>
+          <h2 className="mt-[2vh] font-display font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink" style={{ fontSize: T.titulo }}>
+            <Rico texto={slide.titulo} />
+          </h2>
+          {slide.texto && (
+            <p className="mt-[2vh] leading-relaxed text-agrega-muted" style={{ fontSize: T.texto }}>
+              {slide.texto}
+            </p>
+          )}
+          {/* Computador: tabela */}
+          <div className="mt-[4vh] hidden rounded-2xl border border-agrega-line-strong bg-white p-4 md:block lg:p-6">
+            <table className="w-full border-collapse text-agrega-ink" style={{ fontSize: fonte }}>
+              <thead>
+                <tr>
+                  {slide.colunas.map((c, i) => (
+                    <th key={c} scope="col" className={`border-b border-agrega-line-strong px-2 pb-3 align-bottom font-medium text-agrega-muted ${i === 0 ? "text-left" : "text-right"}`}>
+                      {c}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {slide.linhas.map((l) => (
+                  <tr key={l[0]}>
+                    {l.map((v, i) => (
+                      <td key={i} className={`border-b border-agrega-line px-2 py-[1.8vh] ${i === 0 ? "text-left font-semibold" : "whitespace-nowrap text-right tabular-nums"} ${i === destaque ? "font-bold" : ""}`}>
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colSpan={destaque} className="px-2 pt-[2vh] text-left font-bold">
+                    {slide.total.rotulo}
+                  </td>
+                  <td className="whitespace-nowrap px-2 pt-[2vh] text-right font-extrabold tabular-nums" style={{ color: cor }}>
+                    {slide.total.valor}
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          {/* Celular: um cartão por linha */}
+          <div className="mt-[3vh] space-y-3 md:hidden">
+            {slide.linhas.map((l) => (
+              <div key={l[0]} className="rounded-2xl border border-agrega-line-strong bg-white p-4">
+                <p className="font-display font-bold text-agrega-ink">{l[0]}</p>
+                <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2">
+                  {l.slice(1).map((v, i) => (
+                    <div key={slide.colunas[i + 1]}>
+                      <dt className="text-[13px] text-agrega-muted">{slide.colunas[i + 1]}</dt>
+                      <dd className="text-[15px] font-semibold tabular-nums text-agrega-ink">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 px-1 font-bold text-agrega-ink">
+              <span>{slide.total.rotulo}</span>
+              <span className="text-lg tabular-nums" style={{ color: cor }}>
+                {slide.total.valor}
+              </span>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     case "segmentos":
       return (
         <div className="w-full max-w-[1100px] text-center">
@@ -364,6 +508,8 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
   }, [proximo, anterior, ir, total, alternarTelaCheia, videoAberto]);
 
   const slide = apresentacao.slides[atual];
+  const doSite = apresentacao.videoDoSite;
+  const temVideo = Boolean(doSite || video);
   const fundoEscuro = escuro(slide);
 
   return (
@@ -443,7 +589,7 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
           </button>
         </div>
         <div className="flex items-center gap-1">
-          {video && (
+          {temVideo && (
             <button
               type="button"
               onClick={() => setVideoAberto(true)}
@@ -458,16 +604,16 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
               {telaCheia ? <Minimize size={18} /> : <Maximize size={18} />} <span className="hidden sm:inline">{telaCheia ? "Sair da tela cheia" : "Tela cheia"}</span>
             </button>
           ) : (
-            !video && <span className="w-10" />
+            !temVideo && <span className="w-10" />
           )}
         </div>
       </div>
 
       {/* Vídeo de apresentação por cima dos slides */}
-      {video && videoAberto && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-[#0E1B2E]/95 px-4 py-6" role="dialog" aria-label={video.titulo}>
+      {temVideo && videoAberto && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-[#0E1B2E]/95 px-4 py-6" role="dialog" aria-label={doSite?.titulo ?? video?.titulo}>
           <div className="w-full" style={{ maxWidth: "min(1100px, calc((100dvh - 140px) * 16 / 9))" }}>
-            <VideoYoutube video={video} grande />
+            {doSite ? <VideoDoSite video={doSite} tocar /> : video && <VideoYoutube video={video} grande />}
           </div>
           <button
             type="button"
