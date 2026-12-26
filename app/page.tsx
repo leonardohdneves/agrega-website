@@ -5,7 +5,7 @@ import SeloGiratorio from "@/components/SeloGiratorio";
 import VideoYoutube from "@/components/VideoYoutube";
 import { videoDestaque, videosPublicados } from "@/lib/videos";
 import { produtos } from "@/lib/produtos";
-import { paginaDoProduto } from "@/lib/pacotes";
+import { linkDoProduto } from "@/lib/pacotes";
 import { dataPorExtenso, posts } from "@/lib/posts";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -45,7 +45,7 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-[600px] text-lg leading-relaxed text-agrega-muted">
             Cinco produtos com a mesma base de dados, feitos para quem constrói, incorpora, vende imóveis, entrega concreto
-            e coordena projetos.
+            e coordena projetos. E o Agrega Vista, que mostra o projeto em tamanho real na obra.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Link href="/contato" className="btn-primario h-[54px] px-9">
@@ -92,15 +92,15 @@ export default function Home() {
           <div className="max-w-[720px]">
             <p className="rotulo">Produtos</p>
             <h2 className="titulo-secao mt-4">
-              Uma plataforma, <b>cinco frentes</b> da construção.
+              Uma plataforma, <b>seis frentes</b> da construção.
             </h2>
           </div>
-          <div className="mt-14 grid border-l border-t border-agrega-line-strong sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-14 grid border-l border-t border-agrega-line-strong sm:grid-cols-2 lg:grid-cols-3">
             {produtos.map((p) => {
               return (
                 <Link
                   key={p.id}
-                  href={`/produtos/${paginaDoProduto(p.id)?.slug ?? ""}`}
+                  href={linkDoProduto(p.id)}
                   className="group relative flex flex-col border-b border-r border-agrega-line-strong px-7 pb-9 pt-10 transition hover:bg-agrega-surface"
                 >
                   <span
@@ -116,7 +116,7 @@ export default function Home() {
                     )}
                   </div>
                   <h3 className="mt-7 font-display text-[22px] font-bold text-agrega-ink">{p.nome.replace("Agrega ", "")}</h3>
-                  <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.14em]" style={{ color: p.cor }}>
+                  <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.14em]" style={{ color: p.corTexto ?? p.cor }}>
                     Agrega {p.nome.replace("Agrega ", "")}
                   </p>
                   <ul className="mt-6 space-y-2 text-[15px] text-agrega-muted">

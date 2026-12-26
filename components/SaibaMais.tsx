@@ -107,7 +107,7 @@ export default function SaibaMais({ className, rotulo = "Saiba mais" }: { classN
           >
             <div className="flex items-start justify-between gap-4">
               <h2 id="saiba-mais-titulo" className="font-display text-2xl font-extrabold">
-                {estado === "enviado" ? "Recebemos seu contato." : "Quer saber mais sobre o Agrega?"}
+                {estado === "enviado" ? "Recebemos seu contato." : caminho === "/produtos/vista" ? "Quer saber mais sobre o Agrega Vista?" : "Quer saber mais sobre o Agrega?"}
               </h2>
               <button type="button" onClick={() => setAberto(false)} aria-label="Fechar" className="-mr-2 -mt-1 p-2 text-agrega-muted hover:text-agrega-ink">
                 <X size={22} />

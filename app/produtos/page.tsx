@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import CabecalhoPagina from "@/components/CabecalhoPagina";
 import { produtos } from "@/lib/produtos";
-import { paginaDoProduto } from "@/lib/pacotes";
+import { linkDoProduto } from "@/lib/pacotes";
 
 export const metadata = {
-  title: "Produtos: ERP, Hub, Incorporadoras, CRM e Concreteiras",
-  description: "Conheça os produtos Agrega: Agrega ERP para construtoras, Agrega Incorporadoras, Agrega CRM para vendas de unidades, Agrega ERP - Concreteiras e Agrega Hub para coordenação de projetos.",
+  title: "Produtos: ERP, Hub, Incorporadoras, CRM, Concreteiras e Vista",
+  description: "Conheça os produtos Agrega: Agrega ERP para construtoras, Agrega Incorporadoras, Agrega CRM para vendas de unidades, Agrega ERP - Concreteiras, Agrega Hub para coordenação de projetos e Agrega Vista, realidade aumentada na obra.",
   alternates: { canonical: "/produtos" },
 };
 
@@ -16,7 +16,7 @@ export default function ProdutosPage() {
       <CabecalhoPagina
         rotulo="Produtos"
         titulo="Um produto para cada frente da construção."
-        texto="Soluções especializadas para construtoras, incorporadoras, vendas de imóveis, concreteiras e coordenação de projetos, com a mesma base de dados."
+        texto="Soluções especializadas para construtoras, incorporadoras, vendas de imóveis, concreteiras e coordenação de projetos, com a mesma base de dados. E o Agrega Vista, para ver o projeto em tamanho real na obra."
       />
 
       <div className="mx-auto max-w-6xl space-y-6 px-6 pb-24">
@@ -36,7 +36,7 @@ export default function ProdutosPage() {
               </div>
               <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight">{p.nome}</h2>
               <p className="mt-4 text-lg leading-relaxed text-agrega-muted">{p.descricao}</p>
-              <Link href={`/produtos/${paginaDoProduto(p.id)?.slug ?? ""}`} className="btn-primario mt-8">
+              <Link href={linkDoProduto(p.id)} className="btn-primario mt-8">
                 Saiba mais <ArrowRight size={18} />
               </Link>
             </div>

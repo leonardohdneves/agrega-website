@@ -8,6 +8,8 @@ export type Produto = {
   novo?: boolean;
   /** Cor do produto para usar no site. */
   cor: string;
+  /** Versão mais escura da cor, para texto sobre fundo claro. Só quando a cor não tem contraste (amarelo do Vista). */
+  corTexto?: string;
 };
 
 export const produtos: Produto[] = [
@@ -91,6 +93,24 @@ export const produtos: Produto[] = [
       "Ciclos de compatibilização e pendências",
       "Reuniões, atas e relatório semanal",
       "Acesso por papel: coordenação, projetistas e cliente",
+    ],
+  },
+  {
+    id: "vista",
+    cor: "#F5B800",
+    corTexto: "#8A6100",
+    nome: "Agrega Vista",
+    icone: "/logos/agrega-vista-icone.svg",
+    novo: true,
+    resumo: "O projeto em tamanho real na obra, na tela do celular, disciplina por disciplina.",
+    descricao:
+      "Realidade aumentada para a obra. Aponte o celular para a placa QR e veja no lugar, em escala real, o que cada disciplina do projeto prevê ali.",
+    recursos: [
+      "Escala real sobre a imagem da câmera",
+      "Camadas de arquitetura, estrutura, hidráulica, sanitária, elétrica, dados e incêndio",
+      "Paredes, laje e telhado com transparência regulável",
+      "Posição pela placa QR presa num ponto conhecido da obra",
+      "Abre no navegador do celular, sem instalar aplicativo",
     ],
   },
 ];

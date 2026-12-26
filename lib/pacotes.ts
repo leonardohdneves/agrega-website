@@ -128,6 +128,9 @@ export const paginasApps: PaginaApp[] = [
 
 export const paginaDoProduto = (produtoId: string) => paginasApps.find((a) => a.produto === produtoId);
 
+/** Endereço da página de cada produto. O Vista ainda não tem pacotes: usa página própria (app/produtos/vista), com o id no endereço. */
+export const linkDoProduto = (produtoId: string) => `/produtos/${paginaDoProduto(produtoId)?.slug ?? produtoId}`;
+
 /** Pedido de proposta no Agrega Conta, com o app e o pacote já marcados. */
 export const CONTA_URL = "https://conta.agregaerp.com.br";
 export function linkProposta(app: string, pacote?: string) {
