@@ -7,9 +7,23 @@
  * Atenção: este repositório é público no GitHub, então o texto dos slides fica visível lá.
  * Use aqui só conteúdo que já pode ser mostrado a clientes.
  */
+import { detalhesObrasPublicas, telasObrasPublicas } from "@/lib/telasObrasPublicas";
 import { videosPublicados, type Video } from "@/lib/videos";
 
+/** Tela inteira com áreas de clique (ver lib/telasObrasPublicas.ts). `volta`: é um detalhe, e as setas partem da tela com esse id. */
+export type TelaPiloto = {
+  tipo: "telaPiloto";
+  id: string;
+  titulo: string;
+  aviso: string;
+  imagem: string;
+  alt: string;
+  volta?: string;
+  cliques?: { x: number; y: number; l: number; a: number; vai: string; rotulo: string }[];
+};
+
 export type Slide =
+  | TelaPiloto
   /** `produto`: mostra o ícone e o nome do app no lugar da marca do Agrega. */
   | { tipo: "capa"; rotulo: string; titulo: string; texto: string; produto?: string }
   | { tipo: "texto"; rotulo: string; titulo: string; texto?: string; itens?: { texto: string; cor?: string }[] }
@@ -49,6 +63,8 @@ export type Apresentacao = {
   /** Vídeo que abre só com a senha, sem passar pelo YouTube. Quando existe, vale no lugar de `videos`. */
   videoDoSite?: VideoDoSite;
   slides: Slide[];
+  /** Telas que só abrem por clique, fora da sequência e da contagem. */
+  detalhes?: TelaPiloto[];
 };
 
 export const apresentacoes: Apresentacao[] = [
@@ -217,7 +233,7 @@ export const apresentacoes: Apresentacao[] = [
     ],
   },
   // Obras públicas (26/12/2026, pedido do Leo). Dados fictícios, os mesmos do vídeo de demonstração.
-  // Mostra só o que o ERP já faz. Sem preços e sem nomes de órgãos ou de pessoas do governo.
+  // As telas marcadas como prévia ainda não existem no ERP. Sem preços e sem nomes de órgãos ou de pessoas do governo.
   {
     slug: "agrega-obras-publicas",
     titulo: "Agrega ERP para obras públicas",
@@ -288,104 +304,7 @@ export const apresentacoes: Apresentacao[] = [
           { titulo: "Pagamento", texto: "A autorização mostra o bruto, as retenções e o líquido." },
         ],
       },
-      {
-        tipo: "mapa",
-        rotulo: "As obras no mapa",
-        titulo: "Do Estado inteiro até **uma obra**.",
-        texto: "Toque em uma cidade para ver as obras da região. Em Palmas, abra a escola, que é obra contratada, ou o centro de convivência, que é administração direta.",
-      },
-      {
-        tipo: "tela",
-        rotulo: "Visão do secretário",
-        titulo: "A obra atrasada **aparece no painel**.",
-        texto: "Acesso somente leitura. Na unidade de saúde do exemplo, o IDP de 0,78 mostra que foi executado 78% do previsto até a data.",
-        imagem: "obras-publicas-painel.jpg",
-        alt: "Painel de uma obra fictícia no Agrega ERP, com orçado, executado, saldo, IDP de 0,78, Curva S e etapas",
-      },
-      {
-        tipo: "tela",
-        rotulo: "Contrato por itens",
-        titulo: "O saldo de **cada serviço**, sempre à vista.",
-        texto: "Escola de Nova Aurora, contrato 001/2026, dados fictícios: o que foi contratado, o que já foi medido e o que falta.",
-        imagem: "obras-publicas-contrato.jpg",
-        alt: "Itens e saldo do contrato fictício da escola de Nova Aurora no Agrega ERP",
-      },
-      {
-        tipo: "numeros",
-        rotulo: "Na hora de medir",
-        titulo: "O Agrega não deixa medir **além do saldo**.",
-        texto: "Alvenaria de vedação da escola do exemplo. Para medir mais do que o contrato permite, é preciso registrar um aditivo.",
-        numeros: [
-          { rotulo: "Contratado", valor: "2.400 m²" },
-          { rotulo: "Já medido", valor: "1.420,08 m²" },
-          { rotulo: "Saldo", valor: "979,92 m²" },
-          { rotulo: "Tentativa", valor: "1.100 m²", nota: "Acima do saldo: a medição é bloqueada.", alerta: true },
-        ],
-      },
-      {
-        tipo: "tabela",
-        rotulo: "7ª medição, dados fictícios",
-        titulo: "O boletim da **escola de Nova Aurora**.",
-        texto: "Contrato 001/2026, período de 01/12 a 21/12/2026. As fotos anexadas à medição saem no boletim impresso.",
-        colunas: ["Serviço", "Contratado", "Medido antes", "Nesta medição", "Saldo depois", "Preço unitário", "Valor"],
-        linhas: [
-          ["Alvenaria de vedação", "2.400 m²", "1.420,08 m²", "420 m²", "559,92 m²", "R$ 76,31", "R$ 32.050,20"],
-          ["Cobertura com telha termoacústica", "1.650 m²", "0 m²", "520 m²", "1.130 m²", "R$ 149,69", "R$ 77.838,80"],
-        ],
-        total: { rotulo: "Total desta medição", valor: "R$ 109.889,00" },
-      },
-      {
-        tipo: "numeros",
-        rotulo: "7ª medição, dados fictícios",
-        titulo: "Quanto já foi, quanto falta e **quanto pagar**.",
-        texto: "Retenções do exemplo: caução de 5% (R$ 5.494,45), ISS de 2% (R$ 2.197,78) e INSS de 3,5% (R$ 3.846,12).",
-        numeros: [
-          { rotulo: "Valor do contrato", valor: "R$ 1.315.423,90" },
-          { rotulo: "Medido acumulado", valor: "R$ 872.286,70", nota: "66,31% do contrato" },
-          { rotulo: "Saldo do contrato", valor: "R$ 443.137,20" },
-          { rotulo: "Líquido desta medição", valor: "R$ 98.350,65", nota: "De R$ 109.889,00 brutos" },
-        ],
-      },
-      {
-        tipo: "tela",
-        rotulo: "Aprovação e pagamento",
-        titulo: "Bruto, retenções e líquido **no mesmo documento**.",
-        texto: "A autorização de pagamento nasce da medição e espera a aprovação do gestor. No exemplo, a 6ª medição da escola.",
-        imagem: "obras-publicas-pagamento.jpg",
-        alt: "Ordem de pagamento fictícia número 0006 no Agrega ERP, com valor bruto, caução, ISS, INSS e líquido a pagar",
-      },
-      {
-        tipo: "tabela",
-        rotulo: "Administração direta, dados fictícios",
-        titulo: "A medição **por fornecedor**.",
-        texto: "Reforma do Centro de Convivência, contrato de fornecimento 002/2026, 3ª entrega. O saldo de cada material baixa a cada entrega.",
-        colunas: ["Material", "Contratado", "Entregue antes", "Nesta entrega", "Saldo depois", "Preço unitário", "Valor"],
-        linhas: [
-          ["Cimento CP II", "600 sacos", "320", "120", "160", "R$ 42,90", "R$ 5.148,00"],
-          ["Areia média lavada", "140 m³", "75", "30", "35", "R$ 128,00", "R$ 3.840,00"],
-          ["Tijolo cerâmico", "28 milheiros", "10", "8", "10", "R$ 890,00", "R$ 7.120,00"],
-        ],
-        total: { rotulo: "Total desta entrega", valor: "R$ 16.108,00" },
-      },
-      {
-        tipo: "tela",
-        rotulo: "No canteiro, pelo celular",
-        titulo: "O diário de obra com **fotos e ocorrências**.",
-        texto: "Clima, equipe, equipamentos, atividades, ocorrências e fotos com legenda, com o nome do responsável pelo dia.",
-        imagem: "obras-publicas-diario.jpg",
-        alt: "Diário de obra fictício no celular, com ocorrências e registro fotográfico",
-        retrato: true,
-      },
-      {
-        tipo: "passos",
-        rotulo: "Acessos",
-        titulo: "Cada pessoa vê o que a **sua função** precisa.",
-        passos: [
-          { titulo: "O fiscal mede", texto: "Lança a medição com as fotos e preenche o diário da obra." },
-          { titulo: "O gestor aprova", texto: "Confere a medição e as fotos e libera a autorização de pagamento." },
-          { titulo: "O secretário consulta", texto: "Vê todas as obras, sem alterar nada." },
-        ],
-      },
+      ...telasObrasPublicas,
       {
         tipo: "passos",
         rotulo: "Como começar",
@@ -405,6 +324,7 @@ export const apresentacoes: Apresentacao[] = [
         contato: ["agregaerp.com.br", "contato@agregaerp.com.br"],
       },
     ],
+    detalhes: detalhesObrasPublicas,
   },
   {
     slug: "agrega-incorporadoras",
