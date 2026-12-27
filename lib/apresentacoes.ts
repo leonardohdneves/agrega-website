@@ -368,35 +368,6 @@ export const apresentacoes: Apresentacao[] = [
         total: { rotulo: "Total desta entrega", valor: "R$ 16.108,00" },
       },
       {
-        tipo: "colunas",
-        rotulo: "Administração direta",
-        titulo: "O que **funciona hoje** e o que ainda será feito.",
-        colunas: [
-          {
-            titulo: "Funciona hoje",
-            itens: [
-              "Obra marcada como administração direta, com filtro na lista",
-              "Solicitação, cotação e pedido de compra",
-              "Contrato de fornecimento por itens, com saldo",
-              "A nota confirmada vira medição do fornecedor",
-              "Estoque da obra e saída de material por etapa",
-              "Equipe e horas no diário de obra",
-              "Custo realizado contra o orçado, no total da obra",
-            ],
-          },
-          {
-            titulo: "Ainda será feito",
-            pendente: true,
-            itens: [
-              "Relatório próprio das obras por administração direta",
-              "Custo automático da equipe e das máquinas, pelo diário",
-              "Custo realizado por etapa",
-              "Relatório do material consumido contra o orçado",
-            ],
-          },
-        ],
-      },
-      {
         tipo: "tela",
         rotulo: "No canteiro, pelo celular",
         titulo: "O diário de obra com **fotos e ocorrências**.",
