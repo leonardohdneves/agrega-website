@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Clock, ExternalLink, Maximize, Minimize, Play, Plus, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import MapaObras from "@/components/MapaObras";
@@ -11,7 +11,7 @@ import { enderecoArquivo } from "@/lib/arquivosApresentacoes";
 import { produtos } from "@/lib/produtos";
 import { paginasApps } from "@/lib/pacotes";
 import { ERP } from "@/lib/obrasExemplo";
-import type { Apresentacao, Slide } from "@/lib/apresentacoes";
+import type { Apresentacao, Slide, TelaPiloto as Tela } from "@/lib/apresentacoes";
 import type { Video } from "@/lib/videos";
 
 /** Transforma **trecho** em negrito. */
@@ -46,7 +46,42 @@ const AZUL = "#1F5FAD";
 /** Colunas da grade de passos no computador, conforme a quantidade. */
 const colunasPassos: Record<number, string> = { 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5", 6: "lg:grid-cols-3" };
 
-function ConteudoSlide({ slide, cor = AZUL }: { slide: Slide; cor?: string }) {
+/** Tela do Agrega num quadro de 1920 x 1080 (título em cima, imagem embaixo), com áreas de clique em pixels desse quadro. */
+function TelaPiloto({ slide, abrir }: { slide: Tela; abrir: (id: string) => void }) {
+  const pc = (v: number, total: number) => `${(v / total) * 100}%`;
+  return (
+    <div style={{ containerType: "inline-size", width: "min(100vw, calc((100dvh - 63px) * 16 / 9))" }}>
+      <div style={{ position: "relative", aspectRatio: "16 / 9", background: "#1c1f26", overflow: "hidden" }}>
+        <h2 className="font-display font-bold text-white" style={{ position: "absolute", left: "2.9%", top: 0, lineHeight: "5cqw", fontSize: "2.05cqw", whiteSpace: "nowrap" }}>
+          {slide.titulo}
+        </h2>
+        <p style={{ position: "absolute", right: "2.9%", top: 0, lineHeight: "5cqw", fontSize: "1.25cqw", whiteSpace: "nowrap", color: "#b8bcc2" }}>{slide.aviso}</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={enderecoArquivo(slide.imagem)}
+          alt={slide.alt}
+          draggable={false}
+          style={{ position: "absolute", left: 0, top: pc(96, 1080), width: "100%", height: pc(984, 1080), maxWidth: "none" }}
+        />
+        {slide.cliques?.map((c) => (
+          <button
+            key={c.rotulo}
+            type="button"
+            data-interativo
+            aria-label={c.rotulo}
+            onClick={(e) => {
+              e.stopPropagation();
+              abrir(c.vai);
+            }}
+            style={{ position: "absolute", left: pc(c.x, 1920), top: pc(c.y, 1080), width: pc(c.l, 1920), height: pc(c.a, 1080), background: "transparent", border: 0, padding: 0, cursor: "pointer" }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ConteudoSlide({ slide, cor = AZUL, abrir }: { slide: Slide; cor?: string; abrir: (id: string) => void }) {
   switch (slide.tipo) {
     case "capa": {
       const p = slide.produto ? produtos.find((x) => x.id === slide.produto) : undefined;
@@ -460,6 +495,9 @@ function ConteudoSlide({ slide, cor = AZUL }: { slide: Slide; cor?: string }) {
         </div>
       );
 
+    case "telaPiloto":
+      return <TelaPiloto slide={slide} abrir={abrir} />;
+
     case "mapa":
       return (
         <MapaObras
@@ -520,10 +558,21 @@ function ConteudoSlide({ slide, cor = AZUL }: { slide: Slide; cor?: string }) {
   }
 }
 
-const escuro = (s: Slide) => s.tipo === "segmentos" || s.tipo === "fechamento";
+const escuro = (s: Slide) => s.tipo === "segmentos" || s.tipo === "fechamento" || s.tipo === "telaPiloto";
 
 export default function ApresentacaoSlides({ apresentacao, video }: { apresentacao: Apresentacao; video?: Video }) {
   const total = apresentacao.slides.length;
+  // Depois dos slides vêm os detalhes: só abrem por clique e ficam fora da sequência das setas.
+  const telas = useMemo<Slide[]>(() => [...apresentacao.slides, ...(apresentacao.detalhes ?? [])], [apresentacao]);
+  const posicaoDoId = useCallback((id: string) => telas.findIndex((t) => t.tipo === "telaPiloto" && t.id === id), [telas]);
+  /** Posição na contagem: a de um detalhe é a da tela de onde ele abre. */
+  const posicaoDe = useCallback(
+    (n: number) => {
+      const t = telas[n];
+      return t.tipo === "telaPiloto" && t.volta ? posicaoDoId(t.volta) : n;
+    },
+    [telas, posicaoDoId]
+  );
   const cor = produtos.find((p) => p.id === apresentacao.produto)?.cor ?? AZUL;
   const [atual, setAtual] = useState(0);
   const [videoAberto, setVideoAberto] = useState(false);
@@ -533,8 +582,15 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
   const arrastou = useRef(false);
 
   const ir = useCallback((n: number) => setAtual(Math.min(total - 1, Math.max(0, n))), [total]);
-  const proximo = useCallback(() => setAtual((a) => Math.min(total - 1, a + 1)), [total]);
-  const anterior = useCallback(() => setAtual((a) => Math.max(0, a - 1)), []);
+  const abrir = useCallback(
+    (id: string) => {
+      const n = posicaoDoId(id);
+      if (n >= 0) setAtual(n);
+    },
+    [posicaoDoId]
+  );
+  const proximo = useCallback(() => setAtual((a) => Math.min(total - 1, posicaoDe(a) + 1)), [total, posicaoDe]);
+  const anterior = useCallback(() => setAtual((a) => (posicaoDe(a) !== a ? posicaoDe(a) : Math.max(0, a - 1))), [posicaoDe]);
 
   // Começa no slide do endereço (#3) e trava a rolagem da página por trás.
   useEffect(() => {
@@ -552,8 +608,8 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
   }, [total]);
 
   useEffect(() => {
-    window.history.replaceState(null, "", `#${atual + 1}`);
-  }, [atual]);
+    window.history.replaceState(null, "", `#${posicaoDe(atual) + 1}`);
+  }, [atual, posicaoDe]);
 
   const alternarTelaCheia = useCallback(() => {
     if (document.fullscreenElement) document.exitFullscreen?.();
@@ -582,16 +638,25 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
     return () => window.removeEventListener("keydown", tecla);
   }, [proximo, anterior, ir, total, alternarTelaCheia, videoAberto]);
 
-  const slide = apresentacao.slides[atual];
+  // As imagens das telas são carregadas antes, para o clique abrir na hora.
+  useEffect(() => {
+    telas.forEach((t) => {
+      if (t.tipo === "telaPiloto") new Image().src = enderecoArquivo(t.imagem);
+    });
+  }, [telas]);
+
+  const slide = telas[atual];
+  const posicao = posicaoDe(atual);
+  const telaInteira = slide.tipo === "telaPiloto";
   const doSite = apresentacao.videoDoSite;
   const temVideo = Boolean(doSite || video);
   const fundoEscuro = escuro(slide);
-  /** No mapa, tocar ou deslizar na tela não muda de slide: só os botões de baixo e o teclado. */
-  const interativo = slide.tipo === "mapa";
+  /** No mapa e nas telas com áreas de clique, tocar ou deslizar na tela não muda de slide: só os botões de baixo e o teclado. */
+  const interativo = slide.tipo === "mapa" || (slide.tipo === "telaPiloto" && Boolean(slide.cliques));
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex select-none flex-col ${fundoEscuro ? "bg-[#0E1B2E]" : "bg-agrega-surface"}`}
+      className={`fixed inset-0 z-[100] flex select-none flex-col ${telaInteira ? "bg-[#1c1f26]" : fundoEscuro ? "bg-[#0E1B2E]" : "bg-agrega-surface"}`}
       style={{ height: "100dvh" }}
       onTouchStart={(e) => {
         if (videoAberto || interativo) return;
@@ -616,7 +681,7 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
 
       {/* Barra de progresso */}
       <div className="h-[3px] w-full shrink-0 bg-black/5">
-        <div className="h-full transition-all duration-300" style={{ width: `${((atual + 1) / total) * 100}%`, background: cor }} />
+        <div className="h-full transition-all duration-300" style={{ width: `${((posicao + 1) / total) * 100}%`, background: cor }} />
       </div>
 
       {/* Slide: toque na direita avança, na esquerda volta */}
@@ -635,10 +700,10 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
       >
         <div
           key={atual}
-          className="m-auto flex w-full justify-center px-[6vw] py-[6vh]"
+          className={`m-auto flex w-full justify-center ${telaInteira ? "" : "px-[6vw] py-[6vh]"}`}
           style={{ animation: "entraSlide .35s ease-out" }}
         >
-          <ConteudoSlide slide={slide} cor={cor} />
+          <ConteudoSlide slide={slide} cor={cor} abrir={abrir} />
         </div>
       </div>
 
@@ -660,9 +725,9 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
             <ChevronLeft size={22} />
           </button>
           <span className="min-w-[56px] text-center font-mono tabular-nums">
-            {atual + 1} / {total}
+            {posicao + 1} / {total}
           </span>
-          <button type="button" onClick={proximo} disabled={atual === total - 1} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/5 disabled:opacity-30" aria-label="Próximo slide">
+          <button type="button" onClick={proximo} disabled={posicao === total - 1} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/5 disabled:opacity-30" aria-label="Próximo slide">
             <ChevronRight size={22} />
           </button>
         </div>
