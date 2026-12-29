@@ -102,7 +102,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-agrega-line bg-white px-6 py-4 xl:hidden">
+        <nav className="flex max-h-[calc(100dvh-84px)] flex-col gap-1 overflow-y-auto overscroll-contain border-t border-agrega-line bg-white px-6 py-4 *:shrink-0 xl:hidden">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="rounded-lg py-2.5 font-medium text-agrega-ink">
               {l.label}
