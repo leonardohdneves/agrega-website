@@ -75,8 +75,8 @@ export default function Home() {
           <div>
             <h1>Gestão de obras, terrenos, vendas, frotas e projetos conectada num só lugar.</h1>
             <p className="cx-chamada">
-              Cinco produtos com a mesma base de dados, feitos para quem constrói, incorpora, vende imóveis, entrega
-              concreto e coordena projetos. E o Agrega Vista, que mostra o projeto em tamanho real na obra.
+              Seis produtos: cinco com a mesma base de dados, feitos para quem constrói, incorpora, vende imóveis,
+              entrega concreto e coordena projetos, e o Agrega Vista, que mostra o projeto em tamanho real na obra.
             </p>
             <div className="cx-acoes">
               <Link href="/contato" className="cx-btn cx-ouro">
