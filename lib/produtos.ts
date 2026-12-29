@@ -129,4 +129,5 @@ export const apps = [
   { href: "https://crm.agregaerp.com.br", label: "Agrega CRM", icone: "/logos/agrega-crm-icone.svg" },
   { href: "https://agrega-app-teste.up.railway.app", label: "Agrega ERP - Concreteiras", icone: "/logos/agrega-concreteiras-icone.svg" },
   { href: "https://hub.agregaerp.com.br", label: "Agrega Hub", icone: "/logos/agrega-hub-icone.svg" },
+  { href: "https://vista.agregaerp.com.br", label: "Agrega Vista", icone: "/logos/agrega-vista-icone.svg" },
 ];
