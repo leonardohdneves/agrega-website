@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { CONTA_URL, paginasApps } from "@/lib/pacotes";
@@ -33,7 +34,8 @@ function appDaPagina(caminho: string) {
   return paginasApps.find((a) => a.slug === slug)?.conta;
 }
 
-export default function SaibaMais({ className, rotulo = "Saiba mais" }: { className: string; rotulo?: string }) {
+/** Com `janela`, o cadastro abre direto no body, dentro de um bloco com essa classe (visual novo, ver components/site/site.css). */
+export default function SaibaMais({ className, rotulo = "Saiba mais", janela }: { className: string; rotulo?: string; janela?: string }) {
   const caminho = usePathname() || "/";
   const [aberto, setAberto] = useState(false);
   const [apps, setApps] = useState<string[]>([]);
@@ -96,106 +98,108 @@ export default function SaibaMais({ className, rotulo = "Saiba mais" }: { classN
     }
   }
 
+  const cadastro = (
+    <div
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-[#0E1B2E]/60 p-0 sm:items-center sm:p-6"
+      onMouseDown={(e) => e.target === e.currentTarget && setAberto(false)}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="saiba-mais-titulo"
+        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-6 text-left text-agrega-ink shadow-2xl sm:rounded-3xl md:p-8"
+      >
+        <div className="flex items-start justify-between gap-4">
+          <h2 id="saiba-mais-titulo" className="font-display text-2xl font-extrabold">
+            {estado === "enviado" ? "Recebemos seu contato." : caminho === "/produtos/vista" ? "Quer saber mais sobre o Agrega Vista?" : "Quer saber mais sobre o Agrega?"}
+          </h2>
+          <button type="button" onClick={() => setAberto(false)} aria-label="Fechar" className="-mr-2 -mt-1 p-2 text-agrega-muted hover:text-agrega-ink">
+            <X size={22} />
+          </button>
+        </div>
+
+        {estado === "enviado" ? (
+          <div role="status">
+            <p className="mt-3 text-[16px] leading-relaxed text-agrega-muted">
+              Vamos falar com você pelo WhatsApp ou pelo e-mail. Se quiser adiantar, escreva para{" "}
+              <a href="mailto:contato@agregaerp.com.br" className="font-semibold text-agrega-blue">contato@agregaerp.com.br</a>.
+            </p>
+            <button type="button" onClick={() => setAberto(false)} className="btn-primario mt-6 w-full justify-center">
+              Fechar
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={enviar} className="mt-2 grid gap-4">
+            <p className="text-[15px] leading-relaxed text-agrega-muted">Deixe seu contato e a gente fala com você.</p>
+            <label className="text-sm font-medium">
+              Seu nome
+              <input ref={primeiro} name="nome" required maxLength={120} autoComplete="name" className={campo} />
+            </label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="text-sm font-medium">
+                WhatsApp
+                <input name="whatsapp" type="tel" required placeholder="(63) 9 0000-0000" autoComplete="tel" className={campo} />
+              </label>
+              <label className="text-sm font-medium">
+                E-mail
+                <input name="email" type="email" required maxLength={120} autoComplete="email" className={campo} />
+              </label>
+            </div>
+            <label className="text-sm font-medium">
+              Empresa (opcional)
+              <input name="empresa" maxLength={120} autoComplete="organization" className={campo} />
+            </label>
+            <fieldset>
+              <legend className="text-sm font-medium">Apps que interessam (opcional)</legend>
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {APPS.map(([k, n]) => {
+                  const on = apps.includes(k);
+                  return (
+                    <button
+                      key={k}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => alternar(k)}
+                      className={`h-10 rounded-full border px-4 text-sm font-medium transition ${
+                        on ? "border-agrega-blue bg-agrega-blue-soft text-agrega-blue-dark" : "border-agrega-line-strong bg-white text-agrega-muted hover:border-agrega-blue"
+                      }`}
+                    >
+                      {n}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <label className="flex items-start gap-3 text-sm leading-relaxed text-agrega-muted">
+              <input type="checkbox" name="aceite" value="sim" className="mt-0.5 h-5 w-5 shrink-0 accent-agrega-blue" />
+              Quero receber novidades do Agrega pelo WhatsApp. Posso sair quando quiser.
+            </label>
+            {/* Campo escondido: só robô preenche. */}
+            <input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
+            {erro && (
+              <p className="text-sm font-medium text-red-700" role="alert">
+                {erro}
+              </p>
+            )}
+            <button type="submit" disabled={estado === "enviando"} className="btn-primario justify-center disabled:opacity-60">
+              {estado === "enviando" ? "Enviando..." : "Quero saber mais"}
+            </button>
+            <p className="text-xs leading-relaxed text-agrega-subtle">
+              Usamos seus dados só para falar com você sobre o Agrega. Veja a{" "}
+              <a href="/privacidade" className="underline">Política de Privacidade</a>.
+            </p>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+
   return (
     <>
       <button type="button" onClick={abrir} className={className}>
         {rotulo}
       </button>
-      {aberto && (
-        <div
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-[#0E1B2E]/60 p-0 sm:items-center sm:p-6"
-          onMouseDown={(e) => e.target === e.currentTarget && setAberto(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="saiba-mais-titulo"
-            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-6 text-left text-agrega-ink shadow-2xl sm:rounded-3xl md:p-8"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <h2 id="saiba-mais-titulo" className="font-display text-2xl font-extrabold">
-                {estado === "enviado" ? "Recebemos seu contato." : caminho === "/produtos/vista" ? "Quer saber mais sobre o Agrega Vista?" : "Quer saber mais sobre o Agrega?"}
-              </h2>
-              <button type="button" onClick={() => setAberto(false)} aria-label="Fechar" className="-mr-2 -mt-1 p-2 text-agrega-muted hover:text-agrega-ink">
-                <X size={22} />
-              </button>
-            </div>
-
-            {estado === "enviado" ? (
-              <div role="status">
-                <p className="mt-3 text-[16px] leading-relaxed text-agrega-muted">
-                  Vamos falar com você pelo WhatsApp ou pelo e-mail. Se quiser adiantar, escreva para{" "}
-                  <a href="mailto:contato@agregaerp.com.br" className="font-semibold text-agrega-blue">contato@agregaerp.com.br</a>.
-                </p>
-                <button type="button" onClick={() => setAberto(false)} className="btn-primario mt-6 w-full justify-center">
-                  Fechar
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={enviar} className="mt-2 grid gap-4">
-                <p className="text-[15px] leading-relaxed text-agrega-muted">Deixe seu contato e a gente fala com você.</p>
-                <label className="text-sm font-medium">
-                  Seu nome
-                  <input ref={primeiro} name="nome" required maxLength={120} autoComplete="name" className={campo} />
-                </label>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="text-sm font-medium">
-                    WhatsApp
-                    <input name="whatsapp" type="tel" required placeholder="(63) 9 0000-0000" autoComplete="tel" className={campo} />
-                  </label>
-                  <label className="text-sm font-medium">
-                    E-mail
-                    <input name="email" type="email" required maxLength={120} autoComplete="email" className={campo} />
-                  </label>
-                </div>
-                <label className="text-sm font-medium">
-                  Empresa (opcional)
-                  <input name="empresa" maxLength={120} autoComplete="organization" className={campo} />
-                </label>
-                <fieldset>
-                  <legend className="text-sm font-medium">Apps que interessam (opcional)</legend>
-                  <div className="mt-1.5 flex flex-wrap gap-2">
-                    {APPS.map(([k, n]) => {
-                      const on = apps.includes(k);
-                      return (
-                        <button
-                          key={k}
-                          type="button"
-                          aria-pressed={on}
-                          onClick={() => alternar(k)}
-                          className={`h-10 rounded-full border px-4 text-sm font-medium transition ${
-                            on ? "border-agrega-blue bg-agrega-blue-soft text-agrega-blue-dark" : "border-agrega-line-strong bg-white text-agrega-muted hover:border-agrega-blue"
-                          }`}
-                        >
-                          {n}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-                <label className="flex items-start gap-3 text-sm leading-relaxed text-agrega-muted">
-                  <input type="checkbox" name="aceite" value="sim" className="mt-0.5 h-5 w-5 shrink-0 accent-agrega-blue" />
-                  Quero receber novidades do Agrega pelo WhatsApp. Posso sair quando quiser.
-                </label>
-                {/* Campo escondido: só robô preenche. */}
-                <input name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px opacity-0" />
-                {erro && (
-                  <p className="text-sm font-medium text-red-700" role="alert">
-                    {erro}
-                  </p>
-                )}
-                <button type="submit" disabled={estado === "enviando"} className="btn-primario justify-center disabled:opacity-60">
-                  {estado === "enviando" ? "Enviando..." : "Quero saber mais"}
-                </button>
-                <p className="text-xs leading-relaxed text-agrega-subtle">
-                  Usamos seus dados só para falar com você sobre o Agrega. Veja a{" "}
-                  <a href="/privacidade" className="underline">Política de Privacidade</a>.
-                </p>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
+      {aberto && (janela ? createPortal(<div className={janela}>{cadastro}</div>, document.body) : cadastro)}
     </>
   );
 }

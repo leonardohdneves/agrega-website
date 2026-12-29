@@ -5,7 +5,7 @@
  * O código é o que vem depois de "v=" no link (youtube.com/watch?v=CODIGO) ou depois de
  * "youtu.be/" no link curto. Vídeo sem código não aparece em lugar nenhum do site.
  *
- * - O vídeo marcado com `destaque` aparece na página inicial, logo abaixo da órbita dos apps.
+ * - O vídeo marcado com `destaque` aparece na página inicial, logo abaixo da faixa do Conecta.
  * - A página /videos mostra só os vídeos com `apresentacao`, um por app. Os de operação continuam nesta lista
  *   (e no YouTube), mas não aparecem na página.
  * - O link "Vídeos" do menu só aparece quando houver pelo menos um vídeo com código.

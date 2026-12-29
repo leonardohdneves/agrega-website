@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-import CabecalhoPagina from "@/components/CabecalhoPagina";
 import JsonLd from "@/components/JsonLd";
+import Desenho from "@/components/site/Desenho";
+import Gravura from "@/components/site/Gravura";
+import MolduraSite from "@/components/site/MolduraSite";
+import Perguntas from "@/components/site/Perguntas";
 import { jsonLdErp } from "@/lib/seo";
 
 export const metadata = {
@@ -52,46 +54,49 @@ export default function ErpParaConstrutoras() {
     })),
   };
   return (
-    <>
+    <MolduraSite>
       <JsonLd dados={jsonLdErp} />
       <JsonLd dados={jsonLdFaq} />
-      <CabecalhoPagina
-        rotulo="Agrega ERP"
-        titulo="ERP para construtoras: a gestão de cada obra num só sistema."
-        texto="O Agrega ERP conecta orçamento, cronograma, compras, medições, diário de obra e financeiro. Você acompanha custo e prazo de cada obra sem depender de planilhas."
-      />
-      <div className="mx-auto max-w-6xl px-6 pb-24">
-        <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em]">O que o Agrega ERP faz</h2>
-        <ul className="mt-8 grid gap-5 md:grid-cols-2">
-          {modulos.map(([t, d]) => (
-            <li key={t} className="rounded-3xl border border-agrega-line bg-agrega-surface p-7">
-              <p className="flex items-center gap-2 font-display text-lg font-bold">
-                <Check size={18} aria-hidden="true" /> {t}
-              </p>
-              <p className="mt-2 text-agrega-muted">{d}</p>
-            </li>
-          ))}
-        </ul>
-
-        <h2 className="mt-16 font-display text-3xl font-extrabold tracking-[-0.02em]">Perguntas frequentes</h2>
-        <dl className="mt-8 space-y-6">
-          {faqs.map((f) => (
-            <div key={f.pergunta}>
-              <dt className="font-display text-lg font-bold">{f.pergunta}</dt>
-              <dd className="mt-1 text-agrega-muted">{f.resposta}</dd>
+      <section className="cx-topo ag-pagina">
+        <div className="cx-larg cx-topo-grade">
+          <div>
+            <h1>ERP para construtoras: a gestão de cada obra num só sistema.</h1>
+            <p className="cx-chamada">
+              O Agrega ERP conecta orçamento, cronograma, compras, medições, diário de obra e financeiro. Você acompanha
+              custo e prazo de cada obra sem depender de planilhas.
+            </p>
+            <div className="cx-acoes">
+              <Link href="/contato" className="cx-btn cx-ouro">
+                Agendar demonstração
+              </Link>
+              <Link href="/contratar" className="cx-btn cx-linha">
+                Como contratar
+              </Link>
             </div>
-          ))}
-        </dl>
-
-        <div className="mt-14 flex flex-col gap-4 sm:flex-row">
-          <Link href="/contato" className="btn-primario h-[54px] px-9">
-            Agendar demonstração <ArrowRight size={18} />
-          </Link>
-          <Link href="/contratar" className="btn-contorno h-[54px] px-9">
-            Como contratar
-          </Link>
+          </div>
+          <Desenho>
+            <Gravura app="construtoras" onde="topo" />
+          </Desenho>
         </div>
-      </div>
-    </>
+      </section>
+
+      <section className="cx-sec">
+        <div className="cx-larg">
+          <h2>O que o Agrega ERP faz</h2>
+          <ul className="ag-modulos">
+            {modulos.map(([t, d]) => (
+              <li key={t}>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="cx-sec cx-nevoa">
+        <Perguntas itens={faqs} />
+      </section>
+    </MolduraSite>
   );
 }
