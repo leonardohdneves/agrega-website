@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter, Montserrat } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ForaDoConecta from "@/components/ForaDoConecta";
 import CampanhaNoPedido from "@/components/CampanhaNoPedido";
 import JsonLd from "@/components/JsonLd";
 import { jsonLdOrganizacao, jsonLdSite } from "@/lib/seo";
@@ -54,9 +55,9 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-white font-sans text-agrega-ink">
         <JsonLd dados={jsonLdOrganizacao} />
         <JsonLd dados={jsonLdSite} />
-        <Header />
+        <ForaDoConecta><Header /></ForaDoConecta>
         <main className="flex-1">{children}</main>
-        <Footer />
+        <ForaDoConecta><Footer /></ForaDoConecta>
         <CampanhaNoPedido />
       </body>
     </html>
