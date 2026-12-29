@@ -115,7 +115,7 @@ export const produtos: Produto[] = [
   },
 ];
 
-/** O Agrega Conecta não é um sistema para contratar: tem página própria e fica fora da lista de produtos e da órbita. */
+/** O Agrega Conecta não é um sistema para contratar: tem página própria e fica fora da lista de produtos. Na página inicial é o anel em volta dos apps. */
 export const conecta = {
   href: "/conecta",
   icone: "/logos/agrega-conecta-icone.svg",
