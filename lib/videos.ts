@@ -6,11 +6,12 @@
  * "youtu.be/" no link curto. Vídeo sem código não aparece em lugar nenhum do site.
  *
  * - O vídeo marcado com `destaque` aparece na página inicial, logo abaixo da órbita dos apps.
- * - Todos os vídeos com código aparecem na página /videos, agrupados por app.
+ * - A página /videos mostra só os vídeos com `apresentacao`, um por app. Os de operação continuam nesta lista
+ *   (e no YouTube), mas não aparecem na página.
  * - O link "Vídeos" do menu só aparece quando houver pelo menos um vídeo com código.
  */
 
-export type GrupoVideo = "geral" | "construtoras" | "incorporadoras" | "crm" | "concreteiras" | "hub";
+export type GrupoVideo = "geral" | "construtoras" | "incorporadoras" | "crm" | "concreteiras" | "hub" | "vista";
 
 export type Video = {
   /** Identificador interno, sem espaços. */
@@ -23,6 +24,8 @@ export type Video = {
   /** Código do vídeo no YouTube. Vazio enquanto o vídeo não estiver publicado. */
   youtube: string;
   destaque?: boolean;
+  /** Vídeo de apresentação do app: é o que aparece na página /videos. */
+  apresentacao?: boolean;
 };
 
 export const grupos: { id: GrupoVideo; nome: string }[] = [
@@ -32,6 +35,7 @@ export const grupos: { id: GrupoVideo; nome: string }[] = [
   { id: "crm", nome: "Agrega CRM" },
   { id: "concreteiras", nome: "Agrega ERP - Concreteiras" },
   { id: "hub", nome: "Agrega Hub" },
+  { id: "vista", nome: "Agrega Vista" },
 ];
 
 const hub = (n: string, slug: string, titulo: string, resumo: string, youtube = ""): Video => ({
@@ -68,8 +72,22 @@ export const videos: Video[] = [
     grupo: "concreteiras",
     capa: "/videos/concreteiras-apresentacao.jpg",
     youtube: "DzGE-MM1CUI",
+    apresentacao: true,
   },
-  hub("18", "apresentacao", "Agrega Hub: coordenação de projetos do Agrega", "A apresentação do Agrega Hub.", "M5Ntmvp_anc"),
+  {
+    ...hub("18", "apresentacao", "Agrega Hub: coordenação de projetos do Agrega", "A apresentação do Agrega Hub.", "M5Ntmvp_anc"),
+    capa: "/videos/hub-apresentacao.jpg",
+    apresentacao: true,
+  },
+  {
+    id: "vista-apresentacao",
+    titulo: "Agrega Vista: o projeto no lugar, em tamanho real",
+    resumo: "O projeto em tamanho real na obra, pelo celular.",
+    grupo: "vista",
+    capa: "/videos/vista-apresentacao.jpg",
+    youtube: "GUELKvy30ig",
+    apresentacao: true,
+  },
   hub("01", "visao-geral", "Agrega Hub: visão geral do fluxo de trabalho", "O caminho do projeto, do convite à entrega.", "kkE7a6o1VMY"),
   hub("02", "siglas-e-termos", "Agrega Hub: siglas e termos", "O vocabulário usado no Hub.", "KuNAqG4ve74"),
   hub("03", "primeiro-acesso", "Agrega Hub: primeiro acesso", "Do convite à primeira tela."),
@@ -92,6 +110,9 @@ export const videos: Video[] = [
 
 /** Só os vídeos que já têm código do YouTube. */
 export const videosPublicados = videos.filter((v) => v.youtube.trim() !== "");
+
+/** Os vídeos da página /videos: só os de apresentação dos apps. */
+export const videosDeApresentacao = videosPublicados.filter((v) => v.apresentacao);
 
 /** O vídeo da página inicial, se já estiver publicado. */
 export const videoDestaque = videosPublicados.find((v) => v.destaque);
