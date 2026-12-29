@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
-import { apps, produtos } from "@/lib/produtos";
+import { apps, conecta, produtos } from "@/lib/produtos";
 import { empresa } from "@/lib/empresa";
 import { videosPublicados } from "@/lib/videos";
 
@@ -25,6 +25,11 @@ export default function Footer() {
               {p.nome.replace("Agrega ", "")}
             </Link>
           ))}
+          <Link href={conecta.href} className="flex items-center gap-2 hover:text-agrega-ink">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={conecta.icone} alt="" aria-hidden="true" className="h-5 w-5 rounded-md" />
+            Conecta
+          </Link>
         </div>
 
         <div className="flex flex-col gap-2">

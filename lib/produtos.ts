@@ -115,6 +115,14 @@ export const produtos: Produto[] = [
   },
 ];
 
+/** O Agrega Conecta não é um sistema para contratar: tem página própria e fica fora da lista de produtos e da órbita. */
+export const conecta = {
+  href: "/conecta",
+  icone: "/logos/agrega-conecta-icone.svg",
+  titulo: "Do terreno à obra, com o investidor por perto",
+  texto: "O Agrega Conecta reúne investidores, terrenistas, construtoras e a equipe técnica do Agrega. As ofertas ainda não estão abertas.",
+};
+
 export const apps = [
   { href: "https://app.agregaerp.com.br", label: "Agrega ERP", icone: "/logos/agrega-construtoras-icone.svg" },
   { href: "https://incorporadoras.agregaerp.com.br/entrar", label: "Agrega Incorporadoras", icone: "/logos/agrega-incorporadoras-icone.svg" },
