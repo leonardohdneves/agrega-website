@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import CabecalhoPagina from "@/components/CabecalhoPagina";
+import FaixaConecta from "@/components/conecta/FaixaConecta";
 import { produtos } from "@/lib/produtos";
 import { linkDoProduto } from "@/lib/pacotes";
 
@@ -52,6 +53,7 @@ export default function ProdutosPage() {
             </ul>
           </section>
         ))}
+        <FaixaConecta />
       </div>
     </>
   );

@@ -11,6 +11,7 @@ import { videosPublicados } from "@/lib/videos";
 
 const links = [
   { href: "/produtos", label: "Produtos" },
+  { href: "/conecta", label: "Conecta" },
   { href: "/contratar", label: "Contratar" },
   { href: "/sobre", label: "Sobre" },
   { href: "/blog", label: "Blog" },
@@ -45,7 +46,7 @@ export default function Header() {
           <Logo tamanho={44} escuro />
         </Link>
 
-        <nav className="hidden items-center gap-7 text-[15px] font-medium md:flex">
+        <nav className="hidden items-center gap-5 text-[15px] font-medium xl:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -57,7 +58,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <div className="relative" ref={caixaApps}>
             <button
               onClick={() => setAppsAberto(!appsAberto)}
@@ -91,7 +92,7 @@ export default function Header() {
         </div>
 
         <button
-          className="flex h-11 w-11 items-center justify-center text-white md:hidden"
+          className="flex h-11 w-11 items-center justify-center text-white xl:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
@@ -101,7 +102,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-agrega-line bg-white px-6 py-4 md:hidden">
+        <nav className="flex flex-col gap-1 border-t border-agrega-line bg-white px-6 py-4 xl:hidden">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="rounded-lg py-2.5 font-medium text-agrega-ink">
               {l.label}
