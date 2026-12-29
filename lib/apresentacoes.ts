@@ -75,7 +75,7 @@ export const apresentacoes: Apresentacao[] = [
   {
     slug: "agrega-visao-geral",
     titulo: "O Agrega: visão geral",
-    resumo: "O que é o Agrega, os cinco produtos, o Agrega Conecta, o Agrega Conta e como contratar.",
+    resumo: "O que é o Agrega, os seis produtos, o Agrega Conecta, o Agrega Conta e como contratar.",
     visual: "novo",
     videos: ["apresentacao-geral"],
     slides: [
@@ -84,7 +84,7 @@ export const apresentacoes: Apresentacao[] = [
         rotulo: "Software para a construção civil",
         titulo: "Gestão de **obras**, **terrenos**, **vendas**, **frotas** e **projetos** conectada num **só lugar**.",
         texto:
-          "Cinco produtos com a mesma base de dados, feitos para quem constrói, incorpora, vende imóveis, entrega concreto e coordena projetos.",
+          "Seis produtos com a mesma base de dados, feitos para quem constrói, incorpora, vende imóveis, entrega concreto e coordena projetos.",
       },
       {
         tipo: "texto",
