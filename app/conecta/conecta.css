@@ -134,6 +134,27 @@
 .cx-papel blockquote footer { margin-top: 6px; font-size: 14px; }
 .cx-tela figcaption { margin-top: 28px; font-size: 14px; color: #aebccb; }
 
+/* Escopo da equipe técnica */
+.cx-escopo { margin-top: 56px; }
+.cx-fase { display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); gap: 24px 64px; padding: 40px 0; border-top: 1px solid var(--ouro); }
+.cx-fase h3 { font-size: 26px; }
+.cx-fase ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+.cx h4, .cx h5 { margin: 0; font-family: inherit; font-weight: 600; color: var(--tinta); }
+.cx h4 { font-size: 18px; line-height: 1.4; }
+.cx h5 { font-size: 16px; line-height: 1.4; }
+.cx-fase li p { margin-top: 4px; font-size: 16px; line-height: 1.55; }
+.cx .cx-formas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; background: var(--fundo); border-radius: 6px; }
+.cx-formas li { padding: 28px 24px; }
+.cx-formas li + li { border-left: 1px solid rgba(201, 162, 75, 0.35); }
+.cx .cx-formas h5 { color: var(--ouro-claro); }
+.cx .cx-formas p { color: #c5d0dc; font-size: 15px; }
+.cx-proposta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px; align-items: center; padding-top: 40px; border-top: 1px solid var(--ouro); }
+.cx-proposta h3 { font-size: 26px; }
+.cx-proposta p { margin-top: 8px; max-width: 62ch; }
+.cx-form { scroll-margin-top: 96px; }
+.cx-outros .cx-seta { margin-top: 14px; color: var(--noite); }
+.cx-outros .cx-seta:hover { color: var(--ouro-escuro); }
+
 /* Avisos e perguntas */
 .cx-avisos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 80px; margin-top: 48px; }
 .cx-avisos div { padding: 32px 0; border-top: 1px solid var(--fio); }
@@ -154,6 +175,7 @@
 .cx-form legend { padding: 0; }
 .cx-perfil { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .cx-perfil label { position: relative; display: flex; }
+.cx-perfil label:last-child { grid-column: span 2; }
 .cx-perfil input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .cx-perfil span { flex: 1; display: flex; align-items: center; min-height: 48px; padding: 8px 14px; border: 1px solid #c3cbd4; border-radius: 6px; font-size: 15px; line-height: 1.3; color: var(--tinta); }
 .cx-perfil input:checked + span { border-color: var(--noite); background: var(--noite); color: #fff; box-shadow: inset 0 0 0 1px var(--ouro); }
@@ -170,6 +192,8 @@
 
 @media (max-width: 900px) {
   .cx-topo-grade, .cx-perfis, .cx-abre, .cx-duas, .cx-faq { grid-template-columns: minmax(0, 1fr); }
+  .cx-fase { grid-template-columns: minmax(0, 1fr); padding: 32px 0; }
+  .cx-proposta { grid-template-columns: minmax(0, 1fr); }
   .cx-topo-grade { padding-top: 48px; padding-bottom: 56px; gap: 40px; }
   .cx .cx-gravura { max-width: 520px; margin: 0 auto; }
   .cx-perfis { gap: 24px; margin-top: 40px; }
@@ -185,9 +209,14 @@
   .cx-investidor { padding: 28px 24px 32px; }
   .cx-investidor img { width: 220px; }
   .cx-outros article { grid-template-columns: 76px minmax(0, 1fr); gap: 20px; padding: 28px 0; }
+  .cx-escopo { margin-top: 40px; }
+  .cx-fase ul { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .cx .cx-formas { grid-template-columns: minmax(0, 1fr); }
+  .cx-formas li { padding: 22px 20px; }
+  .cx-formas li + li { border-left: 0; border-top: 1px solid rgba(201, 162, 75, 0.35); }
   .cx-avisos { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
   .cx-avisos div { padding: 26px 0; }
-  .cx-acoes .cx-btn, .cx-form .cx-btn { width: 100%; }
+  .cx-acoes .cx-btn, .cx-form .cx-btn, .cx-proposta .cx-btn { width: 100%; }
   .cx-form { padding: 24px 20px; }
   .cx-par { grid-template-columns: minmax(0, 1fr); }
   .cx-papel { padding: 24px 20px; }

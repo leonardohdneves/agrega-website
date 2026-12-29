@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CONTA_URL } from "@/lib/pacotes";
 import { campanhaDaVisita } from "@/components/CampanhaNoPedido";
 
@@ -11,11 +11,27 @@ const PERFIS = [
   ["terrenista", "Tenho um terreno"],
   ["construtora", "Tenho uma construtora"],
   ["outro", "Outro assunto"],
+  ["proposta", "Quero uma proposta da equipe técnica"],
 ] as const;
 
 export default function InteresseConecta() {
   const [estado, setEstado] = useState<"livre" | "enviando" | "enviado">("livre");
   const [erro, setErro] = useState("");
+  const [perfil, setPerfil] = useState<string>("investidor");
+  const proposta = perfil === "proposta";
+
+  // O botão Solicitar proposta leva a #proposta e já deixa a opção marcada, também quando a página abre nesse endereço.
+  useEffect(() => {
+    if (window.location.hash === "#proposta") setPerfil("proposta");
+    const aoClicar = (ev: MouseEvent) => {
+      if (ev.target instanceof Element && ev.target.closest('a[href="#proposta"]')) {
+        setEstado("livre");
+        setPerfil("proposta");
+      }
+    };
+    document.addEventListener("click", aoClicar);
+    return () => document.removeEventListener("click", aoClicar);
+  }, []);
 
   async function enviar(ev: React.FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -33,7 +49,7 @@ export default function InteresseConecta() {
           whatsapp: f.get("whatsapp"),
           email: f.get("email"),
           apps: ["conecta"],
-          mensagem: `Interesse no Agrega Conecta. Perfil: ${f.get("perfil")}.${texto ? ` ${texto}` : ""}`,
+          mensagem: `${proposta ? "Pedido de proposta da equipe técnica, pela página do Agrega Conecta." : `Interesse no Agrega Conecta. Perfil: ${perfil}.`}${texto ? ` ${texto}` : ""}`,
           whatsappAceite: f.get("aceite") === "sim",
           pagina: "/conecta",
           campanha: campanhaDaVisita(),
@@ -51,20 +67,24 @@ export default function InteresseConecta() {
 
   if (estado === "enviado")
     return (
-      <div className="cx-form" role="status">
-        <h3>Recebemos seu contato</h3>
-        <p>Vamos falar com você pelo WhatsApp ou pelo e-mail. As ofertas continuam fechadas até o aviso de abertura.</p>
+      <div className="cx-form" id="proposta" role="status">
+        <h3>{proposta ? "Recebemos seu pedido" : "Recebemos seu contato"}</h3>
+        <p>
+          {proposta
+            ? "Vamos falar com você pelo WhatsApp ou pelo e-mail para conhecer o empreendimento e preparar a proposta."
+            : "Vamos falar com você pelo WhatsApp ou pelo e-mail. As ofertas continuam fechadas até o aviso de abertura."}
+        </p>
       </div>
     );
 
   return (
-    <form className="cx-form" onSubmit={enviar}>
+    <form className="cx-form" id="proposta" onSubmit={enviar}>
       <fieldset>
         <legend>De que lado você está?</legend>
         <div className="cx-perfil">
-          {PERFIS.map(([valor, nome], i) => (
+          {PERFIS.map(([valor, nome]) => (
             <label key={valor}>
-              <input type="radio" name="perfil" value={valor} id={`cx-perfil-${valor}`} defaultChecked={i === 0} />
+              <input type="radio" name="perfil" value={valor} id={`cx-perfil-${valor}`} checked={perfil === valor} onChange={() => setPerfil(valor)} />
               <span>{nome}</span>
             </label>
           ))}
@@ -85,7 +105,7 @@ export default function InteresseConecta() {
         </label>
       </div>
       <label className="cx-campo">
-        Quer contar algo? (opcional)
+        {proposta ? "Conte sobre o empreendimento: cidade, fase e etapas (opcional)" : "Quer contar algo? (opcional)"}
         <textarea id="cx-texto" name="texto" rows={3} maxLength={400} />
       </label>
       <label className="cx-aceite">
@@ -100,7 +120,7 @@ export default function InteresseConecta() {
         </p>
       )}
       <button className="cx-btn cx-azul" type="submit" disabled={estado === "enviando"}>
-        {estado === "enviando" ? "Enviando..." : "Quero saber quando abrir"}
+        {estado === "enviando" ? "Enviando..." : proposta ? "Solicitar proposta" : "Quero saber quando abrir"}
       </button>
       <p className="cx-miudo">
         Usamos seus dados só para falar com você sobre o Agrega Conecta. Veja a <a href="/privacidade">Política de Privacidade</a>.

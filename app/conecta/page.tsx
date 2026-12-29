@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Marcellus } from "next/font/google";
 import CabecalhoConecta from "@/components/conecta/CabecalhoConecta";
+import GravuraAnimada from "@/components/conecta/GravuraAnimada";
 import InteresseConecta from "@/components/conecta/InteresseConecta";
 import { empresa } from "@/lib/empresa";
 import "./conecta.css";
@@ -63,6 +64,33 @@ const pontos = [
   "Plano de negócios, estudos e material de divulgação",
 ];
 
+// Escopo da equipe técnica, na ordem definida pela direção. O marketing é o da venda das unidades, nunca o de investimento.
+const servicos: [string, string[][]][] = [
+  ["Antes da obra", [
+    ["Criação da SPE", "A empresa aberta só para o empreendimento."],
+    ["Definição do produto", "O que construir ali e para quem."],
+    ["Precificação", "O preço de cada unidade e a tabela de vendas."],
+    ["Análise da viabilidade do empreendimento", "As contas do empreendimento antes de começar."],
+    ["Marketing e publicidade", "As campanhas para vender as unidades."],
+  ]],
+  ["Durante a obra", [
+    ["Gestão da SPE", "A rotina da empresa do empreendimento, com contas e documentos em ordem."],
+    ["Gestão da obra", "A equipe pode atuar de três formas, conforme o que a obra pede."],
+  ]],
+  ["Da entrega em diante", [
+    ["Entrega das unidades", "Vistoria e entrega das chaves a cada comprador."],
+    ["Gestão condominial", "A organização do condomínio e a entrega das unidades e áreas comuns a ele."],
+    ["Manuais", "Uso e manutenção das unidades e das áreas comuns."],
+    ["Gestão do pós-obra", "Chamados, reparos e garantias depois da entrega."],
+  ]],
+];
+
+const formasNaObra = [
+  ["Acompanhamento técnico", "Visitas à obra e pareceres sobre o andamento."],
+  ["Gestão técnica", "Projetos, qualidade, medições e cronograma nas mãos da equipe."],
+  ["Gestão integral", "A gestão técnica e também compras, contratos, custos e pessoal."],
+];
+
 const etapas = [
   ["Fundação", "Parecer favorável", "feita"],
   ["Estrutura, primeira parte", "Parecer favorável", "feita"],
@@ -104,7 +132,7 @@ export default function PaginaConecta() {
             </div>
             <p className="cx-nota">As ofertas ainda não estão abertas. Por enquanto, você só deixa seu contato.</p>
           </div>
-          <img className="cx-gravura" src="/conecta/gravura.svg" width={642} height={552} alt="Gravura em linhas douradas com quatro círculos: um terreno visto de cima, prédios em obra, um compasso com esquadro e um desenho de papel-moeda" />
+          <GravuraAnimada className="cx-gravura" src="/conecta/gravura.svg" width={642} height={552} alt="Gravura em linhas douradas com quatro círculos: um terreno visto de cima, prédios em obra, um compasso com esquadro e um desenho de papel-moeda" />
         </div>
       </section>
 
@@ -113,7 +141,7 @@ export default function PaginaConecta() {
           <h2 id="cx-perfis">Quatro lados do mesmo empreendimento</h2>
           <div className="cx-perfis">
             <article className="cx-investidor">
-              <img src="/conecta/investidores.svg" alt="" width={304} height={304} />
+              <GravuraAnimada src="/conecta/investidores.svg" alt="" width={304} height={304} />
               <div>
                 <h3>Investidores</h3>
                 <p>Você lê o plano de negócios, os estudos, a análise da equipe e os riscos antes de decidir. Depois, acompanha a obra etapa por etapa.</p>
@@ -123,10 +151,11 @@ export default function PaginaConecta() {
             <div className="cx-outros">
               {perfis.map((p) => (
                 <article key={p.img}>
-                  <img src={`/conecta/${p.img}.svg`} alt="" width={104} height={104} />
+                  <GravuraAnimada src={`/conecta/${p.img}.svg`} alt="" width={104} height={104} />
                   <div>
                     <h3>{p.nome}</h3>
                     <p>{p.texto}</p>
+                    {p.img === "equipe" && <a className="cx-seta" href="#equipe">Ver tudo o que a equipe faz</a>}
                   </div>
                 </article>
               ))}
@@ -165,6 +194,52 @@ export default function PaginaConecta() {
               <li key={p}>{p}</li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="cx-sec cx-nevoa" id="equipe" aria-labelledby="cx-equipe">
+        <div className="cx-larg">
+          <div className="cx-abre">
+            <h2 id="cx-equipe">Da criação da SPE ao pós-obra, com a mesma equipe</h2>
+            <p>A equipe técnica pode cuidar do ciclo inteiro do empreendimento ou só das etapas em que ela for necessária.</p>
+          </div>
+          <div className="cx-escopo">
+            {servicos.map(([fase, itens]) => (
+              <div className="cx-fase" key={fase}>
+                <h3>{fase}</h3>
+                <div>
+                  <ul>
+                    {itens.map(([nome, texto]) => (
+                      <li key={nome}>
+                        <h4>{nome}</h4>
+                        <p>{texto}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  {fase === "Durante a obra" && (
+                    <ol className="cx-formas" aria-label="Formas de atuar na gestão da obra">
+                      {formasNaObra.map(([nome, texto]) => (
+                        <li key={nome}>
+                          <h5>{nome}</h5>
+                          <p>{texto}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="cx-proposta">
+            <div>
+              <h3>Uma proposta para cada empreendimento</h3>
+              <p>
+                Este é um serviço pago, contratado pela incorporadora ou pelo dono do projeto. O valor vem na proposta, preparada de acordo com as
+                etapas escolhidas. Não é aporte de investidor.
+              </p>
+            </div>
+            <a className="cx-btn cx-ouro" href="#proposta">Solicitar proposta</a>
+          </div>
         </div>
       </section>
 
@@ -234,7 +309,7 @@ export default function PaginaConecta() {
         <div className="cx-larg cx-duas">
           <div>
             <h2 id="cx-interesse">Saiba quando o Conecta abrir</h2>
-            <p>Deixe seu contato e diga de que lado você está. Uma pessoa da equipe responde pelo WhatsApp ou pelo <span className="whitespace-nowrap">e-mail</span>.</p>
+            <p>Deixe seu contato e diga de que lado você está. O pedido de proposta da equipe técnica também é por aqui. Uma pessoa da equipe responde pelo WhatsApp ou pelo <span className="whitespace-nowrap">e-mail</span>.</p>
             <p>
               Se preferir, escreva para <a href="mailto:contato@agregaerp.com.br">contato@agregaerp.com.br</a>.
             </p>
