@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { posts } from "@/lib/posts";
 import { SITE_URL } from "@/lib/seo";
 import { paginasApps } from "@/lib/pacotes";
-import { videosPublicados } from "@/lib/videos";
+import { videosDeApresentacao } from "@/lib/videos";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const fixas: [string, number][] = [
@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/produtos", 0.8],
     ["/contratar", 0.8],
     ["/blog", 0.7],
-    ...(videosPublicados.length ? ([["/videos", 0.6]] as [string, number][]) : []),
+    ...(videosDeApresentacao.length ? ([["/videos", 0.6]] as [string, number][]) : []),
     ["/sobre", 0.5],
     ["/contato", 0.5],
     ["/termos", 0.2],
