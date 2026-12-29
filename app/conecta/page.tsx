@@ -110,7 +110,7 @@ const perguntas = [
   ["Já posso investir?", "Ainda não. As ofertas estão fechadas. Se você deixar seu contato, a gente avisa quando abrirem."],
   ["Quem escolhe os projetos?", "A equipe técnica do Conecta. Um projeto só aparece aqui depois que ela analisa o estudo e aprova."],
   ["Tenho um terreno. Posso colocar à venda?", "O Conecta trabalha só com permuta: você recebe unidades prontas ou um percentual do VGV, que é o valor total das vendas do empreendimento."],
-  ["Sou de uma construtora. Preciso de algum programa?", "Sim, do Agrega Incorporadoras. É nele que o projeto é estudado e dele que segue para o Conecta, depois da análise da equipe."],
+  ["Sou de uma incorporadora ou construtora. Preciso ter algum programa?", "Não é obrigatório. Depende de como está o empreendimento. Se a nossa equipe técnica for cuidar de tudo, você não precisa de programa nenhum. Se o projeto já vier pronto, vale a pena passá-lo para o Agrega Incorporadoras, porque é ele que faz a comunicação com o Conecta. Nos dois casos, o projeto passa pela análise da equipe."],
   ["Deixar meu contato me compromete com alguma coisa?", "Não. Você só entra na lista de quem quer saber mais. Não há reserva, taxa nem prioridade."],
 ];
 
