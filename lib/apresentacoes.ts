@@ -26,10 +26,11 @@ export type Slide =
   | TelaPiloto
   /** `produto`: mostra o ícone e o nome do app no lugar da marca do Agrega. */
   | { tipo: "capa"; rotulo: string; titulo: string; texto: string; produto?: string }
-  | { tipo: "texto"; rotulo: string; titulo: string; texto?: string; itens?: { texto: string; cor?: string }[] }
-  | { tipo: "produtos"; rotulo: string; titulo: string; texto: string }
+  | { tipo: "texto"; rotulo: string; titulo: string; texto?: string; itens?: { texto: string; cor?: string }[]; produto?: string }
+  /** `conecta`: a frase do cartão do Agrega Conecta, que fica fora da lista de produtos. */
+  | { tipo: "produtos"; rotulo: string; titulo: string; texto: string; conecta: string }
   | { tipo: "produto"; id: string; extra?: { rotulo: string; texto: string; itens: string[] } }
-  | { tipo: "passos"; rotulo: string; titulo: string; passos: { titulo: string; texto: string }[] }
+  | { tipo: "passos"; rotulo: string; titulo: string; texto?: string; passos: { titulo: string; texto: string }[] }
   | { tipo: "segmentos"; rotulo: string; titulo: string; itens: string[] }
   | { tipo: "fechamento"; rotulo: string; titulo: string; texto: string; contato: string[] }
   /** Os pacotes do app, tirados de lib/pacotes.ts (sempre sem preço). `app` é o slug de /produtos/<app>. */
@@ -52,7 +53,7 @@ export type Apresentacao = {
   slug: string;
   titulo: string;
   resumo: string;
-  /** Id do produto em lib/produtos.ts: dá a cor e o ícone da apresentação. Vazio na apresentação geral. */
+  /** Id do produto em lib/produtos.ts, ou "conecta" (lib/marcasApresentacoes.ts): dá a cor e o ícone da apresentação. Vazio na apresentação geral. */
   produto?: string;
   /**
    * Vídeo de apresentação que aparece ao lado, na lista, e no botão Vídeo durante a apresentação.
@@ -71,7 +72,7 @@ export const apresentacoes: Apresentacao[] = [
   {
     slug: "agrega-visao-geral",
     titulo: "O Agrega: visão geral",
-    resumo: "O que é o Agrega, os cinco produtos, o Agrega Conta e como contratar.",
+    resumo: "O que é o Agrega, os cinco produtos, o Agrega Conecta, o Agrega Conta e como contratar.",
     videos: ["apresentacao-geral"],
     slides: [
       {
@@ -100,6 +101,7 @@ export const apresentacoes: Apresentacao[] = [
         rotulo: "Produtos",
         titulo: "Uma plataforma, **cinco frentes** da construção.",
         texto: "Cada empresa contrata os apps de que precisa, e todos usam a mesma base de dados.",
+        conecta: "Reúne quem tem terreno, quem investe e quem constrói, e movimenta os outros apps. As ofertas ainda não estão abertas.",
       },
       {
         tipo: "produto",
@@ -114,6 +116,19 @@ export const apresentacoes: Apresentacao[] = [
       { tipo: "produto", id: "crm" },
       { tipo: "produto", id: "concreteiras" },
       { tipo: "produto", id: "hub" },
+      {
+        tipo: "texto",
+        produto: "conecta",
+        rotulo: "Do terreno à obra",
+        titulo: "Reúne **terreno**, **investidor** e **construtora**, e movimenta os outros apps.",
+        texto: "Não é um sistema para contratar: é onde o empreendimento começa. As ofertas a investidores ainda não estão abertas.",
+        itens: [
+          { texto: "O dono apresenta o terreno para permuta", cor: "#C9A24B" },
+          { texto: "A equipe técnica visita, analisa e dá o parecer", cor: "#C9A24B" },
+          { texto: "O investidor lê os estudos e os riscos antes de decidir", cor: "#C9A24B" },
+          { texto: "O empreendimento segue nos outros apps do Agrega", cor: "#C9A24B" },
+        ],
+      },
       {
         tipo: "texto",
         rotulo: "Agrega Conta",
@@ -552,6 +567,123 @@ export const apresentacoes: Apresentacao[] = [
         titulo: "Vamos coordenar o seu projeto **no Hub**?",
         texto: "Uma conversa rápida para entender a sua equipe de projetos e mostrar o Agrega Hub na prática.",
         contato: ["agregaerp.com.br", "contato@agregaerp.com.br"],
+      },
+    ],
+  },
+  // Agrega Conecta (29/12/2026, pedido do Leo). Os textos seguem a página pública /conecta. Sem preços e sem projeto real.
+  // As ofertas não estão abertas: nenhum slide pode falar em rentabilidade nem convidar a investir.
+  {
+    slug: "agrega-conecta",
+    titulo: "Agrega Conecta",
+    resumo: "Terrenistas, investidores, construtoras e a equipe técnica no mesmo empreendimento. As ofertas ainda não estão abertas.",
+    produto: "conecta",
+    videos: [],
+    slides: [
+      {
+        tipo: "capa",
+        produto: "conecta",
+        rotulo: "Terrenistas, investidores e construtoras",
+        titulo: "Do **terreno** à **obra**, com o **investidor** por perto.",
+        texto:
+          "O Agrega Conecta reúne quem tem terreno, quem investe, quem constrói e a equipe técnica do Agrega. As ofertas ainda não estão abertas.",
+      },
+      {
+        tipo: "passos",
+        rotulo: "Quem participa",
+        titulo: "**Quatro lados** do mesmo empreendimento.",
+        passos: [
+          { titulo: "Terrenista", texto: "Apresenta o terreno para permuta. O endereço e o contato ficam guardados até a equipe liberar." },
+          { titulo: "Investidor", texto: "Lê o plano de negócios, os estudos, a análise e os riscos antes de decidir. Depois, acompanha a obra." },
+          { titulo: "Construtora", texto: "Conhece terrenos já visitados e presta contas de cada etapa da obra." },
+          { titulo: "Equipe técnica", texto: "Visita o terreno, confere o estudo, aproxima as partes e dá o parecer sobre a obra." },
+        ],
+      },
+      {
+        tipo: "passos",
+        rotulo: "O caminho de um projeto",
+        titulo: "Nenhum projeto chega **direto** ao investidor.",
+        passos: [
+          { titulo: "Terreno", texto: "O dono apresenta o terreno e diz qual permuta aceita." },
+          { titulo: "Visita", texto: "A equipe confere o local e mostra a região às construtoras, sem o contato do dono." },
+          { titulo: "Estudo", texto: "O projeto toma forma, com as contas e a permuta definidas." },
+          { titulo: "Análise", texto: "A equipe refaz as contas e confere os documentos." },
+          { titulo: "Oferta", texto: "Ainda não aberta. Será a hora de apresentar o projeto analisado aos investidores." },
+          { titulo: "Obra", texto: "A construtora informa cada etapa, a equipe dá o parecer e o investidor acompanha." },
+        ],
+      },
+      {
+        tipo: "texto",
+        rotulo: "Análise da equipe",
+        titulo: "**Seis pontos** conferidos antes.",
+        texto: "A análise não é recomendação de investimento nem garantia de resultado.",
+        itens: [
+          { texto: "Terreno e matrícula", cor: "#C9A24B" },
+          { texto: "Permuta definida e assinada", cor: "#C9A24B" },
+          { texto: "Custo e prazo da obra", cor: "#C9A24B" },
+          { texto: "Preço e ritmo de venda comparados com a região", cor: "#C9A24B" },
+          { texto: "Contas do estudo refeitas pela equipe", cor: "#C9A24B" },
+          { texto: "Plano de negócios, estudos e material de divulgação", cor: "#C9A24B" },
+        ],
+      },
+      {
+        tipo: "passos",
+        rotulo: "Equipe técnica",
+        titulo: "Da **criação da SPE** ao **pós-\u2060obra**.",
+        texto: "O ciclo inteiro ou só as etapas necessárias. É um serviço pago, com proposta para cada empreendimento, e não é aporte de investidor.",
+        passos: [
+          { titulo: "Antes da obra", texto: "Criação da SPE, definição do produto, precificação, análise da viabilidade e publicidade para vender as unidades." },
+          { titulo: "Durante a obra", texto: "Gestão da SPE e da obra, com acompanhamento técnico, gestão técnica ou gestão integral." },
+          { titulo: "Da entrega em diante", texto: "Entrega das unidades, gestão condominial, manuais e gestão do pós-obra." },
+        ],
+      },
+      {
+        tipo: "texto",
+        rotulo: "Com os outros apps",
+        titulo: "Um empreendimento **movimenta** a família Agrega.",
+        texto: "O Agrega Incorporadoras faz a comunicação com o Conecta. Os outros apps entram conforme a etapa e a necessidade de cada empresa.",
+        itens: [
+          { texto: "Agrega Incorporadoras: o estudo de viabilidade e a permuta", cor: "#7C5CFF" },
+          { texto: "Agrega Hub: a coordenação dos projetos", cor: "#2FA36B" },
+          { texto: "Agrega CRM: a venda das unidades", cor: "#DC2626" },
+          { texto: "Agrega ERP: orçamento, compras e medições da obra", cor: "#1F5FAD" },
+          { texto: "Agrega ERP - Concreteiras: a frota de quem entrega o concreto", cor: "#C2410C" },
+          { texto: "Agrega Vista: o projeto em tamanho real na obra", cor: "#F5B800" },
+        ],
+      },
+      {
+        tipo: "colunas",
+        rotulo: "Onde estamos",
+        titulo: "O que **já dá para fazer** e o que ainda não abriu.",
+        colunas: [
+          {
+            titulo: "Hoje",
+            texto: "Pelo site, sem compromisso.",
+            itens: ["Deixar o contato e dizer de que lado você está", "Pedir proposta da equipe técnica"],
+          },
+          {
+            titulo: "Ainda não aberto",
+            texto: "Só abre quando as regras da CVM para esse tipo de investimento estiverem atendidas.",
+            itens: ["Ofertas aos investidores", "Reserva e aporte"],
+            pendente: true,
+          },
+        ],
+      },
+      {
+        tipo: "texto",
+        rotulo: "Antes de decidir",
+        titulo: "Investir em obra **tem risco**.",
+        texto: "Obra atrasa, custo sobe e venda demora. O investimento pode dar prejuízo, inclusive perda de todo o valor.",
+        itens: [
+          { texto: "O dinheiro não passa pelo Conecta", cor: "#C9A24B" },
+          { texto: "A decisão é sempre de quem investe", cor: "#C9A24B" },
+        ],
+      },
+      {
+        tipo: "fechamento",
+        rotulo: "Próximo passo",
+        titulo: "De que lado do empreendimento **você está**?",
+        texto: "Deixe seu contato na página do Conecta. Uma pessoa da equipe responde. Esta apresentação não é oferta nem recomendação de investimento.",
+        contato: ["agregaerp.com.br/conecta", "contato@agregaerp.com.br"],
       },
     ],
   },

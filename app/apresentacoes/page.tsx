@@ -5,7 +5,7 @@ import VideoDoSite from "@/components/VideoDoSite";
 import VideoYoutube from "@/components/VideoYoutube";
 import { exigirAcesso } from "@/lib/apresentacoesAcesso";
 import { apresentacoes, videoDaApresentacao } from "@/lib/apresentacoes";
-import { produtos } from "@/lib/produtos";
+import { marcaPorId } from "@/lib/marcasApresentacoes";
 
 export const dynamic = "force-dynamic";
 
@@ -29,8 +29,8 @@ export default function ListaApresentacoes() {
 
         <div className="mt-8 space-y-5">
           {apresentacoes.map((a) => {
-            const produto = produtos.find((p) => p.id === a.produto);
-            const cor = produto?.cor ?? "#1F5FAD";
+            const marca = marcaPorId(a.produto);
+            const cor = marca?.cor ?? "#1F5FAD";
             const video = videoDaApresentacao(a);
             return (
               <section
@@ -39,9 +39,9 @@ export default function ListaApresentacoes() {
               >
                 <Link href={`/apresentacoes/${a.slug}`} className="group flex flex-col">
                   <div className="flex items-center gap-3">
-                    {produto ? (
+                    {marca ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={produto.icone} alt="" className="h-11 w-11 rounded-xl shadow-md shadow-black/10" />
+                      <img src={marca.icone} alt="" className="h-11 w-11 rounded-xl shadow-md shadow-black/10" />
                     ) : (
                       <Logo tamanho={28} />
                     )}
