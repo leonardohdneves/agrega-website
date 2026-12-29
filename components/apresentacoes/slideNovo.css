@@ -1,0 +1,168 @@
+/* Slides no visual novo do site. As cores vêm de .cx (app/conecta/conecta.css) e as gravuras, de .ag-site (components/site/site.css). */
+.cx.ag-site.ap {
+  --h1: clamp(33px, 2.4vw + 2.4vh, 76px);
+  --h2: clamp(28px, 2.2vw + 1.9vh, 62px);
+  --h3: clamp(20px, 0.75vw + 1.1vh, 32px);
+  --corpo: clamp(16px, 0.8vw + 0.9vh, 27px);
+  --menor: clamp(15px, 0.6vw + 0.9vh, 23px);
+  --lado: clamp(22px, 6vw, 130px);
+  --alto: clamp(28px, 6vh, 90px);
+  width: 100%;
+  min-height: 100%;
+  padding: var(--alto) var(--lado);
+  background: #fff;
+  font-size: var(--corpo);
+  line-height: 1.5;
+}
+.ap.ap h1 { font-size: var(--h1); line-height: 1.12; letter-spacing: -0.012em; }
+.ap.ap h2 { font-size: var(--h2); line-height: 1.16; }
+.ap.ap h3 { font-size: var(--h3); line-height: 1.25; }
+.ap .ap-rotulo { margin-bottom: 1.6vh; color: var(--ouro-escuro); font-size: var(--menor); font-weight: 600; }
+.ap .ap-texto { max-width: 46em; margin-top: 2.4vh; }
+.ap .ap-logo { width: clamp(217px, 21vw, 380px); height: auto; }
+.ap .ap-marca { display: flex; align-items: center; gap: 14px; color: var(--tinta); font-family: var(--serifa); font-size: var(--h3); line-height: 1.2; }
+.ap .ap-marca img { flex: none; width: clamp(40px, 5.4vh, 60px); border-radius: 24%; }
+.ap .ap-logo + .ap-rotulo, .ap .ap-marca + .ap-rotulo, .ap span + .ap-rotulo { margin-top: 5vh; }
+
+/* Fundo azul-noite */
+.cx.ag-site.ap-s-capa, .ap .ap-painel { background: radial-gradient(70% 90% at 78% 40%, #0f3357 0%, rgba(15, 51, 87, 0) 70%), var(--fundo); color: #c5d0dc; }
+.cx.ag-site.ap-s-fechamento, .ap .ap-faixa { background: var(--fundo); color: #c5d0dc; }
+.ap.ap-s-capa h1, .ap .ap-painel h2, .ap.ap-s-fechamento h2 { color: #fff; }
+.ap.ap-s-capa .ap-rotulo, .ap .ap-painel .ap-rotulo, .ap.ap-s-fechamento .ap-rotulo { color: var(--ouro-claro); }
+
+/* Lista com o ponto dourado e o fio */
+.ap .ap-lista li { position: relative; padding: 1.7vh 0 1.7vh 30px; border-bottom: 1px solid var(--fio); color: var(--tinta); line-height: 1.4; }
+.ap .ap-lista li:first-child { border-top: 1px solid var(--fio); }
+.ap .ap-lista li::before { content: ""; position: absolute; left: 0; top: calc(1.7vh + 0.45em); width: 11px; height: 11px; border: 1px solid var(--ouro-escuro); border-radius: 50%; background: var(--ouro); }
+.ap .ap-lista li.ap-app { display: flex; align-items: center; gap: 18px; padding-left: 0; }
+.ap .ap-lista li.ap-app::before { display: none; }
+.ap .ap-app img { flex: none; width: clamp(36px, 5.2vh, 56px); border-radius: 24%; }
+.ap .ap-app b { display: block; font-family: var(--serifa); font-size: 1.12em; font-weight: 400; }
+
+/* Capa */
+.ap.ap-s-capa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; }
+.ap .ap-arte { justify-self: center; width: min(100%, 76vh); }
+.ap .ap-anel { justify-self: center; width: min(100%, 78vh); pointer-events: none; }
+.ap .ap-anel .ag-legenda { display: none; }
+
+/* Texto e produto: painel azul-noite de um lado, conteúdo do outro */
+.cx.ag-site.ap-s-texto, .cx.ag-site.ap-s-produto { display: grid; padding: 0; }
+.cx.ag-site.ap-s-texto { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cx.ag-site.ap-s-produto { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); }
+.ap .ap-painel { display: flex; align-items: center; padding: var(--alto) 4vw var(--alto) var(--lado); }
+.ap.ap-s-texto > .ap-lista { align-self: center; padding: var(--alto) var(--lado) var(--alto) 4vw; }
+.ap.ap-s-produto .ap-painel { justify-content: center; padding: var(--alto) 3vw; }
+.ap.ap-s-produto .ap-painel .gravura { max-width: 52vh; }
+.ap .ap-ficha { align-self: center; padding: var(--alto) var(--lado) var(--alto) 4vw; }
+.ap .ap-ficha .ap-marca + .ap-rotulo { margin-top: 0.8vh; margin-bottom: 2.6vh; }
+.ap.ap .ap-ficha h2 { font-size: clamp(25px, 1.5vw + 1.6vh, 46px); }
+.ap .ap-ficha .ap-lista { margin-top: 2.6vh; }
+.ap .ap-ficha .ap-lista li { padding-top: 1.1vh; padding-bottom: 1.1vh; }
+.ap .ap-ficha .ap-lista li::before { top: calc(1.1vh + 0.45em); }
+.ap .ap-extra { margin-top: 2.6vh; font-size: var(--menor); }
+.ap .ap-extra p { margin-top: 0.6vh; }
+.ap .ap-selos { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap .ap-selos .cx-selo { margin-top: 6px; font-size: 0.86em; }
+
+/* Slides de uma coluna, centrados na altura */
+.cx.ag-site.ap-s-produtos, .cx.ag-site.ap-s-passos, .cx.ag-site.ap-s-colunas { display: flex; align-items: center; }
+.ap.ap-s-produtos > div, .ap.ap-s-passos > div, .ap.ap-s-colunas > div { width: 100%; }
+.cx.ag-site.ap-s-passos, .cx.ag-site.ap-s-segmentos { background: var(--nevoa); }
+
+/* Produtos */
+.ap .ap-frentes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2vw; margin-top: 5vh; }
+.ap .ap-frentes li { font-size: clamp(13px, 0.5vw + 0.9vh, 20px); line-height: 1.4; }
+.ap .ap-frentes .gravura { max-width: 20vh; }
+.ap.ap .ap-frentes h3 { margin-top: 2vh; font-size: clamp(17px, 0.6vw + 1vh, 27px); }
+.ap .ap-frentes p { margin-top: 0.8vh; }
+.ap .ap-faixa { display: flex; align-items: center; gap: 3vw; margin-top: 5vh; padding: 2.8vh 2.6vw; border-radius: 6px; box-shadow: 0 0 0 5px #fff, 0 0 0 6px var(--ouro); }
+.ap .ap-faixa .ap-logo { flex: none; width: clamp(200px, 19vw, 340px); }
+
+/* Passos: a trilha dourada, ou as gravuras do Conecta */
+.ap .ap-trilha, .ap .ap-quem { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: 7vh; font-size: var(--menor); line-height: 1.5; }
+.ap .ap-3 { --n: 3; }
+.ap .ap-4 { --n: 4; }
+.ap .ap-5 { --n: 5; }
+.ap .ap-6 { --n: 6; }
+.ap .ap-trilha li { position: relative; padding: 44px 1.8vw 0 0; }
+.ap .ap-trilha li::before { content: ""; position: absolute; top: 8px; left: 0; right: 0; height: 1px; background: var(--ouro); }
+.ap .ap-trilha li:last-child::before { right: 40%; }
+.ap .ap-trilha li::after { content: ""; position: absolute; top: 0; left: 0; width: 17px; height: 17px; border: 1px solid var(--ouro); border-radius: 50%; background: var(--noite); box-shadow: 0 0 0 5px var(--nevoa); }
+.ap .ap-trilha li.ap-pendente::after { background: var(--nevoa); }
+.ap .ap-trilha li p, .ap .ap-quem li p { margin-top: 1vh; }
+.ap .ap-quem { gap: 3vw; margin-top: 5vh; }
+.ap .ap-quem img { width: min(100%, 24vh); margin-bottom: 2.6vh; }
+
+/* Colunas */
+.ap .ap-colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6vw; margin-top: 6vh; }
+.ap .ap-colunas section { padding-top: 3vh; border-top: 2px solid var(--ouro); }
+.ap .ap-colunas section.ap-pendente { border-top: 2px dashed #9aa5b1; }
+.ap .ap-colunas h3 + p { margin-top: 1vh; }
+.ap .ap-colunas .ap-lista { margin-top: 2.6vh; }
+.ap .ap-pendente .ap-lista li::before { border-color: #7a8693; background: #fff; }
+.ap .ap-colunas .cx-btn { gap: 10px; margin-top: 3vh; }
+
+/* Para quem é */
+.ap.ap-s-segmentos { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 6vw; align-items: center; }
+.ap.ap-s-segmentos ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4vw; }
+.ap.ap-s-segmentos li { padding: 3.4vh 0; border-top: 1px solid #cfd6de; color: var(--tinta); font-family: var(--serifa); font-size: var(--h3); line-height: 1.3; }
+
+/* Fechamento */
+.cx.ag-site.ap-s-fechamento { position: relative; display: flex; align-items: center; overflow: hidden; }
+.ap.ap-s-fechamento > div { position: relative; width: 56%; }
+.cx.ag-site.ap.ap-s-fechamento .ag-roseta { position: absolute; right: -6vw; top: 50%; width: min(80vh, 50vw); opacity: 1; transform: translateY(-50%); }
+.ap.ap.ap-s-fechamento h2 { font-size: var(--h1); }
+.ap .ap-contato { display: flex; flex-wrap: wrap; gap: 1vh 3vw; margin-top: 5vh; padding-top: 3vh; border-top: 1px solid rgba(201, 162, 75, 0.45); color: var(--ouro-claro); font-family: var(--serifa); font-size: var(--h3); }
+
+@media (max-width: 1000px) {
+  .ap .ap-frentes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .ap .ap-frentes .gravura { max-width: 14vh; }
+  .ap .ap-trilha.ap-5, .ap .ap-trilha.ap-6 { --n: 3; row-gap: 32px; }
+}
+
+/* Celular em pé: uma coluna, com o painel em cima */
+@media (max-width: 760px) {
+  .ap .ap-texto { margin-top: 14px; }
+  .ap .ap-rotulo { margin-bottom: 8px; }
+  .ap .ap-logo + .ap-rotulo, .ap .ap-marca + .ap-rotulo, .ap span + .ap-rotulo { margin-top: 26px; }
+  .cx.ag-site.ap-s-capa { grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: center; }
+  .ap .ap-arte { width: min(100%, 38vh); }
+  .ap .ap-anel { width: min(100%, 34vh); }
+  .cx.ag-site.ap-s-texto, .cx.ag-site.ap-s-produto { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .ap .ap-painel { padding: 32px var(--lado); }
+  .ap.ap-s-texto > .ap-lista { align-self: start; padding: 20px var(--lado); }
+  .ap.ap-s-texto > .ap-lista li:first-child, .ap .ap-ficha .ap-lista li:first-child { border-top: 0; }
+  .ap .ap-lista li, .ap .ap-lista li.ap-app { padding-top: 13px; padding-bottom: 13px; }
+  .ap .ap-lista li::before { top: calc(13px + 0.42em); }
+  .ap.ap-s-produto .ap-painel { padding: 14px; }
+  .ap.ap .ap-ficha h2 { font-size: 24px; }
+  .ap.ap-s-produto .ap-painel .gravura { width: 14vh; }
+  .ap .ap-ficha { align-self: start; padding: 16px var(--lado); }
+  .ap .ap-ficha .ap-lista { margin-top: 10px; }
+  .ap .ap-ficha .ap-lista li { padding-top: 9px; padding-bottom: 9px; }
+  .ap .ap-ficha .ap-lista li::before { top: calc(9px + 0.42em); }
+  .ap .ap-frentes { gap: 18px 8px; margin-top: 24px; text-align: center; }
+  .ap .ap-frentes .gravura { width: 84px; margin: 0 auto; }
+  .ap.ap .ap-frentes h3 { margin-top: 8px; font-size: 15px; }
+  .ap .ap-frentes p { display: none; }
+  .ap .ap-faixa { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 26px; padding: 18px; font-size: 15px; }
+  .ap .ap-trilha, .ap .ap-trilha.ap-5, .ap .ap-trilha.ap-6 { --n: 1; row-gap: 0; margin-top: 24px; }
+  .ap .ap-trilha li { padding: 0 0 18px 36px; }
+  .ap .ap-trilha li::before { top: 8px; left: 8px; right: auto; bottom: -8px; width: 1px; height: auto; }
+  .ap .ap-trilha li:last-child::before { display: none; }
+  .ap .ap-trilha li::after { top: 4px; }
+  .ap .ap-trilha li p, .ap .ap-quem li p { margin-top: 2px; }
+  .ap .ap-quem { --n: 1; gap: 18px; margin-top: 24px; }
+  .ap .ap-quem li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .ap .ap-quem img { width: 84px; margin: 0; }
+  .ap .ap-colunas { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 26px; }
+  .ap .ap-colunas section { padding-top: 16px; }
+  .ap .ap-colunas .ap-lista { margin-top: 10px; }
+  .ap .ap-colunas .ap-lista li:first-child { border-top: 0; }
+  .cx.ag-site.ap-s-segmentos { grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: center; }
+  .ap.ap-s-segmentos ul { gap: 0 22px; }
+  .ap.ap-s-segmentos li { padding: 18px 0; }
+  .ap.ap-s-fechamento > div { width: 100%; }
+  .cx.ag-site.ap.ap-s-fechamento .ag-roseta { right: -220px; width: 480px; opacity: 0.28; }
+  .ap .ap-contato { flex-direction: column; margin-top: 30px; padding-top: 22px; font-size: 21px; }
+}

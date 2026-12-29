@@ -30,7 +30,8 @@ export type Slide =
   /** `conecta`: a frase do cartão do Agrega Conecta, que fica fora da lista de produtos. */
   | { tipo: "produtos"; rotulo: string; titulo: string; texto: string; conecta: string }
   | { tipo: "produto"; id: string; extra?: { rotulo: string; texto: string; itens: string[] } }
-  | { tipo: "passos"; rotulo: string; titulo: string; texto?: string; passos: { titulo: string; texto: string }[] }
+  /** No visual novo, `gravura` é um desenho de public/conecta (todos os passos precisam ter) e `pendente` deixa o ponto da trilha vazio. */
+  | { tipo: "passos"; rotulo: string; titulo: string; texto?: string; passos: { titulo: string; texto: string; gravura?: string; pendente?: boolean }[] }
   | { tipo: "segmentos"; rotulo: string; titulo: string; itens: string[] }
   | { tipo: "fechamento"; rotulo: string; titulo: string; texto: string; contato: string[] }
   /** Os pacotes do app, tirados de lib/pacotes.ts (sempre sem preço). `app` é o slug de /produtos/<app>. */
@@ -55,6 +56,8 @@ export type Apresentacao = {
   resumo: string;
   /** Id do produto em lib/produtos.ts, ou "conecta" (lib/marcasApresentacoes.ts): dá a cor e o ícone da apresentação. Vazio na apresentação geral. */
   produto?: string;
+  /** "novo": slides no visual novo do site, azul-noite e dourado (components/apresentacoes/SlideNovo.tsx). Sem isso, o visual antigo. */
+  visual?: "novo";
   /**
    * Vídeo de apresentação que aparece ao lado, na lista, e no botão Vídeo durante a apresentação.
    * São ids de lib/videos.ts, em ordem de preferência: vale o primeiro que já tiver código do YouTube.
@@ -73,6 +76,7 @@ export const apresentacoes: Apresentacao[] = [
     slug: "agrega-visao-geral",
     titulo: "O Agrega: visão geral",
     resumo: "O que é o Agrega, os cinco produtos, o Agrega Conecta, o Agrega Conta e como contratar.",
+    visual: "novo",
     videos: ["apresentacao-geral"],
     slides: [
       {
@@ -99,7 +103,7 @@ export const apresentacoes: Apresentacao[] = [
       {
         tipo: "produtos",
         rotulo: "Produtos",
-        titulo: "Uma plataforma, **cinco frentes** da construção.",
+        titulo: "Uma plataforma, **seis frentes** da construção.",
         texto: "Cada empresa contrata os apps de que precisa, e todos usam a mesma base de dados.",
         conecta: "Reúne quem tem terreno, quem investe e quem constrói, e movimenta os outros apps. As ofertas ainda não estão abertas.",
       },
@@ -577,6 +581,7 @@ export const apresentacoes: Apresentacao[] = [
     titulo: "Agrega Conecta",
     resumo: "Terrenistas, investidores, construtoras e a equipe técnica no mesmo empreendimento. As ofertas ainda não estão abertas.",
     produto: "conecta",
+    visual: "novo",
     videos: [],
     slides: [
       {
@@ -592,10 +597,10 @@ export const apresentacoes: Apresentacao[] = [
         rotulo: "Quem participa",
         titulo: "**Quatro lados** do mesmo empreendimento.",
         passos: [
-          { titulo: "Terrenista", texto: "Apresenta o terreno para permuta. O endereço e o contato ficam guardados até a equipe liberar." },
-          { titulo: "Investidor", texto: "Lê o plano de negócios, os estudos, a análise e os riscos antes de decidir. Depois, acompanha a obra." },
-          { titulo: "Construtora", texto: "Conhece terrenos já visitados e presta contas de cada etapa da obra." },
-          { titulo: "Equipe técnica", texto: "Visita o terreno, confere o estudo, aproxima as partes e dá o parecer sobre a obra." },
+          { titulo: "Terrenista", gravura: "terrenistas", texto: "Apresenta o terreno para permuta. O endereço e o contato ficam guardados até a equipe liberar." },
+          { titulo: "Investidor", gravura: "investidores", texto: "Lê o plano de negócios, os estudos, a análise e os riscos antes de decidir. Depois, acompanha a obra." },
+          { titulo: "Construtora", gravura: "construtoras", texto: "Conhece terrenos já visitados e presta contas de cada etapa da obra." },
+          { titulo: "Equipe técnica", gravura: "equipe", texto: "Visita o terreno, confere o estudo, aproxima as partes e dá o parecer sobre a obra." },
         ],
       },
       {
@@ -607,7 +612,7 @@ export const apresentacoes: Apresentacao[] = [
           { titulo: "Visita", texto: "A equipe confere o local e mostra a região às construtoras, sem o contato do dono." },
           { titulo: "Estudo", texto: "O projeto toma forma, com as contas e a permuta definidas." },
           { titulo: "Análise", texto: "A equipe refaz as contas e confere os documentos." },
-          { titulo: "Oferta", texto: "Ainda não aberta. Será a hora de apresentar o projeto analisado aos investidores." },
+          { titulo: "Oferta", pendente: true, texto: "Ainda não aberta. Será a hora de apresentar o projeto analisado aos investidores." },
           { titulo: "Obra", texto: "A construtora informa cada etapa, a equipe dá o parecer e o investidor acompanha." },
         ],
       },

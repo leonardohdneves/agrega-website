@@ -5,6 +5,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import { Check, ChevronLeft, ChevronRight, Clock, ExternalLink, Maximize, Minimize, Play, Plus, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import MapaObras from "@/components/MapaObras";
+import SlideNovo, { fundoNovo, noiteInteira, temVisualNovo } from "@/components/apresentacoes/SlideNovo";
 import VideoDoSite from "@/components/VideoDoSite";
 import VideoYoutube from "@/components/VideoYoutube";
 import { enderecoArquivo } from "@/lib/arquivosApresentacoes";
@@ -683,13 +684,15 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
   const telaInteira = slide.tipo === "telaPiloto";
   const doSite = apresentacao.videoDoSite;
   const temVideo = Boolean(doSite || video);
-  const fundoEscuro = escuro(slide);
+  /** Apresentação no visual novo do site: o slide ocupa a tela toda e traz o próprio fundo. */
+  const novo = apresentacao.visual === "novo" && temVisualNovo(slide);
+  const fundoEscuro = novo ? noiteInteira(slide) : escuro(slide);
   /** No mapa e nas telas com áreas de clique, tocar ou deslizar na tela não muda de slide: só os botões de baixo e o teclado. */
   const interativo = slide.tipo === "mapa" || (slide.tipo === "telaPiloto" && Boolean(slide.cliques));
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex select-none flex-col ${telaInteira ? "bg-[#1c1f26]" : fundoEscuro ? "bg-[#0E1B2E]" : "bg-agrega-surface"}`}
+      className={`fixed inset-0 z-[100] flex select-none flex-col ${telaInteira ? "bg-[#1c1f26]" : novo ? fundoNovo(slide) : fundoEscuro ? "bg-[#0E1B2E]" : "bg-agrega-surface"}`}
       style={{ height: "100dvh" }}
       onTouchStart={(e) => {
         if (videoAberto || interativo) return;
@@ -714,7 +717,7 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
 
       {/* Barra de progresso */}
       <div className="h-[3px] w-full shrink-0 bg-black/5">
-        <div className="h-full transition-all duration-300" style={{ width: `${((posicao + 1) / total) * 100}%`, background: cor }} />
+        <div className="h-full transition-all duration-300" style={{ width: `${((posicao + 1) / total) * 100}%`, background: apresentacao.visual === "novo" ? "#C9A24B" : cor }} />
       </div>
 
       {/* Slide: toque na direita avança, na esquerda volta */}
@@ -733,10 +736,10 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
       >
         <div
           key={atual}
-          className={`m-auto flex w-full justify-center ${telaInteira ? "" : "px-[6vw] py-[6vh]"}`}
+          className={novo ? "flex min-h-full w-full self-start" : `m-auto flex w-full justify-center ${telaInteira ? "" : "px-[6vw] py-[6vh]"}`}
           style={{ animation: "entraSlide .35s ease-out" }}
         >
-          <ConteudoSlide slide={slide} cor={cor} abrir={abrir} />
+          {novo ? <SlideNovo slide={slide} produto={apresentacao.produto} /> : <ConteudoSlide slide={slide} cor={cor} abrir={abrir} />}
         </div>
       </div>
 
@@ -757,7 +760,7 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
           <button type="button" onClick={anterior} disabled={atual === 0} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/5 disabled:opacity-30" aria-label="Slide anterior">
             <ChevronLeft size={22} />
           </button>
-          <span className="min-w-[56px] text-center font-mono tabular-nums">
+          <span className="min-w-[56px] whitespace-nowrap text-center font-mono tabular-nums">
             {posicao + 1} / {total}
           </span>
           <button type="button" onClick={proximo} disabled={posicao === total - 1} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/5 disabled:opacity-30" aria-label="Próximo slide">
