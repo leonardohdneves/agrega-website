@@ -5,9 +5,11 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import { Check, ChevronLeft, ChevronRight, Clock, ExternalLink, Maximize, Minimize, Play, Plus, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import MapaObras from "@/components/MapaObras";
+import SlideNovo, { fundoNovo, noiteInteira, temVisualNovo } from "@/components/apresentacoes/SlideNovo";
 import VideoDoSite from "@/components/VideoDoSite";
 import VideoYoutube from "@/components/VideoYoutube";
 import { enderecoArquivo } from "@/lib/arquivosApresentacoes";
+import { marcaConecta, marcaPorId, type Marca } from "@/lib/marcasApresentacoes";
 import { produtos } from "@/lib/produtos";
 import { paginasApps } from "@/lib/pacotes";
 import { ERP } from "@/lib/obrasExemplo";
@@ -38,6 +40,19 @@ function Rotulo({ children, cor }: { children: React.ReactNode; cor?: string }) 
     <p className="font-mono font-medium uppercase tracking-[0.16em]" style={{ fontSize: T.rotulo, color: cor ?? "#1F5FAD" }}>
       {children}
     </p>
+  );
+}
+
+/** Ícone e nome do app, no alto do slide. */
+function MarcaDoSlide({ marca }: { marca: Marca }) {
+  return (
+    <div className="flex items-center gap-4">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={marca.icone} alt="" className="h-12 w-12 rounded-2xl shadow-md shadow-black/10 md:h-16 md:w-16" />
+      <p className="font-display font-extrabold text-agrega-ink" style={{ fontSize: "clamp(20px, 1.1vw + 1.3vh, 34px)" }}>
+        {marca.nome}
+      </p>
+    </div>
   );
 }
 
@@ -84,17 +99,11 @@ function TelaPiloto({ slide, abrir }: { slide: Tela; abrir: (id: string) => void
 function ConteudoSlide({ slide, cor = AZUL, abrir }: { slide: Slide; cor?: string; abrir: (id: string) => void }) {
   switch (slide.tipo) {
     case "capa": {
-      const p = slide.produto ? produtos.find((x) => x.id === slide.produto) : undefined;
+      const marca = marcaPorId(slide.produto);
       return (
         <div className="max-w-[1100px]">
-          {p ? (
-            <div className="flex items-center gap-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.icone} alt="" className="h-12 w-12 rounded-2xl shadow-md shadow-black/10 md:h-16 md:w-16" />
-              <p className="font-display font-extrabold text-agrega-ink" style={{ fontSize: "clamp(20px, 1.1vw + 1.3vh, 34px)" }}>
-                {p.nome}
-              </p>
-            </div>
+          {marca ? (
+            <MarcaDoSlide marca={marca} />
           ) : (
             <Logo tamanho={44} />
           )}
@@ -111,10 +120,16 @@ function ConteudoSlide({ slide, cor = AZUL, abrir }: { slide: Slide; cor?: strin
       );
     }
 
-    case "texto":
+    case "texto": {
+      const marca = marcaPorId(slide.produto);
       return (
         <div className="max-w-[1100px]">
-          <Rotulo cor={cor}>{slide.rotulo}</Rotulo>
+          {marca && (
+            <div className="mb-[4vh]">
+              <MarcaDoSlide marca={marca} />
+            </div>
+          )}
+          <Rotulo cor={marca?.cor ?? cor}>{slide.rotulo}</Rotulo>
           <h2 className="mt-[2vh] font-display font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink" style={{ fontSize: T.titulo }}>
             <Rico texto={slide.titulo} />
           </h2>
@@ -135,6 +150,7 @@ function ConteudoSlide({ slide, cor = AZUL, abrir }: { slide: Slide; cor?: strin
           )}
         </div>
       );
+    }
 
     case "produtos":
       return (
@@ -160,6 +176,19 @@ function ConteudoSlide({ slide, cor = AZUL, abrir }: { slide: Slide; cor?: strin
                 </p>
               </div>
             ))}
+            {/* O Conecta não é um produto para contratar: fica num cartão próprio, que completa a última linha. */}
+            <div className="col-span-2 flex items-center gap-4 rounded-2xl p-4 sm:col-span-3 lg:col-span-4 lg:gap-6 lg:p-6" style={{ background: marcaConecta.cor }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={marcaConecta.icone} alt="" className="h-10 w-10 shrink-0 rounded-xl ring-1 ring-[#C9A24B] lg:h-14 lg:w-14 lg:rounded-2xl" />
+              <div>
+                <p className="font-display font-bold leading-tight text-white" style={{ fontSize: "clamp(14px, 0.6vw + 0.9vh, 22px)" }}>
+                  {marcaConecta.nome}
+                </p>
+                <p className="mt-1.5 leading-snug text-white/80" style={{ fontSize: "clamp(13px, 0.45vw + 0.75vh, 18px)" }}>
+                  {slide.conecta}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       );
@@ -223,7 +252,12 @@ function ConteudoSlide({ slide, cor = AZUL, abrir }: { slide: Slide; cor?: strin
           <h2 className="mt-[2vh] font-display font-light leading-[1.12] tracking-[-0.02em] text-agrega-ink" style={{ fontSize: T.titulo }}>
             <Rico texto={slide.titulo} />
           </h2>
-          <ol className={`mt-[5vh] grid grid-cols-2 gap-3 lg:gap-4 ${colunasPassos[slide.passos.length] ?? "lg:grid-cols-4"}`}>
+          {slide.texto && (
+            <p className="mt-[2vh] max-w-[900px] leading-relaxed text-agrega-muted" style={{ fontSize: T.texto }}>
+              {slide.texto}
+            </p>
+          )}
+          <ol className={`${slide.texto ? "mt-[4vh]" : "mt-[5vh]"} grid grid-cols-2 gap-3 lg:gap-4 ${colunasPassos[slide.passos.length] ?? "lg:grid-cols-4"}`}>
             {slide.passos.map((p, i) => (
               <li key={p.titulo} className="rounded-2xl border border-agrega-line-strong bg-white p-4 lg:p-6">
                 <span className="font-mono" style={{ fontSize: T.rotulo, color: cor }}>
@@ -573,7 +607,7 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
     },
     [telas, posicaoDoId]
   );
-  const cor = produtos.find((p) => p.id === apresentacao.produto)?.cor ?? AZUL;
+  const cor = marcaPorId(apresentacao.produto)?.cor ?? AZUL;
   const [atual, setAtual] = useState(0);
   const [videoAberto, setVideoAberto] = useState(false);
   const [telaCheia, setTelaCheia] = useState(false);
@@ -650,13 +684,15 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
   const telaInteira = slide.tipo === "telaPiloto";
   const doSite = apresentacao.videoDoSite;
   const temVideo = Boolean(doSite || video);
-  const fundoEscuro = escuro(slide);
+  /** Apresentação no visual novo do site: o slide ocupa a tela toda e traz o próprio fundo. */
+  const novo = apresentacao.visual === "novo" && temVisualNovo(slide);
+  const fundoEscuro = novo ? noiteInteira(slide) : escuro(slide);
   /** No mapa e nas telas com áreas de clique, tocar ou deslizar na tela não muda de slide: só os botões de baixo e o teclado. */
   const interativo = slide.tipo === "mapa" || (slide.tipo === "telaPiloto" && Boolean(slide.cliques));
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex select-none flex-col ${telaInteira ? "bg-[#1c1f26]" : fundoEscuro ? "bg-[#0E1B2E]" : "bg-agrega-surface"}`}
+      className={`fixed inset-0 z-[100] flex select-none flex-col ${telaInteira ? "bg-[#1c1f26]" : novo ? fundoNovo(slide) : fundoEscuro ? "bg-[#0E1B2E]" : "bg-agrega-surface"}`}
       style={{ height: "100dvh" }}
       onTouchStart={(e) => {
         if (videoAberto || interativo) return;
@@ -681,7 +717,7 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
 
       {/* Barra de progresso */}
       <div className="h-[3px] w-full shrink-0 bg-black/5">
-        <div className="h-full transition-all duration-300" style={{ width: `${((posicao + 1) / total) * 100}%`, background: cor }} />
+        <div className="h-full transition-all duration-300" style={{ width: `${((posicao + 1) / total) * 100}%`, background: apresentacao.visual === "novo" ? "#C9A24B" : cor }} />
       </div>
 
       {/* Slide: toque na direita avança, na esquerda volta */}
@@ -700,10 +736,10 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
       >
         <div
           key={atual}
-          className={`m-auto flex w-full justify-center ${telaInteira ? "" : "px-[6vw] py-[6vh]"}`}
+          className={novo ? "flex min-h-full w-full self-start" : `m-auto flex w-full justify-center ${telaInteira ? "" : "px-[6vw] py-[6vh]"}`}
           style={{ animation: "entraSlide .35s ease-out" }}
         >
-          <ConteudoSlide slide={slide} cor={cor} abrir={abrir} />
+          {novo ? <SlideNovo slide={slide} produto={apresentacao.produto} /> : <ConteudoSlide slide={slide} cor={cor} abrir={abrir} />}
         </div>
       </div>
 
@@ -724,7 +760,7 @@ export default function ApresentacaoSlides({ apresentacao, video }: { apresentac
           <button type="button" onClick={anterior} disabled={atual === 0} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/5 disabled:opacity-30" aria-label="Slide anterior">
             <ChevronLeft size={22} />
           </button>
-          <span className="min-w-[56px] text-center font-mono tabular-nums">
+          <span className="min-w-[56px] whitespace-nowrap text-center font-mono tabular-nums">
             {posicao + 1} / {total}
           </span>
           <button type="button" onClick={proximo} disabled={posicao === total - 1} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/5 disabled:opacity-30" aria-label="Próximo slide">

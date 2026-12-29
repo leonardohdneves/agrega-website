@@ -21,8 +21,11 @@ do sitemap e do Google, e só abre com senha.
   fica visível lá: use só conteúdo que já pode ser mostrado a clientes.
 - **Apresentar:** setas do teclado, barra de espaço, toque na direita ou na esquerda da tela, ou deslizar o dedo. `F` liga a tela cheia
   no computador. O número do slide fica no endereço (`#3`).
-- **Uma por sistema:** além da visão geral, há uma apresentação para cada produto (ERP, Incorporadoras, CRM, Concreteiras e Hub).
+- **Uma por sistema:** além da visão geral, há uma apresentação para cada produto (ERP, Incorporadoras, CRM, Concreteiras e Hub)
+  e uma do Agrega Conecta, que não é produto: o nome, o ícone e a cor dele vêm de `lib/marcasApresentacoes.ts`.
   Os pacotes vêm de `lib/pacotes.ts`, sem preços.
+- **Visual:** com `visual: "novo"`, a apresentação usa o visual novo do site, azul-noite e dourado
+  (`components/apresentacoes`). Hoje são a visão geral e a do Conecta. As outras seguem no visual antigo.
 - **Vídeo ao lado:** cada apresentação lista em `videos` os ids de `lib/videos.ts` que podem acompanhá-la, em ordem de
   preferência. Aparece o primeiro que já tiver código do YouTube; sem nenhum, a página mostra o espaço "Vídeo em breve".
   Na apresentação, o botão Vídeo abre o vídeo por cima dos slides.
