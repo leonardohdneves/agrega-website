@@ -51,7 +51,7 @@ export const videos: Video[] = [
   {
     id: "apresentacao-geral",
     titulo: "Conheça o Agrega",
-    resumo: "Os cinco apps do Agrega trabalhando juntos, da viabilidade do terreno à entrega da obra.",
+    resumo: "Os seis apps do Agrega, da viabilidade do terreno à entrega da obra.",
     grupo: "geral",
     capa: "/videos/agrega-apresentacao-geral.jpg",
     youtube: "",
