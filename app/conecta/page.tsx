@@ -132,14 +132,14 @@ export default function PaginaConecta() {
             </div>
             <p className="cx-nota">As ofertas ainda não estão abertas. Por enquanto, você só deixa seu contato.</p>
           </div>
-          <GravuraAnimada className="cx-gravura" src="/conecta/gravura.svg" width={642} height={552} alt="Gravura em linhas douradas com quatro círculos: um terreno visto de cima, prédios em obra, um compasso com esquadro e um desenho de papel-moeda" />
+          <GravuraAnimada className="cx-gravura" src="/conecta/gravura.svg" width={642} height={552} alt="Gravura em linhas douradas com quatro círculos: um terreno visto de cima, prédios em obra, um compasso com esquadro que vira um capacete de obra e um desenho de papel-moeda" />
         </div>
       </section>
 
       <section className="cx-sec" id="perfis" aria-labelledby="cx-perfis">
         <div className="cx-larg">
           <h2 id="cx-perfis">Quatro lados do mesmo empreendimento</h2>
-          <div className="cx-perfis">
+          <div className="cx-perfis" data-gravuras>
             <article className="cx-investidor">
               <GravuraAnimada src="/conecta/investidores.svg" alt="" width={304} height={304} />
               <div>
@@ -148,7 +148,7 @@ export default function PaginaConecta() {
                 <a className="cx-seta" href="#interesse">Tenho interesse em investir</a>
               </div>
             </article>
-            <div className="cx-outros">
+            <div className="cx-outros" data-gravuras>
               {perfis.map((p) => (
                 <article key={p.img}>
                   <GravuraAnimada src={`/conecta/${p.img}.svg`} alt="" width={104} height={104} />
