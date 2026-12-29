@@ -75,7 +75,7 @@ export const apresentacoes: Apresentacao[] = [
   {
     slug: "agrega-visao-geral",
     titulo: "O Agrega: visão geral",
-    resumo: "O que é o Agrega, os seis produtos, o Agrega Conecta, o Agrega Conta e como contratar.",
+    resumo: "O que é o Agrega e os seis produtos: cinco com a mesma base de dados e o Agrega Vista. Traz também o papel do Conecta e do Conta, e como contratar.",
     visual: "novo",
     videos: ["apresentacao-geral"],
     slides: [
@@ -84,7 +84,7 @@ export const apresentacoes: Apresentacao[] = [
         rotulo: "Software para a construção civil",
         titulo: "Gestão de **obras**, **terrenos**, **vendas**, **frotas** e **projetos** conectada num **só lugar**.",
         texto:
-          "Seis produtos com a mesma base de dados, feitos para quem constrói, incorpora, vende imóveis, entrega concreto e coordena projetos.",
+          "Seis produtos: cinco com a mesma base de dados, para quem constrói, incorpora, vende imóveis, entrega concreto e coordena projetos, e o Agrega Vista, que mostra o projeto em tamanho real na obra.",
       },
       {
         tipo: "texto",
@@ -104,8 +104,8 @@ export const apresentacoes: Apresentacao[] = [
         tipo: "produtos",
         rotulo: "Produtos",
         titulo: "Uma plataforma, **seis frentes** da construção.",
-        texto: "Cada empresa contrata os apps de que precisa, e todos usam a mesma base de dados.",
-        conecta: "Reúne quem tem terreno, quem investe e quem constrói, e movimenta os outros apps. As ofertas ainda não estão abertas.",
+        texto: "Cada empresa contrata os apps de que precisa, e os cinco primeiros usam a mesma base de dados.",
+        conecta: "De uso próprio do Agrega: reúne quem tem terreno, quem investe e quem constrói, e movimenta os apps. As ofertas ainda não estão abertas.",
       },
       {
         tipo: "produto",
